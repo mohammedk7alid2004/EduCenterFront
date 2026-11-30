@@ -1,5 +1,6 @@
 export { AppointmentsPage } from './appointments-page';
 export { AttendancePage } from './attendance-page';
+export { BannersPage } from './banners-page';
 export { ClassroomsPage } from './classrooms-page';
 export { ContactUsPage } from './contact-us-page';
 export { DashboardPage } from './dashboard-page';

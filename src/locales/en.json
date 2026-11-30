@@ -209,7 +209,8 @@
     "attendance": "Attendance",
     "notifications": "Send Notifications",
     "materialsManagement": "Materials Management",
-    "materials": "Materials"
+    "materials": "Materials",
+    "banners": "Banners"
   },
   "auth": {
     "splash": {
@@ -502,7 +503,9 @@
     "Notifications": "Notifications",
     "notifications": "Notifications",
     "Materials": "Materials",
-    "materials": "Materials"
+    "materials": "Materials",
+    "Banners": "Banners",
+    "banners": "Banners"
   },
   "permissionActions": {
     "Record": "Record",
@@ -1158,6 +1161,63 @@
       "updated": "The Changes Have Been Saved Successfully",
       "deleted": "The Material Has Been Deleted Successfully",
       "deletedMany": "All Materials Has Been Deleted Successfully"
+    }
+  },
+  "banners": {
+    "title": "Banners",
+    "description": "Manage promotional banners, display dates, and redirect links.",
+    "create": "Add New Banner",
+    "viewTitle": "View Banner",
+    "previewTitle": "Banner Preview",
+    "fields": {
+      "id": "ID",
+      "redirectLink": "Redirect Link",
+      "startDate": "Start Date",
+      "endDate": "End Date",
+      "status": "Status",
+      "file": "File",
+      "fileType": "File Type"
+    },
+    "fileTypes": {
+      "image": "Image",
+      "video": "Video"
+    },
+    "fileActions": {
+      "preview": "Preview Banner File",
+      "download": "Download",
+      "openNewTab": "Open in New Tab"
+    },
+    "form": {
+      "createTitle": "Add New Banner",
+      "editTitle": "Edit Banner",
+      "redirectLinkPlaceholder": "Enter Redirect Link",
+      "startDatePlaceholder": "25/10/2026",
+      "endDatePlaceholder": "25/10/2026",
+      "uploadFile": "Upload File",
+      "dragDrop": "Drag & Drop File Here",
+      "dragDropHint": "Drag And Drop Your PNG , JPG , WebP or Video (MP4, WebM, MOV)",
+      "replaceHint": "Click or drag a new file to replace the current one"
+    },
+    "validation": {
+      "redirectLinkInvalid": "Please enter a valid URL starting with http:// or https://.",
+      "startDateRequired": "Start date is required.",
+      "endDateRequired": "End date is required.",
+      "endDateBeforeStart": "End date must be on or after start date.",
+      "fileRequired": "Please upload a banner file.",
+      "fileType": "Only PNG, JPG, WebP images and MP4, WebM, MOV videos are supported.",
+      "fileSize": "File size must not exceed {{max}} MB."
+    },
+    "delete": {
+      "title": "Delete All Banners",
+      "description": "Do You Want To Delete All Banners ?",
+      "singleTitle": "Delete Banner",
+      "singleDescription": "Do You Want To Delete This Banner ?"
+    },
+    "feedback": {
+      "created": "The Banner Was Successfully Added.",
+      "updated": "The Changes Have Been Saved Successfully",
+      "deleted": "The Banner Has Been Deleted Successfully",
+      "deletedMany": "All Banners Has Been Deleted Successfully"
     }
   }
 }

@@ -131,6 +131,19 @@ export const router = createBrowserRouter([
         },
       },
       {
+        path: ROUTES.banners,
+        lazy: async () => {
+          const { BannersPage } = await import('@/pages/banners-page');
+          return {
+            Component: () => (
+              <ProtectedRoute permission={PERMISSIONS.banners.read}>
+                <BannersPage />
+              </ProtectedRoute>
+            ),
+          };
+        },
+      },
+      {
         path: ROUTES.systemManagement,
         lazy: async () => {
           const { SystemManagementPage } = await import('@/pages/system-management-page');

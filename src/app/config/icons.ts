@@ -160,10 +160,29 @@ function StudentsIcon(props: ComponentProps<'svg'>) {
   );
 }
 
+function BannersIcon(props: ComponentProps<'svg'>) {
+  return createElement(
+    'svg',
+    {
+      viewBox: '0 0 24 24',
+      fill: 'none',
+      stroke: 'currentColor',
+      strokeWidth: 1.7,
+      strokeLinecap: 'round',
+      strokeLinejoin: 'round',
+      ...props,
+    },
+    createElement('rect', { x: 2.5, y: 4.5, width: 19, height: 15, rx: 3 }),
+    createElement('circle', { cx: 8.5, cy: 10, r: 1.7 }),
+    createElement('path', { d: 'M5.7 15a3 3 0 0 1 5.6 0M13.5 9.8h4.8M13.5 13.5h3.5' }),
+  );
+}
+
 export const icons = {
   monitor: Monitor,
   smartphone: Smartphone,
   students: StudentsIcon,
+  banners: BannersIcon,
   qrCode: QrCode,
   imageFile: Image,
   excel: FileSpreadsheet,

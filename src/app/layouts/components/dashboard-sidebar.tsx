@@ -200,6 +200,18 @@ export function DashboardSidebar({
               {t('nav.attendance')}
             </NavLink>
           )}
+          {can(PERMISSIONS.banners.read) && (
+            <NavLink
+              to={ROUTES.banners}
+              onClick={handleNavigation}
+              className={({ isActive }) =>
+                `flex min-h-12 items-center gap-3 rounded-xl px-2 ${isActive ? 'bg-card text-primary' : 'text-card hover:bg-card/5'}`
+              }
+            >
+              <Icon name="banners" className="size-5 shrink-0" />
+              {t('nav.banners')}
+            </NavLink>
+          )}
 
           {(can(PERMISSIONS.roles.read) || can(PERMISSIONS.employees.read)) && (
             <SidebarSection

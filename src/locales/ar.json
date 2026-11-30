@@ -209,7 +209,8 @@
     "attendance": "الحضور",
     "notifications": "إرسال الإشعارات",
     "materialsManagement": "إدارة المواد العلمية",
-    "materials": "المواد العلمية"
+    "materials": "المواد العلمية",
+    "banners": "البنرات"
   },
   "auth": {
     "splash": {
@@ -502,7 +503,9 @@
     "Notifications": "الإشعارات",
     "notifications": "الإشعارات",
     "Materials": "المواد العلمية",
-    "materials": "المواد العلمية"
+    "materials": "المواد العلمية",
+    "Banners": "البنرات",
+    "banners": "البنرات"
   },
   "permissionActions": {
     "Record": "تسجيل",
@@ -1158,6 +1161,63 @@
       "updated": "تم حفظ التغييرات بنجاح.",
       "deleted": "تم حذف المادة العلمية بنجاح.",
       "deletedMany": "تم حذف جميع المواد العلمية بنجاح."
+    }
+  },
+  "banners": {
+    "title": "البنرات",
+    "description": "إدارة البنرات الإعلانية وتواريخ العرض وروابط التحويل.",
+    "create": "إضافة بنر جديد",
+    "viewTitle": "عرض البنر",
+    "previewTitle": "معاينة البنر",
+    "fields": {
+      "id": "المعرف",
+      "redirectLink": "رابط التحويل",
+      "startDate": "تاريخ البداية",
+      "endDate": "تاريخ النهاية",
+      "status": "الحالة",
+      "file": "الملف",
+      "fileType": "نوع الملف"
+    },
+    "fileTypes": {
+      "image": "صورة",
+      "video": "فيديو"
+    },
+    "fileActions": {
+      "preview": "معاينة ملف البنر",
+      "download": "تحميل",
+      "openNewTab": "فتح في تبويب جديد"
+    },
+    "form": {
+      "createTitle": "إضافة بنر جديد",
+      "editTitle": "تعديل البنر",
+      "redirectLinkPlaceholder": "أدخل رابط التحويل",
+      "startDatePlaceholder": "25/10/2026",
+      "endDatePlaceholder": "25/10/2026",
+      "uploadFile": "رفع ملف",
+      "dragDrop": "اسحب وأفلت الملف هنا",
+      "dragDropHint": "اسحب وأفلت صورة PNG أو JPG أو WebP أو فيديو (MP4, WebM, MOV)",
+      "replaceHint": "انقر أو اسحب ملفًا جديدًا لاستبدال الملف الحالي"
+    },
+    "validation": {
+      "redirectLinkInvalid": "يرجى إدخال رابط صحيح يبدأ بـ http:// أو https://.",
+      "startDateRequired": "تاريخ البداية مطلوب.",
+      "endDateRequired": "تاريخ النهاية مطلوب.",
+      "endDateBeforeStart": "تاريخ النهاية يجب أن يكون في نفس تاريخ البداية أو بعده.",
+      "fileRequired": "يرجى رفع ملف البنر.",
+      "fileType": "يُسمح فقط بصور PNG و JPG و WebP ومقاطع الفيديو (MP4, WebM, MOV).",
+      "fileSize": "يجب ألا يتجاوز حجم الملف {{max}} ميجابايت."
+    },
+    "delete": {
+      "title": "حذف جميع البنرات",
+      "description": "هل تريد حذف جميع البنرات؟",
+      "singleTitle": "حذف البنر",
+      "singleDescription": "هل تريد حذف هذا البنر؟"
+    },
+    "feedback": {
+      "created": "تمت إضافة البنر بنجاح.",
+      "updated": "تم حفظ التغييرات بنجاح.",
+      "deleted": "تم حذف البنر بنجاح.",
+      "deletedMany": "تم حذف جميع البنرات بنجاح."
     }
   }
 }

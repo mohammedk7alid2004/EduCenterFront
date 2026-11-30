@@ -50,6 +50,7 @@ export const ROUTES = {
   attendance: '/attendance',
   notifications: '/notifications',
   materials: '/materials',
+  banners: '/banners',
 } as const;
 export const API_ENDPOINTS = {
   students: {
@@ -201,6 +202,14 @@ export const API_ENDPOINTS = {
     subjects: '/v1/select-menu/GetSubjects',
     teachers: '/v1/Appointments/GetTeachers',
   },
+  banners: {
+    getAll: '/v1/Banners/GetAll',
+    detail: (id: string) => `/v1/Banners/GetById/${encodeURIComponent(id)}`,
+    create: '/v1/Banners/Create',
+    update: '/v1/Banners/Update',
+    delete: '/v1/Banners/Delete',
+    toggleStatus: (id: string) => `/v1/Banners/ToggleStatus/${encodeURIComponent(id)}`,
+  },
   dashboardNotifications: {
     getAll: '/v1/DashboardNotifications',
     markRead: (id: string) => `/v1/DashboardNotifications/Read/${encodeURIComponent(id)}`,
@@ -227,5 +236,6 @@ export const QUERY_KEYS = {
   teachers: ['teachers'],
   notifications: ['notifications'],
   materials: ['materials'],
+  banners: ['banners'],
   dashboardNotifications: ['dashboard-notifications'],
 } as const;
