@@ -195,11 +195,34 @@ function MaterialsGroupIcon(props: ComponentProps<'svg'>) {
   );
 }
 
+function NotificationBellIcon(props: ComponentProps<'svg'>) {
+  return createElement(
+    'svg',
+    {
+      viewBox: '0 0 24 24',
+      fill: 'none',
+      stroke: 'currentColor',
+      strokeWidth: 1.8,
+      strokeLinecap: 'round',
+      strokeLinejoin: 'round',
+      ...props,
+    },
+    createElement('path', {
+      d: 'M18 9a6 6 0 0 0-12 0c0 4.2-1.8 5.8-2.6 6.7-.4.4-.1 1.3.6 1.3h16c.7 0 1-.9.6-1.3C19.8 14.8 18 13.2 18 9Z',
+      fill: 'currentColor',
+      fillOpacity: 0.14,
+    }),
+    createElement('path', { d: 'M10 17a2 2 0 0 0 4 0' }),
+    createElement('path', { d: 'M4.2 7.2a9 9 0 0 0-1.4 3.4M19.8 7.2a9 9 0 0 1 1.4 3.4' }),
+  );
+}
+
 export const icons = {
   monitor: Monitor,
   smartphone: Smartphone,
   students: StudentsIcon,
   banners: BannersIcon,
+  notificationBell: NotificationBellIcon,
   qrCode: QrCode,
   imageFile: Image,
   excel: FileSpreadsheet,

@@ -112,19 +112,17 @@ export function DashboardNotificationsBell(): JSX.Element {
         aria-label={t('common.notifications')}
         aria-expanded={open}
         title={t('common.notifications')}
-        className="header-control relative -ms-2 flex h-[34px] w-[52px] items-center justify-center rounded-[10px] bg-card transition hover:bg-card/80"
+        className={`header-control relative flex size-10 items-center justify-center rounded-[10px] bg-card transition hover:bg-primary/5 ${
+          unreadCount > 0 ? 'text-accent' : 'text-primary'
+        }`}
       >
-        <img
-          src="/images/dashboard/notification.png"
-          alt=""
-          className="h-[30px] w-[34px] object-contain"
-        />
+        <Icon name="notificationBell" className="size-[22px]" />
         {unreadCount > 0 && (
           <span
             aria-label={t('dashboardNotifications.unreadBadge', { count: unreadCount })}
-            className="absolute -end-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-danger px-1 text-[10px] font-bold text-card shadow-sm"
+            className="absolute -end-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-danger px-1 text-[10px] font-bold leading-none text-card shadow-sm ring-2 ring-card"
           >
-            {unreadCount > 99 ? '99+' : unreadCount}
+            <bdi>{unreadCount > 99 ? '99+' : unreadCount}</bdi>
           </span>
         )}
       </button>
