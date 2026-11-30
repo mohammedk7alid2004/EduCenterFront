@@ -9,6 +9,7 @@ export function RowActions({
   canView = true,
   canEdit = true,
   canDelete = true,
+  middleAction,
   extraAction,
 }: {
   onView: () => void;
@@ -18,6 +19,7 @@ export function RowActions({
   canView?: boolean;
   canEdit?: boolean;
   canDelete?: boolean;
+  middleAction?: ReactNode;
   extraAction?: ReactNode;
 }): JSX.Element {
   const { t } = useTranslation();
@@ -33,6 +35,7 @@ export function RowActions({
           <Icon name="eye" className="size-5" />
         </button>
       )}
+      {middleAction}
       {canEdit && (
         <button
           type="button"

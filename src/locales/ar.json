@@ -207,7 +207,9 @@
     "contactUs": "تواصل معنا",
     "students": "إدارة الطلاب",
     "attendance": "الحضور",
-    "notifications": "إرسال الإشعارات"
+    "notifications": "إرسال الإشعارات",
+    "materialsManagement": "إدارة المواد العلمية",
+    "materials": "المواد العلمية"
   },
   "auth": {
     "splash": {
@@ -498,7 +500,9 @@
     "Groups": "المجموعات",
     "groups": "المجموعات",
     "Notifications": "الإشعارات",
-    "notifications": "الإشعارات"
+    "notifications": "الإشعارات",
+    "Materials": "المواد العلمية",
+    "materials": "المواد العلمية"
   },
   "permissionActions": {
     "Record": "تسجيل",
@@ -1086,6 +1090,74 @@
       "updated": "تم حفظ التعديلات بنجاح.",
       "deleted": "تم حذف الإشعارات بنجاح.",
       "resent": "تمت إعادة إرسال الرسالة بنجاح."
+    }
+  },
+  "materials": {
+    "title": "المواد العلمية",
+    "description": "إدارة المواد العلمية والملفات والمصادر الدراسية.",
+    "create": "إضافة مادة علمية",
+    "viewTitle": "عرض المادة العلمية",
+    "previewTitle": "معاينة المادة العلمية",
+    "fields": {
+      "id": "المعرف",
+      "name": "اسم المادة العلمية",
+      "shortName": "المادة",
+      "group": "المجموعة",
+      "groupName": "اسم المجموعة",
+      "level": "المرحلة التعليمية",
+      "grade": "الصف الدراسي",
+      "subject": "المادة الدراسية",
+      "teacher": "المعلم",
+      "status": "الحالة",
+      "file": "الملف",
+      "fileType": "نوع الملف"
+    },
+    "fileTypes": {
+      "image": "صورة",
+      "pdf": "ملف PDF",
+      "video": "فيديو"
+    },
+    "fileActions": {
+      "openPdf": "فتح ملف PDF",
+      "playVideo": "تشغيل الفيديو",
+      "viewImage": "عرض الصورة",
+      "download": "تحميل الملف",
+      "openNewTab": "فتح في تبويب جديد",
+      "unsupportedPreview": "المعاينة المباشرة غير متاحة هنا. يمكنك الفتح في تبويب جديد أو تحميل الملف."
+    },
+    "form": {
+      "createTitle": "إضافة مادة علمية جديدة",
+      "editTitle": "تعديل المادة العلمية",
+      "namePlaceholder": "أدخل اسم المادة العلمية",
+      "groupPlaceholder": "اختر المجموعة",
+      "levelPlaceholder": "اختر المرحلة التعليمية",
+      "gradePlaceholder": "اختر الصف الدراسي",
+      "selectLevelFirst": "اختر المرحلة التعليمية أولاً",
+      "uploadFile": "رفع ملف",
+      "dragDrop": "اسحب وأفلت الملف هنا",
+      "dragDropHint": "PNG أو JPG أو WebP أو PDF أو فيديو (MP4, WebM, MOV)",
+      "replaceHint": "انقر أو اسحب ملفًا جديدًا لاستبدال الملف الحالي"
+    },
+    "validation": {
+      "nameRequired": "اسم المادة العلمية مطلوب.",
+      "nameMax": "اسم المادة العلمية يجب ألا يتجاوز 150 حرفًا.",
+      "levelRequired": "المرحلة التعليمية مطلوبة.",
+      "gradeRequired": "الصف الدراسي مطلوب.",
+      "fileRequired": "يرجى رفع ملف المادة العلمية.",
+      "fileType": "يُسمح فقط بصور PNG و JPG و WebP وملفات PDF ومقاطع الفيديو (MP4, WebM, MOV, AVI, MKV).",
+      "fileSize": "يجب ألا يتجاوز حجم الملف {{max}} ميجابايت."
+    },
+    "delete": {
+      "title": "حذف جميع المواد العلمية",
+      "description": "هل تريد حذف المواد العلمية المحددة؟",
+      "singleTitle": "حذف المادة العلمية",
+      "singleDescription": "هل تريد حذف هذه المادة العلمية؟"
+    },
+    "feedback": {
+      "created": "تمت إضافة المادة العلمية بنجاح.",
+      "updated": "تم حفظ التغييرات بنجاح.",
+      "deleted": "تم حذف المادة العلمية بنجاح.",
+      "deletedMany": "تم حذف جميع المواد العلمية بنجاح."
     }
   }
 }

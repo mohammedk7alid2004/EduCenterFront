@@ -123,6 +123,14 @@ export const PERMISSIONS = {
     delete: 'Notifications.Delete',
     resend: 'Notifications.Resend',
   },
+  materials: {
+    read: 'Materials.GetAll',
+    detail: 'Materials.GetById',
+    create: 'Materials.Create',
+    update: 'Materials.Update',
+    delete: 'Materials.Delete',
+    toggleStatus: 'Materials.ToggleStatus',
+  },
 } as const;
 export const RESERVED_ROLE_NAMES = ['superadmin', 'customer', 'user'] as const;
 export function isReservedRole(name: string): boolean {
@@ -151,6 +159,7 @@ const DEFAULT_ROUTE_ACCESS = [
   { route: ROUTES.subjects, permissions: [PERMISSIONS.subjects.read] },
   { route: ROUTES.classrooms, permissions: [PERMISSIONS.classrooms.read] },
   { route: ROUTES.students, permissions: [PERMISSIONS.students.read] },
+  { route: ROUTES.materials, permissions: [PERMISSIONS.materials.read] },
   { route: ROUTES.attendance, permissions: [PERMISSIONS.attendance.read] },
   { route: ROUTES.roles, permissions: [PERMISSIONS.roles.read] },
   { route: ROUTES.employees, permissions: [PERMISSIONS.employees.read] },

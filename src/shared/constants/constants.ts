@@ -1,5 +1,9 @@
 export const FEEDBACK_DISMISS_DELAY_MS = 2500;
-export const SIDEBAR_GROUP = { schedule: 'schedule', system: 'system' } as const;
+export const SIDEBAR_GROUP = {
+  schedule: 'schedule',
+  materials: 'materials',
+  system: 'system',
+} as const;
 export const APP_NAME = import.meta.env.VITE_APP_NAME ?? 'EduCenter';
 export const LIST_PARAMS = {
   search: 'q',
@@ -45,6 +49,7 @@ export const ROUTES = {
   groups: '/groups',
   attendance: '/attendance',
   notifications: '/notifications',
+  materials: '/materials',
 } as const;
 export const API_ENDPOINTS = {
   students: {
@@ -183,6 +188,19 @@ export const API_ENDPOINTS = {
     levels: '/v1/select-menu/GetEducationLevels',
     grades: '/v1/select-menu/GetEducationGrades',
   },
+  materials: {
+    getAll: '/v1/Materials/GetAll',
+    detail: (id: string) => `/v1/Materials/GetById/${encodeURIComponent(id)}`,
+    create: '/v1/Materials/Create',
+    update: '/v1/Materials/Update',
+    delete: '/v1/Materials/Delete',
+    toggleStatus: (id: string) => `/v1/Materials/ToggleStatus/${encodeURIComponent(id)}`,
+    groups: '/v1/select-menu/GetGroups',
+    levels: '/v1/select-menu/GetEducationLevels',
+    grades: '/v1/select-menu/GetEducationGrades',
+    subjects: '/v1/select-menu/GetSubjects',
+    teachers: '/v1/Appointments/GetTeachers',
+  },
   dashboardNotifications: {
     getAll: '/v1/DashboardNotifications',
     markRead: (id: string) => `/v1/DashboardNotifications/Read/${encodeURIComponent(id)}`,
@@ -208,5 +226,6 @@ export const QUERY_KEYS = {
   subjects: ['subjects'],
   teachers: ['teachers'],
   notifications: ['notifications'],
+  materials: ['materials'],
   dashboardNotifications: ['dashboard-notifications'],
 } as const;

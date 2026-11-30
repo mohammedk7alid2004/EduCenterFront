@@ -6,6 +6,7 @@ export { DashboardPage } from './dashboard-page';
 export { EmployeesPage } from './employees-page';
 export { GroupsPage } from './groups-page';
 export { LoginPage } from './login-page';
+export { MaterialsPage } from './materials-page';
 export { NotificationsPage } from './notifications-page';
 export { PasswordRecoveryPage } from './password-recovery-page';
 export { ProfilePage } from './profile-page';

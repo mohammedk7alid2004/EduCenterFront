@@ -207,7 +207,9 @@
     "contactUs": "Contact Us",
     "students": "Students",
     "attendance": "Attendance",
-    "notifications": "Send Notifications"
+    "notifications": "Send Notifications",
+    "materialsManagement": "Materials Management",
+    "materials": "Materials"
   },
   "auth": {
     "splash": {
@@ -498,7 +500,9 @@
     "Groups": "Groups",
     "groups": "Groups",
     "Notifications": "Notifications",
-    "notifications": "Notifications"
+    "notifications": "Notifications",
+    "Materials": "Materials",
+    "materials": "Materials"
   },
   "permissionActions": {
     "Record": "Record",
@@ -1086,6 +1090,74 @@
       "updated": "The Changes Have Been Saved Successfully.",
       "deleted": "Notifications deleted successfully.",
       "resent": "The Message Was Successfully Resent."
+    }
+  },
+  "materials": {
+    "title": "Materials",
+    "description": "Manage educational materials, files, and study resources.",
+    "create": "Add New Material",
+    "viewTitle": "View Material",
+    "previewTitle": "Material Preview",
+    "fields": {
+      "id": "ID",
+      "name": "Material Name",
+      "shortName": "Material",
+      "group": "Group",
+      "groupName": "Group Name",
+      "level": "Level",
+      "grade": "Grade",
+      "subject": "Subject",
+      "teacher": "Teacher",
+      "status": "Status",
+      "file": "File",
+      "fileType": "File Type"
+    },
+    "fileTypes": {
+      "image": "Image",
+      "pdf": "PDF",
+      "video": "Video"
+    },
+    "fileActions": {
+      "openPdf": "Open PDF",
+      "playVideo": "Play Video",
+      "viewImage": "Preview Image",
+      "download": "Download",
+      "openNewTab": "Open in New Tab",
+      "unsupportedPreview": "Preview is unavailable here. Open in a new tab or download the file."
+    },
+    "form": {
+      "createTitle": "Add New Material",
+      "editTitle": "Edit Material",
+      "namePlaceholder": "Enter Material Name",
+      "groupPlaceholder": "Select Group",
+      "levelPlaceholder": "Select Level",
+      "gradePlaceholder": "Select Grade",
+      "selectLevelFirst": "Select Level First",
+      "uploadFile": "Upload File",
+      "dragDrop": "Drag & Drop File Here",
+      "dragDropHint": "PNG, JPG, WebP, PDF, or Video (MP4, WebM, MOV)",
+      "replaceHint": "Click or drag a new file to replace the current one"
+    },
+    "validation": {
+      "nameRequired": "Material name is required.",
+      "nameMax": "Material name must not exceed 150 characters.",
+      "levelRequired": "Level is required.",
+      "gradeRequired": "Grade is required.",
+      "fileRequired": "Please upload a material file.",
+      "fileType": "Only PNG, JPG, WebP images, PDF documents, and MP4/WebM/MOV/AVI/MKV videos are supported.",
+      "fileSize": "File size must not exceed {{max}} MB."
+    },
+    "delete": {
+      "title": "Delete All Materials",
+      "description": "Do You Want To Delete All Materials ?",
+      "singleTitle": "Delete Material",
+      "singleDescription": "Do You Want To Delete This Material ?"
+    },
+    "feedback": {
+      "created": "The Material Was Successfully Added.",
+      "updated": "The Changes Have Been Saved Successfully",
+      "deleted": "The Material Has Been Deleted Successfully",
+      "deletedMany": "All Materials Has Been Deleted Successfully"
     }
   }
 }

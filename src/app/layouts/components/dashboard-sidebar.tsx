@@ -32,7 +32,15 @@ export function DashboardSidebar({
     can(PERMISSIONS.groups.read) ||
     can(PERMISSIONS.subjects.read) ||
     can(PERMISSIONS.classrooms.read);
-  const activeGroup = isSystem ? SIDEBAR_GROUP.system : isSchedule ? SIDEBAR_GROUP.schedule : null;
+  const isMaterials = location.pathname.startsWith(ROUTES.materials);
+  const canMaterials = can(PERMISSIONS.materials.read);
+  const activeGroup = isSystem
+    ? SIDEBAR_GROUP.system
+    : isMaterials
+      ? SIDEBAR_GROUP.materials
+      : isSchedule
+        ? SIDEBAR_GROUP.schedule
+        : null;
   const [openGroup, setOpenGroup] = useState<string | null>(activeGroup);
   useEffect(() => {
     setOpenGroup(activeGroup);
@@ -150,6 +158,23 @@ export function DashboardSidebar({
               <Icon name="students" className="size-5 shrink-0" />
               {t('nav.students')}
             </NavLink>
+          )}
+          {canMaterials && (
+            <SidebarSection
+              title={t('nav.materialsManagement')}
+              icon="materialsGroup"
+              expanded={openGroup === SIDEBAR_GROUP.materials}
+              onToggle={() => toggleSection(SIDEBAR_GROUP.materials)}
+            >
+              {can(PERMISSIONS.materials.read) && (
+                <SidebarLink
+                  route={ROUTES.materials}
+                  icon="materialFile"
+                  label={t('nav.materials')}
+                  onClick={onClose}
+                />
+              )}
+            </SidebarSection>
           )}
           {can(PERMISSIONS.notifications.read) && (
             <NavLink

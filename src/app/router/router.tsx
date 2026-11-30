@@ -118,6 +118,19 @@ export const router = createBrowserRouter([
         },
       },
       {
+        path: ROUTES.materials,
+        lazy: async () => {
+          const { MaterialsPage } = await import('@/pages/materials-page');
+          return {
+            Component: () => (
+              <ProtectedRoute permission={PERMISSIONS.materials.read}>
+                <MaterialsPage />
+              </ProtectedRoute>
+            ),
+          };
+        },
+      },
+      {
         path: ROUTES.systemManagement,
         lazy: async () => {
           const { SystemManagementPage } = await import('@/pages/system-management-page');
