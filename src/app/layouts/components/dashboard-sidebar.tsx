@@ -212,6 +212,18 @@ export function DashboardSidebar({
               {t('nav.banners')}
             </NavLink>
           )}
+          {Object.values(PERMISSIONS.ourTeam).some((permission) => can(permission)) && (
+            <NavLink
+              to={ROUTES.ourTeam}
+              onClick={handleNavigation}
+              className={({ isActive }) =>
+                `flex min-h-12 items-center gap-3 rounded-xl px-2 ${isActive ? 'bg-card text-primary' : 'text-card hover:bg-card/5'}`
+              }
+            >
+              <Icon name="ourTeam" className="size-5 shrink-0" />
+              {t('nav.ourTeam')}
+            </NavLink>
+          )}
 
           {(can(PERMISSIONS.roles.read) || can(PERMISSIONS.employees.read)) && (
             <SidebarSection

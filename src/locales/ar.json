@@ -210,7 +210,8 @@
     "notifications": "إرسال الإشعارات",
     "materialsManagement": "إدارة المواد العلمية",
     "materials": "المواد العلمية",
-    "banners": "البنرات"
+    "banners": "البنرات",
+    "ourTeam": "فريق العمل"
   },
   "auth": {
     "splash": {
@@ -505,7 +506,9 @@
     "Materials": "المواد العلمية",
     "materials": "المواد العلمية",
     "Banners": "البنرات",
-    "banners": "البنرات"
+    "banners": "البنرات",
+    "OurTeams": "فريق العمل",
+    "ourTeams": "فريق العمل"
   },
   "permissionActions": {
     "Record": "تسجيل",
@@ -1236,6 +1239,64 @@
       "lastMonth": "الشهر الماضي",
       "thisYear": "هذا العام",
       "lastYear": "العام الماضي"
+    }
+  },
+  "ourTeam": {
+    "title": "فريق العمل",
+    "description": "إدارة أعضاء فريق العمل والمدربين الظاهرين في المنصة.",
+    "create": "إضافة عضو جديد",
+    "viewTitle": "عرض عضو الفريق",
+    "fields": {
+      "id": "المعرف",
+      "image": "الصورة",
+      "title": "الاسم / اللقب",
+      "titleAr": "الاسم (بالعربية)",
+      "titleEn": "الاسم (بالإنجليزية)",
+      "description": "النبذة التعريفية",
+      "descriptionAr": "الوصف (بالعربية)",
+      "descriptionEn": "الوصف (بالإنجليزية)",
+      "careerField": "التخصص المهني",
+      "socialLinks": "روابط التواصل",
+      "platformName": "المنصة",
+      "url": "الرابط",
+      "status": "الحالة"
+    },
+    "form": {
+      "createTitle": "إضافة عضو فريق جديد",
+      "editTitle": "تعديل بيانات عضو الفريق",
+      "titleArPlaceholder": "أدخل الاسم بالعربية",
+      "titleEnPlaceholder": "أدخل الاسم بالإنجليزية",
+      "descriptionArPlaceholder": "أدخل النبذة أو الدور الوظيفي بالعربية",
+      "descriptionEnPlaceholder": "أدخل النبذة أو الدور الوظيفي بالإنجليزية",
+      "careerFieldPlaceholder": "اختر التخصص المهني",
+      "uploadPhoto": "رفع صورة",
+      "dragDrop": "اسحب وأفلت الصورة هنا",
+      "dragDropHint": "صورة PNG أو JPG بحد أقصى 5 ميجابايت",
+      "replaceHint": "انقر أو اسحب صورة جديدة لاستبدال الحالية",
+      "addSocial": "إضافة رابط",
+      "platformPlaceholder": "مثال: LinkedIn أو Facebook",
+      "urlPlaceholder": "https://...",
+      "noCareerFields": "لا توجد تخصصات مهنية مضافة حاليًا."
+    },
+    "validation": {
+      "titleRequired": "أدخل اسم العضو بالعربية أو الإنجليزية.",
+      "descriptionRequired": "أدخل النبذة بالعربية أو الإنجليزية.",
+      "careerFieldRequired": "اختر التخصص المهني.",
+      "imageRequired": "يرجى رفع صورة عضو الفريق.",
+      "imageType": "يُسمح فقط بصور PNG و JPG.",
+      "imageSize": "يجب ألا يتجاوز حجم الصورة 5 ميجابايت.",
+      "socialPlatformRequired": "اسم المنصة مطلوب.",
+      "socialUrlInvalid": "أدخل رابطًا صحيحًا يبدأ بـ http:// أو https://."
+    },
+    "delete": {
+      "title": "حذف أعضاء الفريق",
+      "singleTitle": "حذف عضو الفريق",
+      "singleDescription": "هل تريد حذف عضو الفريق هذا؟"
+    },
+    "feedback": {
+      "created": "تمت إضافة عضو الفريق بنجاح.",
+      "updated": "تم حفظ التغييرات بنجاح.",
+      "deleted": "تم حذف عضو الفريق بنجاح."
     }
   }
 }

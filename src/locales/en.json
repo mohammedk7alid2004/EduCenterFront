@@ -210,7 +210,8 @@
     "notifications": "Send Notifications",
     "materialsManagement": "Materials Management",
     "materials": "Materials",
-    "banners": "Banners"
+    "banners": "Banners",
+    "ourTeam": "Our Team"
   },
   "auth": {
     "splash": {
@@ -505,7 +506,9 @@
     "Materials": "Materials",
     "materials": "Materials",
     "Banners": "Banners",
-    "banners": "Banners"
+    "banners": "Banners",
+    "OurTeams": "Our Team",
+    "ourTeams": "Our Team"
   },
   "permissionActions": {
     "Record": "Record",
@@ -1236,6 +1239,64 @@
       "lastMonth": "Last Month",
       "thisYear": "This Year",
       "lastYear": "Last Year"
+    }
+  },
+  "ourTeam": {
+    "title": "Our Team",
+    "description": "Manage instructors, specialists, and team members shown on the platform.",
+    "create": "Add Team Member",
+    "viewTitle": "View Team Member",
+    "fields": {
+      "id": "ID",
+      "image": "Photo",
+      "title": "Name / Title",
+      "titleAr": "Name (Arabic)",
+      "titleEn": "Name (English)",
+      "description": "Bio / Description",
+      "descriptionAr": "Description (Arabic)",
+      "descriptionEn": "Description (English)",
+      "careerField": "Career Field",
+      "socialLinks": "Social Media Links",
+      "platformName": "Platform",
+      "url": "Profile URL",
+      "status": "Status"
+    },
+    "form": {
+      "createTitle": "Add Team Member",
+      "editTitle": "Edit Team Member",
+      "titleArPlaceholder": "Enter name in Arabic",
+      "titleEnPlaceholder": "Enter name in English",
+      "descriptionArPlaceholder": "Enter bio or role description in Arabic",
+      "descriptionEnPlaceholder": "Enter bio or role description in English",
+      "careerFieldPlaceholder": "Select Career Field",
+      "uploadPhoto": "Upload Photo",
+      "dragDrop": "Drag & Drop Photo Here",
+      "dragDropHint": "PNG or JPG image up to 5 MB",
+      "replaceHint": "Click or drag a new photo to replace the current one",
+      "addSocial": "Add Link",
+      "platformPlaceholder": "e.g. LinkedIn, Facebook",
+      "urlPlaceholder": "https://...",
+      "noCareerFields": "No career fields available yet."
+    },
+    "validation": {
+      "titleRequired": "Enter the member name in Arabic or English.",
+      "descriptionRequired": "Enter the description in Arabic or English.",
+      "careerFieldRequired": "Select a career field.",
+      "imageRequired": "Please upload a member photo.",
+      "imageType": "Only PNG and JPG images are supported.",
+      "imageSize": "Image size must not exceed 5 MB.",
+      "socialPlatformRequired": "Platform name is required.",
+      "socialUrlInvalid": "Enter a valid URL starting with http:// or https://."
+    },
+    "delete": {
+      "title": "Delete Team Members",
+      "singleTitle": "Delete Team Member",
+      "singleDescription": "Do you want to delete this team member?"
+    },
+    "feedback": {
+      "created": "Team member added successfully.",
+      "updated": "The changes have been saved successfully.",
+      "deleted": "Team member deleted successfully."
     }
   }
 }

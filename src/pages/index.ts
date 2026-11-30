@@ -9,6 +9,7 @@ export { GroupsPage } from './groups-page';
 export { LoginPage } from './login-page';
 export { MaterialsPage } from './materials-page';
 export { NotificationsPage } from './notifications-page';
+export { OurTeamPage } from './our-team-page';
 export { PasswordRecoveryPage } from './password-recovery-page';
 export { ProfilePage } from './profile-page';
 export { RolesPage } from './roles-page';

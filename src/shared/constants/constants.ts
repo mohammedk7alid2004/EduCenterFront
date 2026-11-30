@@ -51,6 +51,7 @@ export const ROUTES = {
   notifications: '/notifications',
   materials: '/materials',
   banners: '/banners',
+  ourTeam: '/our-team',
 } as const;
 export const API_ENDPOINTS = {
   students: {
@@ -210,6 +211,18 @@ export const API_ENDPOINTS = {
     delete: '/v1/Banners/Delete',
     toggleStatus: (id: string) => `/v1/Banners/ToggleStatus/${encodeURIComponent(id)}`,
   },
+  ourTeam: {
+    getAll: '/v1/OurTeams/GetAll',
+    detail: (id: string) => `/v1/OurTeams/ShowOneDetails/${encodeURIComponent(id)}`,
+    create: '/v1/OurTeams/Create',
+    update: '/v1/OurTeams/Update',
+    delete: '/v1/OurTeams/Delete',
+    toggleStatus: (id: string) => `/v1/OurTeams/ToggleStatus/${encodeURIComponent(id)}`,
+    export: '/v1/OurTeams/Export',
+    template: '/v1/OurTeams/Template',
+    import: '/v1/OurTeams/Import',
+    careerFields: '/v1/select-menu/GetCareerFields',
+  },
   dashboardNotifications: {
     getAll: '/v1/DashboardNotifications',
     markRead: (id: string) => `/v1/DashboardNotifications/Read/${encodeURIComponent(id)}`,
@@ -237,5 +250,6 @@ export const QUERY_KEYS = {
   notifications: ['notifications'],
   materials: ['materials'],
   banners: ['banners'],
+  ourTeam: ['our-team'],
   dashboardNotifications: ['dashboard-notifications'],
 } as const;

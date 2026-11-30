@@ -139,6 +139,15 @@ export const PERMISSIONS = {
     delete: 'Banners.Delete',
     toggleStatus: 'Banners.ToggleStatus',
   },
+  ourTeam: {
+    create: 'OurTeams.Create',
+    update: 'OurTeams.Update',
+    delete: 'OurTeams.Delete',
+    toggleStatus: 'OurTeams.ToggleStatus',
+    export: 'OurTeams.ExportData',
+    template: 'OurTeams.GetExcelTemplate',
+    import: 'OurTeams.UploadExcel',
+  },
 } as const;
 export const RESERVED_ROLE_NAMES = ['superadmin', 'customer', 'user'] as const;
 export function isReservedRole(name: string): boolean {
@@ -169,6 +178,7 @@ const DEFAULT_ROUTE_ACCESS = [
   { route: ROUTES.students, permissions: [PERMISSIONS.students.read] },
   { route: ROUTES.materials, permissions: [PERMISSIONS.materials.read] },
   { route: ROUTES.banners, permissions: [PERMISSIONS.banners.read] },
+  { route: ROUTES.ourTeam, permissions: Object.values(PERMISSIONS.ourTeam) },
   { route: ROUTES.attendance, permissions: [PERMISSIONS.attendance.read] },
   { route: ROUTES.roles, permissions: [PERMISSIONS.roles.read] },
   { route: ROUTES.employees, permissions: [PERMISSIONS.employees.read] },
