@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Button, Input, Select } from '@/shared/components';
+import { Button, DatePicker, Select } from '@/shared/components';
 import { BANNER_FILE_TYPE } from '../constants';
 
 export function BannerFilters({
@@ -20,23 +20,20 @@ export function BannerFilters({
   return (
     <>
       <div className="grid grid-cols-1 items-end gap-4 sm:grid-cols-3">
-        <Input
+        <DatePicker
           id="banner-start-date-filter"
-          type="date"
           label={t('banners.fields.startDate')}
           value={startDateFrom}
-          endIcon="calendar"
-          className="[&::-webkit-calendar-picker-indicator]:absolute [&::-webkit-calendar-picker-indicator]:inset-y-0 [&::-webkit-calendar-picker-indicator]:end-3 [&::-webkit-calendar-picker-indicator]:w-8 [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-0"
-          onChange={(event) => onChange('startDateFrom', event.target.value)}
+          clearable
+          onChange={(value) => onChange('startDateFrom', value)}
         />
-        <Input
+        <DatePicker
           id="banner-end-date-filter"
-          type="date"
           label={t('banners.fields.endDate')}
           value={endDateTo}
-          endIcon="calendar"
-          className="[&::-webkit-calendar-picker-indicator]:absolute [&::-webkit-calendar-picker-indicator]:inset-y-0 [&::-webkit-calendar-picker-indicator]:end-3 [&::-webkit-calendar-picker-indicator]:w-8 [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-0"
-          onChange={(event) => onChange('endDateTo', event.target.value)}
+          clearable
+          minDate={startDateFrom || undefined}
+          onChange={(value) => onChange('endDateTo', value)}
         />
         <Select
           id="banner-filetype-filter"

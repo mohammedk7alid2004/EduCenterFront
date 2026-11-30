@@ -1219,5 +1219,23 @@
       "deleted": "The Banner Has Been Deleted Successfully",
       "deletedMany": "All Banners Has Been Deleted Successfully"
     }
+  },
+  "datePicker": {
+    "placeholder": "DD/MM/YYYY",
+    "open": "Open calendar",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "apply": "Apply",
+    "clear": "Clear",
+    "presets": {
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "thisWeek": "This Week",
+      "lastWeek": "Last Week",
+      "thisMonth": "This Month",
+      "lastMonth": "Last Month",
+      "thisYear": "This Year",
+      "lastYear": "Last Year"
+    }
   }
 }

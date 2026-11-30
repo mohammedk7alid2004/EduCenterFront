@@ -6,6 +6,7 @@ import { useOnline } from '@/shared/hooks';
 import { setServerErrors } from '@/shared/utils';
 import {
   Button,
+  DatePicker,
   ErrorState,
   FeedbackDialog,
   Icon,
@@ -83,6 +84,7 @@ function BannerForm({ banner, onClose }: { banner?: BannerDto; onClose: () => vo
   });
 
   const selectedFile = watch('file');
+  const startDate = watch('startDate');
   const createMutation = useCreateBanner();
   const updateMutation = useUpdateBanner(banner?.id ?? '');
   const mutation = banner ? updateMutation : createMutation;
@@ -158,29 +160,44 @@ function BannerForm({ banner, onClose }: { banner?: BannerDto; onClose: () => vo
               maxLength={BANNER_VALIDATION.redirectLinkMax}
             />
           </div>
-          <Input
-            {...register('startDate')}
-            type="date"
-            label={t('banners.fields.startDate')}
-            requiredAsterisk
-            endIcon="calendar"
-            className="[&::-webkit-calendar-picker-indicator]:absolute [&::-webkit-calendar-picker-indicator]:inset-y-0 [&::-webkit-calendar-picker-indicator]:end-3 [&::-webkit-calendar-picker-indicator]:w-8 [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-0"
-            error={errors.startDate?.message}
+          <Controller
+            name="startDate"
+            control={control}
+            render={({ field }) => (
+              <DatePicker
+                id="banner-start-date"
+                label={t('banners.fields.startDate')}
+                placeholder={t('banners.form.startDatePlaceholder')}
+                requiredAsterisk
+                value={field.value}
+                onChange={field.onChange}
+                onBlur={field.onBlur}
+                error={errors.startDate?.message}
+              />
+            )}
           />
-          <Input
-            {...register('endDate')}
-            type="date"
-            label={t('banners.fields.endDate')}
-            requiredAsterisk
-            endIcon="calendar"
-            className="[&::-webkit-calendar-picker-indicator]:absolute [&::-webkit-calendar-picker-indicator]:inset-y-0 [&::-webkit-calendar-picker-indicator]:end-3 [&::-webkit-calendar-picker-indicator]:w-8 [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-0"
-            error={errors.endDate?.message}
+          <Controller
+            name="endDate"
+            control={control}
+            render={({ field }) => (
+              <DatePicker
+                id="banner-end-date"
+                label={t('banners.fields.endDate')}
+                placeholder={t('banners.form.endDatePlaceholder')}
+                requiredAsterisk
+                value={field.value}
+                minDate={startDate || undefined}
+                onChange={field.onChange}
+                onBlur={field.onBlur}
+                error={errors.endDate?.message}
+              />
+            )}
           />
           <Controller
             name="isActive"
             control={control}
             render={({ field }) => (
-              <div className="flex h-[50px] items-center justify-between rounded-full border border-muted/60 bg-card px-4">
+              <div className="flex h-10 items-center justify-between rounded-full border border-muted/60 bg-card px-4">
                 <span className="text-sm font-medium text-foreground">
                   {t('banners.fields.status')}
                 </span>

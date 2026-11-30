@@ -1219,5 +1219,23 @@
       "deleted": "تم حذف البنر بنجاح.",
       "deletedMany": "تم حذف جميع البنرات بنجاح."
     }
+  },
+  "datePicker": {
+    "placeholder": "يوم / شهر / سنة",
+    "open": "فتح التقويم",
+    "previousMonth": "الشهر السابق",
+    "nextMonth": "الشهر التالي",
+    "apply": "تطبيق",
+    "clear": "مسح",
+    "presets": {
+      "today": "اليوم",
+      "yesterday": "أمس",
+      "thisWeek": "هذا الأسبوع",
+      "lastWeek": "الأسبوع الماضي",
+      "thisMonth": "هذا الشهر",
+      "lastMonth": "الشهر الماضي",
+      "thisYear": "هذا العام",
+      "lastYear": "العام الماضي"
+    }
   }
 }

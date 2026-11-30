@@ -4,7 +4,6 @@ import {
   Image,
   FileSpreadsheet,
   FileText,
-  FolderOpen,
   PlayCircle,
   Download,
   Clock,
@@ -178,6 +177,24 @@ function BannersIcon(props: ComponentProps<'svg'>) {
   );
 }
 
+function MaterialsGroupIcon(props: ComponentProps<'svg'>) {
+  return createElement(
+    'svg',
+    {
+      viewBox: '0 0 24 24',
+      fill: 'none',
+      stroke: 'currentColor',
+      strokeWidth: 1.7,
+      strokeLinecap: 'round',
+      strokeLinejoin: 'round',
+      ...props,
+    },
+    createElement('rect', { x: 3.5, y: 3, width: 17, height: 18, rx: 3.5 }),
+    createElement('path', { d: 'M8.5 3v6l3.5-2.1L15.5 9V3' }),
+    createElement('path', { d: 'M12.5 13.8h4M9.5 17h7' }),
+  );
+}
+
 export const icons = {
   monitor: Monitor,
   smartphone: Smartphone,
@@ -188,7 +205,7 @@ export const icons = {
   excel: FileSpreadsheet,
   pdfFile: FileText,
   videoPlay: PlayCircle,
-  materialsGroup: FolderOpen,
+  materialsGroup: MaterialsGroupIcon,
   materialFile: FileText,
   scheduleGrid: ScheduleGridIcon,
   scheduleList: ScheduleListIcon,
