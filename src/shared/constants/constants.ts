@@ -2,6 +2,7 @@ export const FEEDBACK_DISMISS_DELAY_MS = 2500;
 export const SIDEBAR_GROUP = {
   schedule: 'schedule',
   materials: 'materials',
+  teamManagement: 'teamManagement',
   system: 'system',
 } as const;
 export const APP_NAME = import.meta.env.VITE_APP_NAME ?? 'EduCenter';
@@ -52,6 +53,7 @@ export const ROUTES = {
   materials: '/materials',
   banners: '/banners',
   ourTeam: '/our-team',
+  careerFields: '/career-fields',
 } as const;
 export const API_ENDPOINTS = {
   students: {
@@ -223,6 +225,17 @@ export const API_ENDPOINTS = {
     import: '/v1/OurTeams/Import',
     careerFields: '/v1/select-menu/GetCareerFields',
   },
+  careerFields: {
+    getAll: '/v1/CareerFields/GetAll',
+    detail: (id: string) => `/v1/CareerFields/ShowOneDetails/${encodeURIComponent(id)}`,
+    create: '/v1/CareerFields/Create',
+    update: '/v1/CareerFields/Update',
+    delete: '/v1/CareerFields/Delete',
+    toggleStatus: (id: string) => `/v1/CareerFields/ToggleStatus/${encodeURIComponent(id)}`,
+    export: '/v1/CareerFields/Export',
+    template: '/v1/CareerFields/Template',
+    import: '/v1/CareerFields/Import',
+  },
   dashboardNotifications: {
     getAll: '/v1/DashboardNotifications',
     markRead: (id: string) => `/v1/DashboardNotifications/Read/${encodeURIComponent(id)}`,
@@ -251,5 +264,6 @@ export const QUERY_KEYS = {
   materials: ['materials'],
   banners: ['banners'],
   ourTeam: ['our-team'],
+  careerFields: ['career-fields'],
   dashboardNotifications: ['dashboard-notifications'],
 } as const;

@@ -34,13 +34,23 @@ export function DashboardSidebar({
     can(PERMISSIONS.classrooms.read);
   const isMaterials = location.pathname.startsWith(ROUTES.materials);
   const canMaterials = can(PERMISSIONS.materials.read);
+  const isTeamManagement =
+    location.pathname.startsWith(ROUTES.ourTeam) ||
+    location.pathname.startsWith(ROUTES.careerFields);
+  const canOurTeam = Object.values(PERMISSIONS.ourTeam).some((permission) => can(permission));
+  const canCareerFields = Object.values(PERMISSIONS.careerFields).some((permission) =>
+    can(permission),
+  );
+  const canTeamManagement = canOurTeam || canCareerFields;
   const activeGroup = isSystem
     ? SIDEBAR_GROUP.system
     : isMaterials
       ? SIDEBAR_GROUP.materials
-      : isSchedule
-        ? SIDEBAR_GROUP.schedule
-        : null;
+      : isTeamManagement
+        ? SIDEBAR_GROUP.teamManagement
+        : isSchedule
+          ? SIDEBAR_GROUP.schedule
+          : null;
   const [openGroup, setOpenGroup] = useState<string | null>(activeGroup);
   useEffect(() => {
     setOpenGroup(activeGroup);
@@ -212,17 +222,30 @@ export function DashboardSidebar({
               {t('nav.banners')}
             </NavLink>
           )}
-          {Object.values(PERMISSIONS.ourTeam).some((permission) => can(permission)) && (
-            <NavLink
-              to={ROUTES.ourTeam}
-              onClick={handleNavigation}
-              className={({ isActive }) =>
-                `flex min-h-12 items-center gap-3 rounded-xl px-2 ${isActive ? 'bg-card text-primary' : 'text-card hover:bg-card/5'}`
-              }
+          {canTeamManagement && (
+            <SidebarSection
+              title={t('nav.teamManagement')}
+              icon="teamManagement"
+              expanded={openGroup === SIDEBAR_GROUP.teamManagement}
+              onToggle={() => toggleSection(SIDEBAR_GROUP.teamManagement)}
             >
-              <Icon name="ourTeam" className="size-5 shrink-0" />
-              {t('nav.ourTeam')}
-            </NavLink>
+              {canOurTeam && (
+                <SidebarLink
+                  route={ROUTES.ourTeam}
+                  icon="ourTeam"
+                  label={t('nav.ourTeam')}
+                  onClick={onClose}
+                />
+              )}
+              {canCareerFields && (
+                <SidebarLink
+                  route={ROUTES.careerFields}
+                  icon="careerFields"
+                  label={t('nav.careerFields')}
+                  onClick={onClose}
+                />
+              )}
+            </SidebarSection>
           )}
 
           {(can(PERMISSIONS.roles.read) || can(PERMISSIONS.employees.read)) && (

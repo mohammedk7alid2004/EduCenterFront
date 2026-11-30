@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { OUR_TEAM_VALIDATION } from '../constants';
 import { isValidHttpUrl, isValidOurTeamImageType } from '../utils';
 
-export function createOurTeamSchema(t: TFunction, isEdit: boolean) {
+export function createOurTeamSchema(t: TFunction, isEdit: boolean, arabic: boolean) {
   return z
     .object({
       titleAr: z.string().max(OUR_TEAM_VALIDATION.titleMax).default(''),
@@ -67,12 +67,12 @@ export function createOurTeamSchema(t: TFunction, isEdit: boolean) {
         )
         .default([]),
     })
-    .refine((data) => Boolean(data.titleAr.trim() || data.titleEn.trim()), {
-      path: ['titleEn'],
+    .refine((data) => Boolean((arabic ? data.titleAr : data.titleEn).trim()), {
+      path: [arabic ? 'titleAr' : 'titleEn'],
       message: t('ourTeam.validation.titleRequired'),
     })
-    .refine((data) => Boolean(data.descriptionAr.trim() || data.descriptionEn.trim()), {
-      path: ['descriptionEn'],
+    .refine((data) => Boolean((arabic ? data.descriptionAr : data.descriptionEn).trim()), {
+      path: [arabic ? 'descriptionAr' : 'descriptionEn'],
       message: t('ourTeam.validation.descriptionRequired'),
     });
 }

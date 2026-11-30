@@ -22,11 +22,8 @@ export function ViewOurTeamModal({
         <ErrorState error={query.error} onRetry={() => void query.refetch()} />
       ) : row ? (
         <dl className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
-          <DetailField label={t('ourTeam.fields.titleAr')}>
-            {row.title.ar || t('common.noValue')}
-          </DetailField>
-          <DetailField label={t('ourTeam.fields.titleEn')}>
-            {row.title.en || t('common.noValue')}
+          <DetailField label={t('ourTeam.fields.title')}>
+            {ourTeamLocalizedText(row.title, i18n.language) || t('common.noValue')}
           </DetailField>
           <DetailField label={t('ourTeam.fields.careerField')}>
             {ourTeamLocalizedText(row.careerField, i18n.language) || t('common.noValue')}
@@ -35,13 +32,8 @@ export function ViewOurTeamModal({
             <StatusBadge active={row.isActive} />
           </DetailField>
           <div className="sm:col-span-2">
-            <DetailField label={t('ourTeam.fields.descriptionAr')}>
-              {row.description.ar || t('common.noValue')}
-            </DetailField>
-          </div>
-          <div className="sm:col-span-2">
-            <DetailField label={t('ourTeam.fields.descriptionEn')}>
-              {row.description.en || t('common.noValue')}
+            <DetailField label={t('ourTeam.fields.description')}>
+              {ourTeamLocalizedText(row.description, i18n.language) || t('common.noValue')}
             </DetailField>
           </div>
           {row.socialMediaLinks.length > 0 && (

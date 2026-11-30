@@ -31,10 +31,12 @@ export function isValidHttpUrl(value: string): boolean {
 export function ourTeamFormData(values: OurTeamValues, id?: string): FormData {
   const fd = new FormData();
   if (id) fd.append('Id', id);
-  fd.append('TitleAr', values.titleAr.trim());
-  fd.append('TitleEn', values.titleEn.trim());
-  fd.append('DescriptionAr', values.descriptionAr.trim());
-  fd.append('DescriptionEn', values.descriptionEn.trim());
+  const resolvedTitle = values.titleAr.trim() || values.titleEn.trim();
+  const resolvedDesc = values.descriptionAr.trim() || values.descriptionEn.trim();
+  fd.append('TitleAr', values.titleAr.trim() || resolvedTitle);
+  fd.append('TitleEn', values.titleEn.trim() || resolvedTitle);
+  fd.append('DescriptionAr', values.descriptionAr.trim() || resolvedDesc);
+  fd.append('DescriptionEn', values.descriptionEn.trim() || resolvedDesc);
   fd.append('CareerFieldId', values.careerFieldId);
   if (values.image) fd.append('Image', values.image);
 

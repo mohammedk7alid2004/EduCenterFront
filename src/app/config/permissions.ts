@@ -148,6 +148,15 @@ export const PERMISSIONS = {
     template: 'OurTeams.GetExcelTemplate',
     import: 'OurTeams.UploadExcel',
   },
+  careerFields: {
+    create: 'CareerFields.Create',
+    update: 'CareerFields.Update',
+    delete: 'CareerFields.Delete',
+    toggleStatus: 'CareerFields.ToggleStatus',
+    export: 'CareerFields.ExportExcelFile',
+    template: 'CareerFields.GetTemplateExcelFile',
+    import: 'CareerFields.ImportExcelFile',
+  },
 } as const;
 export const RESERVED_ROLE_NAMES = ['superadmin', 'customer', 'user'] as const;
 export function isReservedRole(name: string): boolean {
@@ -179,6 +188,7 @@ const DEFAULT_ROUTE_ACCESS = [
   { route: ROUTES.materials, permissions: [PERMISSIONS.materials.read] },
   { route: ROUTES.banners, permissions: [PERMISSIONS.banners.read] },
   { route: ROUTES.ourTeam, permissions: Object.values(PERMISSIONS.ourTeam) },
+  { route: ROUTES.careerFields, permissions: Object.values(PERMISSIONS.careerFields) },
   { route: ROUTES.attendance, permissions: [PERMISSIONS.attendance.read] },
   { route: ROUTES.roles, permissions: [PERMISSIONS.roles.read] },
   { route: ROUTES.employees, permissions: [PERMISSIONS.employees.read] },

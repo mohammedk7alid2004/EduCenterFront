@@ -211,7 +211,9 @@
     "materialsManagement": "Materials Management",
     "materials": "Materials",
     "banners": "Banners",
-    "ourTeam": "Our Team"
+    "teamManagement": "Team Management",
+    "ourTeam": "Our Team",
+    "careerFields": "Career Fields"
   },
   "auth": {
     "splash": {
@@ -508,7 +510,9 @@
     "Banners": "Banners",
     "banners": "Banners",
     "OurTeams": "Our Team",
-    "ourTeams": "Our Team"
+    "ourTeams": "Our Team",
+    "CareerFields": "Career Fields",
+    "careerFields": "Career Fields"
   },
   "permissionActions": {
     "Record": "Record",
@@ -1297,6 +1301,36 @@
       "created": "Team member added successfully.",
       "updated": "The changes have been saved successfully.",
       "deleted": "Team member deleted successfully."
+    }
+  },
+  "careerFields": {
+    "title": "Career Fields",
+    "description": "Manage specialist fields and roles assigned to team members.",
+    "create": "Add Career Field",
+    "viewTitle": "View Career Field",
+    "fields": {
+      "id": "ID",
+      "name": "Career Field Name",
+      "status": "Status"
+    },
+    "form": {
+      "createTitle": "Add Career Field",
+      "editTitle": "Edit Career Field",
+      "namePlaceholder": "Enter career field name"
+    },
+    "validation": {
+      "nameRequired": "Career field name is required.",
+      "nameMax": "Career field name must not exceed 150 characters."
+    },
+    "delete": {
+      "title": "Delete Career Fields",
+      "singleTitle": "Delete Career Field",
+      "singleDescription": "Do you want to delete this career field?"
+    },
+    "feedback": {
+      "created": "Career field added successfully.",
+      "updated": "The changes have been saved successfully.",
+      "deleted": "Career field deleted successfully."
     }
   }
 }

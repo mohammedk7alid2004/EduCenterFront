@@ -54,6 +54,7 @@ function OurTeamForm({
   onClose: () => void;
 }): JSX.Element {
   const { t, i18n } = useTranslation();
+  const arabic = i18n.language.startsWith('ar');
   const online = useOnline();
   const [success, setSuccess] = useState(false);
   const [dragging, setDragging] = useState(false);
@@ -67,7 +68,10 @@ function OurTeamForm({
   }, [objectUrl]);
 
   const isEdit = Boolean(member);
-  const schema = createOurTeamSchema(t, isEdit);
+  const schema = createOurTeamSchema(t, isEdit, arabic);
+
+  const singleTitle = ourTeamLocalizedText(member?.title, i18n.language);
+  const singleDesc = ourTeamLocalizedText(member?.description, i18n.language);
 
   const {
     register,
@@ -80,10 +84,10 @@ function OurTeamForm({
   } = useForm<OurTeamValues>({
     resolver: zodResolver(schema),
     defaultValues: {
-      titleAr: member?.title.ar ?? '',
-      titleEn: member?.title.en ?? '',
-      descriptionAr: member?.description.ar ?? '',
-      descriptionEn: member?.description.en ?? '',
+      titleAr: singleTitle,
+      titleEn: singleTitle,
+      descriptionAr: singleDesc,
+      descriptionEn: singleDesc,
       careerFieldId: member?.careerFieldId ?? '',
       image: null,
       socialMediaLinks: member?.socialMediaLinks ?? [],
@@ -124,6 +128,8 @@ function OurTeamForm({
   }
 
   const previewUrl = objectUrl ?? member?.image ?? null;
+  const titleField = arabic ? 'titleAr' : 'titleEn';
+  const descField = arabic ? 'descriptionAr' : 'descriptionEn';
 
   return (
     <Modal title={title} icon="ourTeam" size="form" onClose={onClose} pending={mutation.isPending}>
@@ -131,10 +137,21 @@ function OurTeamForm({
         noValidate
         onSubmit={handleSubmit((values) => {
           if (online && !careerFields.error) {
-            mutation.mutate(values, {
-              onSuccess: () => setSuccess(true),
-              onError: (error) => setServerErrors(error, setError, {}),
-            });
+            const activeTitle = (arabic ? values.titleAr : values.titleEn).trim();
+            const activeDesc = (arabic ? values.descriptionAr : values.descriptionEn).trim();
+            mutation.mutate(
+              {
+                ...values,
+                titleAr: activeTitle,
+                titleEn: activeTitle,
+                descriptionAr: activeDesc,
+                descriptionEn: activeDesc,
+              },
+              {
+                onSuccess: () => setSuccess(true),
+                onError: (error) => setServerErrors(error, setError, {}),
+              },
+            );
           }
         })}
       >
@@ -158,80 +175,63 @@ function OurTeamForm({
           className="grid min-w-0 grid-cols-1 gap-x-4 gap-y-5 sm:grid-cols-2"
         >
           <Input
-            {...register('titleAr')}
-            label={t('ourTeam.fields.titleAr')}
-            placeholder={t('ourTeam.form.titleArPlaceholder')}
-            error={errors.titleAr?.message}
+            {...register(titleField)}
+            label={t('ourTeam.fields.title')}
+            placeholder={t(
+              arabic ? 'ourTeam.form.titleArPlaceholder' : 'ourTeam.form.titleEnPlaceholder',
+            )}
+            requiredAsterisk
+            error={errors[titleField]?.message}
             maxLength={OUR_TEAM_VALIDATION.titleMax}
           />
-          <Input
-            {...register('titleEn')}
-            label={t('ourTeam.fields.titleEn')}
-            placeholder={t('ourTeam.form.titleEnPlaceholder')}
-            error={errors.titleEn?.message}
-            maxLength={OUR_TEAM_VALIDATION.titleMax}
+
+          <Controller
+            name="careerFieldId"
+            control={control}
+            render={({ field }) => (
+              <RadioSelect
+                ref={field.ref}
+                name={field.name}
+                value={field.value ?? ''}
+                onBlur={field.onBlur}
+                onChange={(event) => field.onChange(event.target.value)}
+                requiredAsterisk
+                label={t('ourTeam.fields.careerField')}
+                error={errors.careerFieldId?.message}
+                options={(careerFields.data ?? []).map((item) => ({
+                  id: item.id,
+                  name: ourTeamLocalizedText(item.name, i18n.language),
+                }))}
+                placeholder={t(
+                  careerFields.isPending
+                    ? 'common.loading'
+                    : (careerFields.data?.length ?? 0) === 0
+                      ? 'ourTeam.form.noCareerFields'
+                      : 'ourTeam.form.careerFieldPlaceholder',
+                )}
+                disabled={careerFields.isPending || Boolean(careerFields.error)}
+              />
+            )}
           />
 
           <div className="sm:col-span-2">
-            <Controller
-              name="careerFieldId"
-              control={control}
-              render={({ field }) => (
-                <RadioSelect
-                  ref={field.ref}
-                  name={field.name}
-                  value={field.value ?? ''}
-                  onBlur={field.onBlur}
-                  onChange={(event) => field.onChange(event.target.value)}
-                  requiredAsterisk
-                  label={t('ourTeam.fields.careerField')}
-                  error={errors.careerFieldId?.message}
-                  options={(careerFields.data ?? []).map((item) => ({
-                    id: item.id,
-                    name: ourTeamLocalizedText(item.name, i18n.language),
-                  }))}
-                  placeholder={t(
-                    careerFields.isPending
-                      ? 'common.loading'
-                      : (careerFields.data?.length ?? 0) === 0
-                        ? 'ourTeam.form.noCareerFields'
-                        : 'ourTeam.form.careerFieldPlaceholder',
-                  )}
-                  disabled={careerFields.isPending || Boolean(careerFields.error)}
-                />
+            <label className="mb-1.5 block text-sm font-medium text-foreground">
+              {t('ourTeam.fields.description')}
+              <span className="ms-1 text-danger">*</span>
+            </label>
+            <textarea
+              {...register(descField)}
+              rows={3}
+              maxLength={OUR_TEAM_VALIDATION.descriptionMax}
+              placeholder={t(
+                arabic
+                  ? 'ourTeam.form.descriptionArPlaceholder'
+                  : 'ourTeam.form.descriptionEnPlaceholder',
               )}
-            />
-          </div>
-
-          <div>
-            <label className="mb-1.5 block text-sm font-medium text-foreground">
-              {t('ourTeam.fields.descriptionAr')}
-            </label>
-            <textarea
-              {...register('descriptionAr')}
-              rows={3}
-              maxLength={OUR_TEAM_VALIDATION.descriptionMax}
-              placeholder={t('ourTeam.form.descriptionArPlaceholder')}
               className="w-full rounded-xl border border-muted/60 bg-card px-4 py-2.5 text-sm outline-none transition placeholder:text-muted/60 focus:border-primary"
             />
-            {errors.descriptionAr?.message && (
-              <p className="mt-1 text-xs text-danger">{errors.descriptionAr.message}</p>
-            )}
-          </div>
-
-          <div>
-            <label className="mb-1.5 block text-sm font-medium text-foreground">
-              {t('ourTeam.fields.descriptionEn')}
-            </label>
-            <textarea
-              {...register('descriptionEn')}
-              rows={3}
-              maxLength={OUR_TEAM_VALIDATION.descriptionMax}
-              placeholder={t('ourTeam.form.descriptionEnPlaceholder')}
-              className="w-full rounded-xl border border-muted/60 bg-card px-4 py-2.5 text-sm outline-none transition placeholder:text-muted/60 focus:border-primary"
-            />
-            {errors.descriptionEn?.message && (
-              <p className="mt-1 text-xs text-danger">{errors.descriptionEn.message}</p>
+            {errors[descField]?.message && (
+              <p className="mt-1 text-xs text-danger">{errors[descField]?.message}</p>
             )}
           </div>
 
@@ -297,7 +297,7 @@ function OurTeamForm({
                 <div className="flex min-w-0 items-center gap-3">
                   <img
                     src={previewUrl}
-                    alt={selectedFile?.name ?? member?.title.en ?? ''}
+                    alt={selectedFile?.name ?? singleTitle}
                     className="size-14 shrink-0 rounded-xl border border-border object-cover"
                   />
                   <p className="truncate text-xs text-muted">{t('ourTeam.form.replaceHint')}</p>

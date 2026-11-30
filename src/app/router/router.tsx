@@ -157,6 +157,19 @@ export const router = createBrowserRouter([
         },
       },
       {
+        path: ROUTES.careerFields,
+        lazy: async () => {
+          const { CareerFieldsPage } = await import('@/pages/career-fields-page');
+          return {
+            Component: () => (
+              <ProtectedRoute anyPermissions={Object.values(PERMISSIONS.careerFields)}>
+                <CareerFieldsPage />
+              </ProtectedRoute>
+            ),
+          };
+        },
+      },
+      {
         path: ROUTES.systemManagement,
         lazy: async () => {
           const { SystemManagementPage } = await import('@/pages/system-management-page');
