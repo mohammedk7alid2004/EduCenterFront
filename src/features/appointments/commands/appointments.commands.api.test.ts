@@ -45,24 +45,36 @@ describe('appointment command API contract', () => {
     );
   });
 
-  it('serializes every special appointment slot as TimeOnly', async () => {
+  it('sends a special appointment time list as TimeOnly and no separate start or end', async () => {
     vi.mocked(apiClient.post).mockResolvedValue({ data: { isSuccess: true, data: 'id' } });
     await saveAppointment({
       ...values,
       type: 2,
-      slots: [{ startTime: '13:00', endTime: '14:30' }],
+      slots: [
+        { startTime: '10:00', endTime: '12:00' },
+        { startTime: '13:00', endTime: '14:30' },
+      ],
     });
     expect(apiClient.post).toHaveBeenCalledWith(
       API_ENDPOINTS.appointments.create,
       {
-        ...values,
+        groupName: 'Group',
+        subjectId: 'subject',
+        teacherId: 'teacher',
+        classroomId: 'room',
+        levelId: 'level',
+        gradeId: 'grade',
+        days: [6, 2],
+        iteration: 1,
+        numberOfIterations: 5,
+        maxCapacity: 50,
+        notes: '',
+        status: 3,
         type: 2,
         slots: [
           { startTime: '10:00:00', endTime: '12:00:00' },
           { startTime: '13:00:00', endTime: '14:30:00' },
         ],
-        startTime: '10:00:00',
-        endTime: '12:00:00',
       },
       { signal: undefined },
     );

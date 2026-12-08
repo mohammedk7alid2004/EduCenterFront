@@ -11,21 +11,25 @@ export async function saveAppointment(
   id?: string,
   signal?: AbortSignal,
 ): Promise<void> {
-  // A special appointment sends every time range, the one in Start/End included; the API rebuilds
-  // the group from this list alone.
-  const slotValues =
+  // A special appointment keeps every time in its appointments list, so no Start/End is sent for it:
+  // the API builds the whole group from that list alone. A regular one keeps its single range.
+  const toApiTime = (time: string) => `${time.slice(0, 5)}:00`;
+  const { startTime, endTime, slots, ...rest } = values;
+  const payload =
     values.type === APPOINTMENT_TYPE.special
-      ? [{ startTime: values.startTime, endTime: values.endTime }, ...values.slots]
-      : [];
-  const payload = {
-    ...values,
-    startTime: `${values.startTime.slice(0, 5)}:00`,
-    endTime: `${values.endTime.slice(0, 5)}:00`,
-    slots: slotValues.map((slot) => ({
-      startTime: `${slot.startTime.slice(0, 5)}:00`,
-      endTime: `${slot.endTime.slice(0, 5)}:00`,
-    })),
-  };
+      ? {
+          ...rest,
+          slots: slots.map((slot) => ({
+            startTime: toApiTime(slot.startTime),
+            endTime: toApiTime(slot.endTime),
+          })),
+        }
+      : {
+          ...rest,
+          startTime: toApiTime(startTime),
+          endTime: toApiTime(endTime),
+          slots: [],
+        };
   try {
     const { data } = id
       ? await apiClient.put<ApiResult<boolean>>(endpoints.update, { id, ...payload }, { signal })

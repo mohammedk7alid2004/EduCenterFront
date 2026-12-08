@@ -89,8 +89,8 @@ function AppointmentForm({
       notes: appointment?.notes ?? '',
       status: appointment?.status ?? APPOINTMENT_STATUS.active,
       type: appointment?.type ?? APPOINTMENT_TYPE.regular,
-      slots: (appointment?.slots ?? [])
-        .filter((slot) => slot.id !== appointment?.id)
+      slots: [...(appointment?.slots ?? [])]
+        .sort((first, second) => first.slotIndex - second.slotIndex)
         .map((slot) => ({
           startTime: slot.startTime.slice(0, 5),
           endTime: slot.endTime.slice(0, 5),
@@ -343,36 +343,40 @@ function AppointmentForm({
               />
             )}
           />
-          <Controller
-            name="startTime"
-            control={control}
-            render={({ field }) => (
-              <AppointmentTimeField
-                name={field.name}
-                value={field.value}
-                onChange={field.onChange}
-                onBlur={field.onBlur}
-                inputRef={field.ref}
-                label={t('appointments.fields.startTime')}
-                error={errors.startTime?.message}
+          {!isSpecial && (
+            <>
+              <Controller
+                name="startTime"
+                control={control}
+                render={({ field }) => (
+                  <AppointmentTimeField
+                    name={field.name}
+                    value={field.value}
+                    onChange={field.onChange}
+                    onBlur={field.onBlur}
+                    inputRef={field.ref}
+                    label={t('appointments.fields.startTime')}
+                    error={errors.startTime?.message}
+                  />
+                )}
               />
-            )}
-          />
-          <Controller
-            name="endTime"
-            control={control}
-            render={({ field }) => (
-              <AppointmentTimeField
-                name={field.name}
-                value={field.value}
-                onChange={field.onChange}
-                onBlur={field.onBlur}
-                inputRef={field.ref}
-                label={t('appointments.fields.endTime')}
-                error={errors.endTime?.message}
+              <Controller
+                name="endTime"
+                control={control}
+                render={({ field }) => (
+                  <AppointmentTimeField
+                    name={field.name}
+                    value={field.value}
+                    onChange={field.onChange}
+                    onBlur={field.onBlur}
+                    inputRef={field.ref}
+                    label={t('appointments.fields.endTime')}
+                    error={errors.endTime?.message}
+                  />
+                )}
               />
-            )}
-          />
+            </>
+          )}
           {isSpecial && (
             <div className="sm:col-span-2">
               <span className="mb-2 block text-sm font-medium">
@@ -435,12 +439,15 @@ function AppointmentForm({
                   disabled={mutation.isPending}
                   onClick={() => {
                     // Start the new slot an hour after the last known one so it never overlaps by default.
-                    const lastSlot = slotFields[slotFields.length - 1];
-                    const lastEnd = lastSlot
-                      ? watch(`slots.${slotFields.length - 1}.endTime`)
-                      : watch('endTime');
                     const toTime = (minutes: number) =>
                       `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
+                    const lastSlot = slotFields[slotFields.length - 1];
+                    // The list is the only source of times, so an empty one starts from a default.
+                    if (!lastSlot) {
+                      appendSlot({ startTime: '10:00', endTime: '12:00' });
+                      return;
+                    }
+                    const lastEnd = watch(`slots.${slotFields.length - 1}.endTime`);
                     const start = Math.min(timeMinutes(lastEnd) + 60, 23 * 60 + 30);
                     const end = Math.min(start + 120, 23 * 60 + 59);
                     appendSlot({ startTime: toTime(start), endTime: toTime(end) });

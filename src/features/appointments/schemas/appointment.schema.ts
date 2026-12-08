@@ -56,6 +56,8 @@ export function createAppointmentSchema(
     })
     .refine(
       (values) => {
+        // A special appointment takes its times from the appointments list, not from Start/End.
+        if (values.type === APPOINTMENT_TYPE.special) return true;
         const start = timeMinutes(values.startTime);
         const end = appointmentEndMinutes(values.startTime, values.endTime);
         const duration = end - start;
@@ -68,7 +70,7 @@ export function createAppointmentSchema(
     )
     .superRefine((values, context) => {
       if (values.type === APPOINTMENT_TYPE.special) {
-        if (values.slots.length === 0)
+        if (values.slots.length < 2)
           context.addIssue({
             code: z.ZodIssueCode.custom,
             path: ['slots'],
@@ -84,13 +86,11 @@ export function createAppointmentSchema(
               message: t('appointments.validation.time'),
             });
         });
-        const ranges = [
-          { start: timeMinutes(values.startTime), end: appointmentEndMinutes(values.startTime, values.endTime) },
-          ...values.slots.map((slot) => ({
+        const ranges = values.slots
+          .map((slot) => ({
             start: timeMinutes(slot.startTime),
             end: appointmentEndMinutes(slot.startTime, slot.endTime),
-          })),
-        ]
+          }))
           .filter((range) => range.end > range.start)
           .sort((first, second) => first.start - second.start);
         const overlaps = ranges.some(

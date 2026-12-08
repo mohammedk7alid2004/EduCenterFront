@@ -728,7 +728,7 @@
   },
   "appointments": {
     "tabs": { "regular": "Regular Appointment", "special": "Special Appointment" },
-    "noSlots": "No extra appointment times yet.",
+    "noSlots": "No appointment times yet. Add at least two.",
     "addSlot": "Add appointment",
     "removeSlot": "Remove appointment",
     "types": { "regular": "Regular", "special": "Special" },
@@ -774,7 +774,7 @@
     },
     "validation": {
       "positive": "Enter a whole number greater than zero.",
-      "slotsRequired": "Add at least one more appointment time for a special appointment.",
+      "slotsRequired": "A special appointment needs at least two appointment times.",
       "slotsOverlap": "Appointment times must not overlap.",
       "days": "Select at least one day.",
       "time": "End time must be after start time.",
