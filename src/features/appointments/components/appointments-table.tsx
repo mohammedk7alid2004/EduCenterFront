@@ -11,8 +11,8 @@ import {
   type Column,
 } from '@/shared/components';
 import { useDeleteAppointments, useSetAppointmentStatus } from '../commands';
-import { APPOINTMENT_STATUS, APPOINTMENT_ITERATION } from '../constants';
-import { localizedName, formatAppointmentTime } from '../utils';
+import { APPOINTMENT_STATUS, APPOINTMENT_ITERATION, APPOINTMENT_TYPE } from '../constants';
+import { localizedName, formatAppointmentTime, appointmentSlotRanges } from '../utils';
 import type { AppointmentDto } from '../types';
 export function AppointmentsTable({
   rows,
@@ -62,6 +62,24 @@ export function AppointmentsTable({
         ),
     },
     {
+      id: 'type',
+      header: t('appointments.fields.type'),
+      headerClassName: 'min-w-32',
+      cell: (row) => (
+        <span
+          className={`inline-flex rounded-lg border px-3 py-0.5 text-xs ${
+            row.type === APPOINTMENT_TYPE.special
+              ? 'border-info bg-info/10 text-info'
+              : 'border-muted/60 bg-subtle text-tableHeading'
+          }`}
+        >
+          {t(
+            `appointments.types.${Object.entries(APPOINTMENT_TYPE).find(([, value]) => value === row.type)?.[0] ?? 'regular'}`,
+          )}
+        </span>
+      ),
+    },
+    {
       id: 'subject',
       header: t('appointments.fields.subject'),
       headerClassName: 'min-w-40',
@@ -93,6 +111,23 @@ export function AppointmentsTable({
           {formatAppointmentTime(row.startTime, i18n.language)} –{' '}
           {formatAppointmentTime(row.endTime, i18n.language)}
         </bdi>
+      ),
+    },
+    {
+      id: 'appointments',
+      header: t('appointments.fields.appointments'),
+      headerClassName: 'min-w-48',
+      cell: (row) => (
+        <div className="flex flex-wrap gap-1.5">
+          {appointmentSlotRanges(row, i18n.language).map((range) => (
+            <bdi
+              key={range}
+              className="inline-flex rounded-lg border border-muted/60 bg-subtle px-2 py-0.5 text-xs text-tableHeading"
+            >
+              {range}
+            </bdi>
+          ))}
+        </div>
       ),
     },
     {

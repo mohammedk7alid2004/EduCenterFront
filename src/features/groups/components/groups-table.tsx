@@ -3,6 +3,8 @@ import { PERMISSIONS } from '@/app/config';
 import { usePermission } from '@/shared/hooks';
 import { DataTable, Icon, type Column } from '@/shared/components';
 import { groupLocalizedName } from '../utils';
+import { APPOINTMENT_TYPE } from '@/features/appointments/constants';
+import { appointmentSlotRanges } from '@/features/appointments/utils';
 import type { GroupDto } from '../types';
 import { GroupStatusBadge } from './group-status-badge';
 
@@ -49,6 +51,39 @@ export function GroupsTable({
         ) : (
           row.groupName
         ),
+    },
+    {
+      id: 'type',
+      header: t('groups.type'),
+      cell: (row) => (
+        <span
+          className={`inline-flex rounded-lg border px-3 py-0.5 text-xs ${
+            row.type === APPOINTMENT_TYPE.special
+              ? 'border-info bg-info/10 text-info'
+              : 'border-muted/60 bg-subtle text-tableHeading'
+          }`}
+        >
+          {t(
+            `appointments.types.${Object.entries(APPOINTMENT_TYPE).find(([, value]) => value === row.type)?.[0] ?? 'regular'}`,
+          )}
+        </span>
+      ),
+    },
+    {
+      id: 'appointments',
+      header: t('groups.appointments'),
+      cell: (row) => (
+        <div className="flex flex-wrap gap-1.5">
+          {appointmentSlotRanges(row, i18n.language).map((range) => (
+            <bdi
+              key={range}
+              className="inline-flex rounded-lg border border-muted/60 bg-subtle px-2 py-0.5 text-xs text-tableHeading"
+            >
+              {range}
+            </bdi>
+          ))}
+        </div>
+      ),
     },
     {
       id: 'subject',

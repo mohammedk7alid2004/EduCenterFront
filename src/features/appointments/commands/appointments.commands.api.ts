@@ -1,6 +1,7 @@
 import { API_ENDPOINTS } from '@/shared/constants';
 import { apiClient, assertApiSuccess, normalizeApiError, unwrapExcelBlob } from '@/shared/api';
 import type { ApiResult, ExcelImportResult } from '@/shared/types';
+import { APPOINTMENT_TYPE } from '../constants';
 import type { AppointmentFilters, AppointmentValues } from '../types';
 
 const endpoints = API_ENDPOINTS.appointments;
@@ -10,10 +11,20 @@ export async function saveAppointment(
   id?: string,
   signal?: AbortSignal,
 ): Promise<void> {
+  // A special appointment sends every time range, the one in Start/End included; the API rebuilds
+  // the group from this list alone.
+  const slotValues =
+    values.type === APPOINTMENT_TYPE.special
+      ? [{ startTime: values.startTime, endTime: values.endTime }, ...values.slots]
+      : [];
   const payload = {
     ...values,
     startTime: `${values.startTime.slice(0, 5)}:00`,
     endTime: `${values.endTime.slice(0, 5)}:00`,
+    slots: slotValues.map((slot) => ({
+      startTime: `${slot.startTime.slice(0, 5)}:00`,
+      endTime: `${slot.endTime.slice(0, 5)}:00`,
+    })),
   };
   try {
     const { data } = id

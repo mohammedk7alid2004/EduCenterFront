@@ -88,6 +88,8 @@ export function ConnectStudentModal({
     connectMutation.mutate(
       {
         appointmentId: group.id,
+        appointmentIds:
+          group.slots && group.slots.length > 0 ? group.slots.map((slot) => slot.id) : [group.id],
         studentIds: selectedStudents.map((s) => s.id),
       },
       {

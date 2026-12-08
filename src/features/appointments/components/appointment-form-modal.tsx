@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Controller, useForm } from 'react-hook-form';
+import { Controller, useFieldArray, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslation } from 'react-i18next';
 import {
@@ -20,7 +20,7 @@ import {
   useAppointmentGrades,
 } from '../queries';
 import { useSaveAppointment } from '../commands';
-import { APPOINTMENT_ITERATION, APPOINTMENT_STATUS } from '../constants';
+import { APPOINTMENT_ITERATION, APPOINTMENT_STATUS, APPOINTMENT_TYPE } from '../constants';
 import type { AppointmentDto, AppointmentValues } from '../types';
 import { localizedName } from '../utils';
 import { createAppointmentSchema } from '../schemas';
@@ -88,8 +88,19 @@ function AppointmentForm({
       maxCapacity: appointment?.maxCapacity ?? 1,
       notes: appointment?.notes ?? '',
       status: appointment?.status ?? APPOINTMENT_STATUS.active,
+      type: appointment?.type ?? APPOINTMENT_TYPE.regular,
+      slots: (appointment?.slots ?? [])
+        .filter((slot) => slot.id !== appointment?.id)
+        .map((slot) => ({
+          startTime: slot.startTime.slice(0, 5),
+          endTime: slot.endTime.slice(0, 5),
+        })),
     },
   });
+  const { fields: slotFields, append: appendSlot, remove: removeSlot, replace: replaceSlots } =
+    useFieldArray({ control, name: 'slots' });
+  const typeValue = watch('type');
+  const isSpecial = typeValue === APPOINTMENT_TYPE.special;
   const subjectId = watch('subjectId');
   const levelId = watch('levelId');
   const classroomCapacity = classrooms.data?.find(
@@ -139,6 +150,28 @@ function AppointmentForm({
             });
         })}
       >
+        <div className="mb-6 flex flex-wrap gap-3" role="tablist">
+          {Object.entries(APPOINTMENT_TYPE).map(([key, value]) => (
+            <button
+              key={key}
+              type="button"
+              role="tab"
+              aria-selected={typeValue === value}
+              disabled={mutation.isPending}
+              onClick={() => {
+                setValue('type', value, { shouldDirty: true, shouldValidate: true });
+                if (value === APPOINTMENT_TYPE.regular) replaceSlots([]);
+              }}
+              className={`rounded-full border px-6 py-2.5 text-sm font-semibold transition ${
+                typeValue === value
+                  ? 'border-primary bg-primary text-white'
+                  : 'border-muted/60 bg-card text-foreground hover:border-primary'
+              }`}
+            >
+              {t(`appointments.tabs.${key}`)}
+            </button>
+          ))}
+        </div>
         {optionError && (
           <div className="mb-4">
             <ErrorState
@@ -340,6 +373,80 @@ function AppointmentForm({
               />
             )}
           />
+          {isSpecial && (
+            <div className="sm:col-span-2">
+              <span className="mb-2 block text-sm font-medium">
+                {t('appointments.fields.appointments')}
+                <span className="ms-1 text-danger">*</span>
+              </span>
+              <div className="space-y-3 rounded-2xl border border-muted/60 bg-card p-3">
+                {slotFields.length === 0 && (
+                  <p className="text-sm text-muted">{t('appointments.noSlots')}</p>
+                )}
+                {slotFields.map((slotField, index) => (
+                  <div key={slotField.id} className="flex items-end gap-2">
+                    <div className="grid min-w-0 flex-1 grid-cols-1 gap-2 sm:grid-cols-2">
+                      <Controller
+                        name={`slots.${index}.startTime`}
+                        control={control}
+                        render={({ field }) => (
+                          <AppointmentTimeField
+                            name={field.name}
+                            value={field.value}
+                            onChange={field.onChange}
+                            onBlur={field.onBlur}
+                            inputRef={field.ref}
+                            label={t('appointments.fields.startTime')}
+                            error={errors.slots?.[index]?.startTime?.message}
+                          />
+                        )}
+                      />
+                      <Controller
+                        name={`slots.${index}.endTime`}
+                        control={control}
+                        render={({ field }) => (
+                          <AppointmentTimeField
+                            name={field.name}
+                            value={field.value}
+                            onChange={field.onChange}
+                            onBlur={field.onBlur}
+                            inputRef={field.ref}
+                            label={t('appointments.fields.endTime')}
+                            error={errors.slots?.[index]?.endTime?.message}
+                          />
+                        )}
+                      />
+                    </div>
+                    <button
+                      type="button"
+                      disabled={mutation.isPending}
+                      onClick={() => removeSlot(index)}
+                      aria-label={t('appointments.removeSlot')}
+                      title={t('appointments.removeSlot')}
+                      className="mb-1 grid size-9 shrink-0 place-items-center rounded-lg bg-danger/10 text-danger transition hover:bg-danger/20 disabled:opacity-50"
+                    >
+                      <Icon name="close" className="size-4" />
+                    </button>
+                  </div>
+                ))}
+                <Button
+                  type="button"
+                  variant="ghost"
+                  disabled={mutation.isPending}
+                  onClick={() => appendSlot({ startTime: '10:00', endTime: '12:00' })}
+                  className="rounded-xl border border-primary text-primary"
+                >
+                  {t('appointments.addSlot')}
+                  <Icon name="plus" className="size-4" />
+                </Button>
+              </div>
+              {errors.slots?.message && (
+                <p role="alert" className="mt-1 text-xs text-danger">
+                  {errors.slots.message}
+                </p>
+              )}
+            </div>
+          )}
           <div>
             <span id="appointment-days-label" className="mb-2 block text-sm font-medium">
               {t('appointments.fields.days')}

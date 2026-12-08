@@ -28,6 +28,8 @@ const values: AppointmentValues = {
   maxCapacity: 50,
   notes: '',
   status: 3,
+  type: 1,
+  slots: [],
 };
 
 describe('appointment command API contract', () => {
@@ -39,6 +41,29 @@ describe('appointment command API contract', () => {
     expect(apiClient.put).toHaveBeenCalledWith(
       API_ENDPOINTS.appointments.update,
       { ...values, id: 'existing', startTime: '10:00:00', endTime: '12:00:00' },
+      { signal: undefined },
+    );
+  });
+
+  it('serializes every special appointment slot as TimeOnly', async () => {
+    vi.mocked(apiClient.post).mockResolvedValue({ data: { isSuccess: true, data: 'id' } });
+    await saveAppointment({
+      ...values,
+      type: 2,
+      slots: [{ startTime: '13:00', endTime: '14:30' }],
+    });
+    expect(apiClient.post).toHaveBeenCalledWith(
+      API_ENDPOINTS.appointments.create,
+      {
+        ...values,
+        type: 2,
+        slots: [
+          { startTime: '10:00:00', endTime: '12:00:00' },
+          { startTime: '13:00:00', endTime: '14:30:00' },
+        ],
+        startTime: '10:00:00',
+        endTime: '12:00:00',
+      },
       { signal: undefined },
     );
   });

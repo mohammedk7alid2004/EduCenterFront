@@ -11,6 +11,14 @@ export interface GroupEnrolledStudent {
   phoneNumber?: string | null;
 }
 
+export interface GroupSlot {
+  id: string;
+  slotIndex: number;
+  startTime: string;
+  endTime: string;
+  studentsCount: number;
+}
+
 export interface GroupDto extends AuditFields {
   id: string;
   groupName: string;
@@ -35,6 +43,10 @@ export interface GroupDto extends AuditFields {
   studentsCount: number;
   enrolledStudents?: GroupEnrolledStudent[];
   status: number;
+  type: number;
+  specialGroupId: string | null;
+  slotIndex: number;
+  slots: GroupSlot[];
   notes?: string | null;
   isActive: boolean;
 }
@@ -55,5 +67,6 @@ export interface StudentOption {
 
 export interface ConnectStudentsPayload {
   appointmentId: string;
+  appointmentIds: string[];
   studentIds: string[];
 }

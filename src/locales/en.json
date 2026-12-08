@@ -727,6 +727,11 @@
     }
   },
   "appointments": {
+    "tabs": { "regular": "Regular Appointment", "special": "Special Appointment" },
+    "noSlots": "No extra appointment times yet.",
+    "addSlot": "Add appointment",
+    "removeSlot": "Remove appointment",
+    "types": { "regular": "Regular", "special": "Special" },
     "title": "Appointments",
     "export": "Export Excel",
     "importHint": "Download the template, fill in the appointment details (enter comma-separated days such as Saturday, Monday and times as HH:mm such as 15:00), then upload an Excel file. Maximum file size: 10 MB.",
@@ -763,10 +768,14 @@
       "iteration": "Iterations",
       "numberOfIterations": "Number of Iterations",
       "maxCapacity": "Maximum Students",
+      "type": "Type",
+      "appointments": "Appointments",
       "notes": "Notes"
     },
     "validation": {
       "positive": "Enter a whole number greater than zero.",
+      "slotsRequired": "Add at least one more appointment time for a special appointment.",
+      "slotsOverlap": "Appointment times must not overlap.",
       "days": "Select at least one day.",
       "time": "End time must be after start time.",
       "capacity": "Students cannot exceed the classroom capacity ({{count}})."
@@ -959,6 +968,8 @@
     }
   },
   "groups": {
+    "type": "Type",
+    "appointments": "Appointments",
     "title": "Groups",
     "export": "Export Excel",
     "description": "Manage Your Company Branches And Locations",

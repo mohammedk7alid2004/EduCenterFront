@@ -23,6 +23,24 @@ export function formatAppointmentTime(value: string, language: string, compact =
   }).format(date);
 }
 
+export function appointmentSlotRanges(
+  row: {
+    startTime: string;
+    endTime: string;
+    slots?: { startTime: string; endTime: string }[];
+  },
+  language: string,
+): string[] {
+  const ranges =
+    row.slots && row.slots.length > 0
+      ? row.slots.map((slot) => ({ startTime: slot.startTime, endTime: slot.endTime }))
+      : [{ startTime: row.startTime, endTime: row.endTime }];
+  return ranges.map(
+    (range) =>
+      `${formatAppointmentTime(range.startTime, language)} – ${formatAppointmentTime(range.endTime, language)}`,
+  );
+}
+
 export function appointmentDayDate(dayOfWeek: number, from = new Date()): Date {
   const cycleStart = new Date(from.getFullYear(), from.getMonth(), from.getDate());
   cycleStart.setDate(cycleStart.getDate() - ((cycleStart.getDay() + 1) % 7));
