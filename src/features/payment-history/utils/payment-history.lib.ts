@@ -35,22 +35,21 @@ export function formatTimeRange(startTime: string, endTime: string): string {
   return start && end ? `${start} - ${end}` : start || end;
 }
 
-export function getPaidPillClasses(status: number, paidAmount: number, basicPrice: number): string {
-  if (status === PAYMENT_STATUS.partially || (paidAmount > 0 && paidAmount < basicPrice)) {
-    return 'border-info bg-info/10 text-info';
-  }
-  return 'border-primary/40 bg-primary/10 text-primary';
-}
+const STATUS_PILL_CLASSES: Record<number, string> = {
+  [PAYMENT_STATUS.paid]: 'border-success bg-success/10 text-success',
+  [PAYMENT_STATUS.partially]: 'border-info bg-info/10 text-info',
+  [PAYMENT_STATUS.unpaid]: 'border-danger bg-danger/10 text-danger',
+  [PAYMENT_STATUS.exempt]: 'border-primary/40 bg-primary/10 text-primary',
+  [PAYMENT_STATUS.late]: 'border-warning bg-warning/10 text-warning',
+};
 
 export function getPaymentStatusClasses(status: number): string {
-  switch (status) {
-    case PAYMENT_STATUS.paid:
-      return 'border-success bg-success/10 text-success';
-    case PAYMENT_STATUS.partially:
-      return 'border-info bg-info/10 text-info';
-    case PAYMENT_STATUS.exempt:
-      return 'border-primary/40 bg-primary/10 text-primary';
-    default:
-      return 'border-danger/40 bg-danger/10 text-danger';
-  }
+  return STATUS_PILL_CLASSES[status] ?? STATUS_PILL_CLASSES[PAYMENT_STATUS.unpaid];
+}
+
+export function getPaidPillClasses(status: number, paidAmount: number, basicPrice: number): string {
+  if (STATUS_PILL_CLASSES[status]) return STATUS_PILL_CLASSES[status];
+  if (paidAmount >= basicPrice && basicPrice > 0) return STATUS_PILL_CLASSES[PAYMENT_STATUS.paid];
+  if (paidAmount > 0) return STATUS_PILL_CLASSES[PAYMENT_STATUS.partially];
+  return STATUS_PILL_CLASSES[PAYMENT_STATUS.unpaid];
 }

@@ -1,5 +1,7 @@
 import { useTranslation } from 'react-i18next';
-import { DetailField, ErrorState, LoadingState, Modal } from '@/shared/components';
+import { PERMISSIONS } from '@/app/config';
+import { usePermission } from '@/shared/hooks';
+import { Button, DetailField, ErrorState, Icon, LoadingState, Modal } from '@/shared/components';
 import { usePaymentHistory } from '../queries';
 import {
   formatCurrencyEgp,
@@ -9,15 +11,21 @@ import {
   paymentLocalizedName,
 } from '../utils';
 import { PAYMENT_FEE_TYPE } from '../constants';
+import type { PaymentHistoryDto } from '../types';
 
 export function ViewPaymentHistoryModal({
   id,
   onClose,
+  onPayFees,
+  onChangeStatus,
 }: {
   id: string;
   onClose: () => void;
+  onPayFees?: (record: PaymentHistoryDto) => void;
+  onChangeStatus?: (record: PaymentHistoryDto) => void;
 }): JSX.Element {
   const { t, i18n } = useTranslation();
+  const can = usePermission();
   const query = usePaymentHistory(id);
   const row = query.data;
   const currency = t('paymentHistory.currency');
@@ -77,6 +85,27 @@ export function ViewPaymentHistoryModal({
                 {t(`paymentHistory.statuses.${row.status}`)}
               </span>
             </DetailField>
+          )}
+          {(onPayFees || onChangeStatus) && (
+            <div className="col-span-full flex flex-wrap justify-end gap-3 border-t border-border pt-4">
+              {onChangeStatus && can(PERMISSIONS.paymentHistory.changeStatus) && (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  onClick={() => onChangeStatus(row)}
+                  className="border border-primary/40 text-primary hover:bg-primary/5"
+                >
+                  <Icon name="paymentHistory" className="size-4" />
+                  {t('paymentHistory.changeStatus')}
+                </Button>
+              )}
+              {onPayFees && !isExemptView && can(PERMISSIONS.paymentHistory.payFees) && (
+                <Button type="button" onClick={() => onPayFees(row)}>
+                  <Icon name="payFees" className="size-4" />
+                  {t('paymentHistory.payFees')}
+                </Button>
+              )}
+            </div>
           )}
         </dl>
       ) : null}

@@ -9,6 +9,7 @@ export const PAYMENT_STATUS = {
   partially: 2,
   unpaid: 3,
   exempt: 4,
+  late: 5,
 } as const;
 
 export const PAYMENT_FILTER_PARAMS = {

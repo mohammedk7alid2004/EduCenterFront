@@ -1,7 +1,5 @@
 import { createElement, type ComponentProps } from 'react';
 import {
-  Wallet,
-  Banknote,
   UserCheck,
   QrCode,
   Image,
@@ -222,6 +220,47 @@ function NotificationBellIcon(props: ComponentProps<'svg'>) {
   );
 }
 
+function ExpensesManagementIcon(props: ComponentProps<'svg'>) {
+  return createElement(
+    'svg',
+    {
+      viewBox: '0 0 24 24',
+      fill: 'none',
+      stroke: 'currentColor',
+      strokeWidth: 1.7,
+      strokeLinecap: 'round',
+      strokeLinejoin: 'round',
+      ...props,
+    },
+    createElement('rect', { x: 2.5, y: 5, width: 17, height: 11, rx: 2.2 }),
+    createElement('circle', { cx: 11, cy: 10.5, r: 2.3 }),
+    createElement('path', { d: 'M5.5 10.5h.01M16.5 10.5h.01' }),
+    createElement('path', { d: 'M6 19h14a1.8 1.8 0 0 0 1.8-1.8V9' }),
+  );
+}
+
+function PaymentHistoryIcon(props: ComponentProps<'svg'>) {
+  return createElement(
+    'svg',
+    {
+      viewBox: '0 0 24 24',
+      fill: 'none',
+      stroke: 'currentColor',
+      strokeWidth: 1.7,
+      strokeLinecap: 'round',
+      strokeLinejoin: 'round',
+      ...props,
+    },
+    createElement('path', {
+      d: 'M21 12.2V7.5A2.5 2.5 0 0 0 18.5 5h-13A2.5 2.5 0 0 0 3 7.5v8A2.5 2.5 0 0 0 5.5 18h6.2',
+    }),
+    createElement('path', { d: 'M3 9.5h18' }),
+    createElement('path', { d: 'M7 13.8h3.5' }),
+    createElement('circle', { cx: 17.5, cy: 16.5, r: 3.5 }),
+    createElement('path', { d: 'm16 16.5 1.1 1.1 2-2' }),
+  );
+}
+
 export const icons = {
   monitor: Monitor,
   smartphone: Smartphone,
@@ -230,9 +269,9 @@ export const icons = {
   ourTeam: UsersRound,
   careerFields: Briefcase,
   teamManagement: Users,
-  expensesManagement: Wallet,
-  paymentHistory: Banknote,
-  payFees: Wallet,
+  expensesManagement: ExpensesManagementIcon,
+  paymentHistory: PaymentHistoryIcon,
+  payFees: PaymentHistoryIcon,
   userCheck: UserCheck,
   notificationBell: NotificationBellIcon,
   qrCode: QrCode,

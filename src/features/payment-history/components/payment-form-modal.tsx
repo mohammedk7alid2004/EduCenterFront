@@ -6,7 +6,7 @@ import { ApiError } from '@/shared/api';
 import { useOnline } from '@/shared/hooks';
 import { setServerErrors } from '@/shared/utils';
 import { Button, FeedbackDialog, Icon, Input, Modal, Select } from '@/shared/components';
-import { DEFAULT_BASIC_PRICE, PAYMENT_FEE_TYPE } from '../constants';
+import { DEFAULT_BASIC_PRICE, PAYMENT_FEE_TYPE, PAYMENT_STATUS } from '../constants';
 import { paymentLocalizedName } from '../utils';
 import {
   usePaymentContext,
@@ -29,6 +29,7 @@ interface FormValues {
   feeType: number;
   basicPrice: number;
   paidAmount: number;
+  isLate: boolean;
 }
 
 export function PaymentFormModal({
@@ -69,6 +70,7 @@ export function PaymentFormModal({
       feeType: record?.feeType ?? PAYMENT_FEE_TYPE.fullPayment,
       basicPrice: record?.basicPrice ?? DEFAULT_BASIC_PRICE,
       paidAmount: record?.paidAmount ?? (isPayMode ? DEFAULT_BASIC_PRICE : 0),
+      isLate: record?.status === PAYMENT_STATUS.late,
     },
   });
 
@@ -76,6 +78,7 @@ export function PaymentFormModal({
   const selectedGroupId = watch('groupId');
   const selectedLevelId = watch('levelId');
   const selectedFeeType = watch('feeType');
+  const currentPaidAmount = watch('paidAmount');
 
   const students = usePaymentStudents();
   const groups = usePaymentGroups();
@@ -151,6 +154,8 @@ export function PaymentFormModal({
           feeType: Number(values.feeType) as FeeTypeValue,
           basicPrice: Number(values.basicPrice),
           paidAmount: isFullyExempt ? 0 : Number(values.paidAmount),
+          isLate:
+            !isFullyExempt && Number(values.paidAmount) === 0 ? Boolean(values.isLate) : false,
         });
       }
       setFeedback(true);
@@ -198,9 +203,9 @@ export function PaymentFormModal({
                   name: item.name,
                 }))}
                 placeholder={t(
-                  students.isPending ? 'common.loading' : 'paymentHistory.form.selectStudent',
+                  students.isLoading ? 'common.loading' : 'paymentHistory.form.selectStudent',
                 )}
-                disabled={Boolean(record) || students.isPending}
+                disabled={Boolean(record) || students.isLoading}
                 error={errors.studentId?.message}
               />
             )}
@@ -221,9 +226,9 @@ export function PaymentFormModal({
                     name: item.name,
                   }))}
                   placeholder={t(
-                    groups.isPending ? 'common.loading' : 'paymentHistory.form.selectGroup',
+                    groups.isLoading ? 'common.loading' : 'paymentHistory.form.selectGroup',
                   )}
-                  disabled={Boolean(record) || groups.isPending}
+                  disabled={Boolean(record) || groups.isLoading}
                   error={errors.groupId?.message}
                 />
               )}
@@ -265,9 +270,9 @@ export function PaymentFormModal({
                     name: paymentLocalizedName(item.name, i18n.language),
                   }))}
                   placeholder={t(
-                    levels.isPending ? 'common.loading' : 'paymentHistory.form.selectLevel',
+                    levels.isLoading ? 'common.loading' : 'paymentHistory.form.selectLevel',
                   )}
-                  disabled={levels.isPending}
+                  disabled={levels.isLoading}
                   error={errors.levelId?.message}
                 />
               )}
@@ -287,9 +292,11 @@ export function PaymentFormModal({
                     name: paymentLocalizedName(item.name, i18n.language),
                   }))}
                   placeholder={t(
-                    grades.isPending ? 'common.loading' : 'paymentHistory.form.selectGrade',
+                    selectedLevelId && grades.isLoading
+                      ? 'common.loading'
+                      : 'paymentHistory.form.selectGrade',
                   )}
-                  disabled={!selectedLevelId || grades.isPending}
+                  disabled={!selectedLevelId || grades.isLoading}
                   error={errors.gradeId?.message}
                 />
               )}
@@ -319,6 +326,17 @@ export function PaymentFormModal({
               error={errors.paidAmount?.message}
             />
           </div>
+
+          {!isPayMode && !isFullyExempt && Number(currentPaidAmount) === 0 && (
+            <label className="flex cursor-pointer items-center gap-2 text-sm text-foreground">
+              <input
+                type="checkbox"
+                {...register('isLate')}
+                className="design-checkbox size-4 cursor-pointer appearance-none rounded border border-muted checked:border-primary checked:bg-primary"
+              />
+              <span>{t('paymentHistory.form.markAsLate')}</span>
+            </label>
+          )}
 
           <div className="flex justify-end gap-3 pt-4">
             <Button

@@ -8,7 +8,7 @@ export interface PaymentLocalizedText {
 }
 
 export type FeeTypeValue = 1 | 2 | 3;
-export type PaymentStatusValue = 1 | 2 | 3 | 4;
+export type PaymentStatusValue = 1 | 2 | 3 | 4 | 5;
 
 export interface PaymentHistoryDto {
   id: string;
@@ -82,6 +82,7 @@ export interface ChangePaymentStatusPayload {
   feeType: FeeTypeValue;
   basicPrice: number;
   paidAmount: number;
+  isLate?: boolean;
 }
 
 export interface PaymentStudentOption {

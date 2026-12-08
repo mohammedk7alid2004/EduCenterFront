@@ -167,8 +167,6 @@ export function PaymentHistoryPage(): JSX.Element {
           startIndex={(controls.page - 1) * controls.pageSize}
           onlyExempted={onlyExempted}
           onView={setViewing}
-          onPayFees={(record) => setModalState({ mode: 'payFees', record })}
-          onChangeStatus={(record) => setModalState({ mode: 'changeStatus', record })}
         />
       </ManagementList>
 
@@ -180,7 +178,20 @@ export function PaymentHistoryPage(): JSX.Element {
         />
       )}
 
-      {viewing && <ViewPaymentHistoryModal id={viewing.id} onClose={() => setViewing(null)} />}
+      {viewing && (
+        <ViewPaymentHistoryModal
+          id={viewing.id}
+          onClose={() => setViewing(null)}
+          onPayFees={(record) => {
+            setViewing(null);
+            setModalState({ mode: 'payFees', record });
+          }}
+          onChangeStatus={(record) => {
+            setViewing(null);
+            setModalState({ mode: 'changeStatus', record });
+          }}
+        />
+      )}
     </>
   );
 }

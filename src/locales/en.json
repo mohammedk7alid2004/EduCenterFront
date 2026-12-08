@@ -1385,7 +1385,8 @@
       "1": "Paid",
       "2": "Partially",
       "3": "Unpaid",
-      "4": "Exempt"
+      "4": "Exempt",
+      "5": "Late"
     },
     "form": {
       "payTitle": "Pay Fees",
@@ -1398,7 +1399,8 @@
       "selectGrade": "Select Grade",
       "selectPayingStatus": "Select Paying Status",
       "basicPricePlaceholder": "200",
-      "paidPlaceholder": "120"
+      "paidPlaceholder": "120",
+      "markAsLate": "Mark payment as late"
     },
     "validation": {
       "studentRequired": "Student is required.",

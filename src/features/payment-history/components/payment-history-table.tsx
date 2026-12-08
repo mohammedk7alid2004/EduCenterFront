@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { PERMISSIONS } from '@/app/config';
 import { useOnline, usePermission } from '@/shared/hooks';
-import { DataTable, Icon, RowActions, useConfirm, type Column } from '@/shared/components';
+import { DataTable, RowActions, useConfirm, type Column } from '@/shared/components';
 import {
   formatCurrencyEgp,
   formatTimeRange,
@@ -17,15 +17,11 @@ export function PaymentHistoryTable({
   startIndex,
   onlyExempted,
   onView,
-  onPayFees,
-  onChangeStatus,
 }: {
   rows: PaymentHistoryDto[];
   startIndex?: number;
   onlyExempted: boolean;
   onView: (row: PaymentHistoryDto) => void;
-  onPayFees: (row: PaymentHistoryDto) => void;
-  onChangeStatus: (row: PaymentHistoryDto) => void;
 }): JSX.Element {
   const { t, i18n } = useTranslation();
   const can = usePermission();
@@ -154,30 +150,16 @@ export function PaymentHistoryTable({
     {
       id: 'actions',
       header: t('common.actions'),
-      headerClassName: 'w-44',
+      headerClassName: 'w-20',
       cell: (row) => (
         <RowActions
           disabled={pending}
           canView={can(PERMISSIONS.paymentHistory.detail)}
-          canEdit={can(PERMISSIONS.paymentHistory.changeStatus)}
-          canDelete={can(PERMISSIONS.paymentHistory.delete)}
+          canEdit={false}
+          canDelete={false}
           onView={() => onView(row)}
-          onEdit={() => onChangeStatus(row)}
-          onDelete={() => deleteSelection([row.id])}
-          middleAction={
-            !onlyExempted && can(PERMISSIONS.paymentHistory.payFees) ? (
-              <button
-                type="button"
-                disabled={pending}
-                onClick={() => onPayFees(row)}
-                aria-label={t('paymentHistory.payFees')}
-                title={t('paymentHistory.payFees')}
-                className="grid size-[38px] place-items-center rounded-lg bg-primary/10 text-primary transition hover:bg-primary/20 disabled:opacity-50"
-              >
-                <Icon name="payFees" className="size-4" />
-              </button>
-            ) : undefined
-          }
+          onEdit={() => undefined}
+          onDelete={() => undefined}
         />
       ),
     },

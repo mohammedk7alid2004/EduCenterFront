@@ -1385,7 +1385,8 @@
       "1": "مدفوع",
       "2": "مدفوع جزئيًا",
       "3": "غير مدفوع",
-      "4": "معفى"
+      "4": "معفى",
+      "5": "متأخر"
     },
     "form": {
       "payTitle": "سداد المصروفات",
@@ -1398,7 +1399,8 @@
       "selectGrade": "اختر الصف الدراسي",
       "selectPayingStatus": "اختر حالة السداد",
       "basicPricePlaceholder": "200",
-      "paidPlaceholder": "120"
+      "paidPlaceholder": "120",
+      "markAsLate": "تحديد كمتأخر"
     },
     "validation": {
       "studentRequired": "الطالب مطلوب.",
