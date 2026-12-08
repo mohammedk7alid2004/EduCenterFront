@@ -100,7 +100,7 @@ export async function importStudents(
     const { data } = await apiClient.post<ApiResult<StudentImportResult>>(
       endpoints.import,
       payload,
-      { signal },
+      { signal, timeout: 120_000 },
     );
     assertApiSuccess(data);
     return data.data;

@@ -11,7 +11,7 @@ export async function createMaterial(values: MaterialValues, signal?: AbortSigna
     const { data } = await apiClient.post<ApiResult<string>>(
       endpoints.create,
       materialFormData(values),
-      { signal, headers: { 'Content-Type': 'multipart/form-data' } },
+      { signal, headers: { 'Content-Type': 'multipart/form-data' }, timeout: 120_000 },
     );
     assertApiSuccess(data);
   } catch (error) {
@@ -28,7 +28,7 @@ export async function updateMaterial(
     const { data } = await apiClient.put<ApiResult<boolean>>(
       endpoints.update,
       materialFormData(values, id),
-      { signal, headers: { 'Content-Type': 'multipart/form-data' } },
+      { signal, headers: { 'Content-Type': 'multipart/form-data' }, timeout: 120_000 },
     );
     assertApiSuccess(data);
   } catch (error) {

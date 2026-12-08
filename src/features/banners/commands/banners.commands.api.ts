@@ -11,7 +11,7 @@ export async function createBanner(values: BannerValues, signal?: AbortSignal): 
     const { data } = await apiClient.post<ApiResult<string>>(
       endpoints.create,
       bannerFormData(values),
-      { signal, headers: { 'Content-Type': 'multipart/form-data' } },
+      { signal, headers: { 'Content-Type': 'multipart/form-data' }, timeout: 120_000 },
     );
     assertApiSuccess(data);
   } catch (error) {
@@ -28,7 +28,7 @@ export async function updateBanner(
     const { data } = await apiClient.put<ApiResult<boolean>>(
       endpoints.update,
       bannerFormData(values, id),
-      { signal, headers: { 'Content-Type': 'multipart/form-data' } },
+      { signal, headers: { 'Content-Type': 'multipart/form-data' }, timeout: 120_000 },
     );
     assertApiSuccess(data);
   } catch (error) {
