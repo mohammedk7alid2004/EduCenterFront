@@ -22,7 +22,7 @@ import {
 import { useSaveAppointment } from '../commands';
 import { APPOINTMENT_ITERATION, APPOINTMENT_STATUS, APPOINTMENT_TYPE } from '../constants';
 import type { AppointmentDto, AppointmentValues } from '../types';
-import { localizedName } from '../utils';
+import { localizedName, timeMinutes } from '../utils';
 import { createAppointmentSchema } from '../schemas';
 import { AppointmentSelect } from './appointment-select';
 import { AppointmentDaysSelect } from './appointment-days-select';
@@ -433,7 +433,18 @@ function AppointmentForm({
                   type="button"
                   variant="ghost"
                   disabled={mutation.isPending}
-                  onClick={() => appendSlot({ startTime: '10:00', endTime: '12:00' })}
+                  onClick={() => {
+                    // Start the new slot an hour after the last known one so it never overlaps by default.
+                    const lastSlot = slotFields[slotFields.length - 1];
+                    const lastEnd = lastSlot
+                      ? watch(`slots.${slotFields.length - 1}.endTime`)
+                      : watch('endTime');
+                    const toTime = (minutes: number) =>
+                      `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
+                    const start = Math.min(timeMinutes(lastEnd) + 60, 23 * 60 + 30);
+                    const end = Math.min(start + 120, 23 * 60 + 59);
+                    appendSlot({ startTime: toTime(start), endTime: toTime(end) });
+                  }}
                   className="rounded-xl border border-primary text-primary"
                 >
                   {t('appointments.addSlot')}
