@@ -42,15 +42,21 @@ export function DashboardSidebar({
     can(permission),
   );
   const canTeamManagement = canOurTeam || canCareerFields;
+  const isExpensesManagement = location.pathname.startsWith(ROUTES.paymentHistory);
+  const canExpensesManagement = Object.values(PERMISSIONS.paymentHistory).some((permission) =>
+    can(permission),
+  );
   const activeGroup = isSystem
     ? SIDEBAR_GROUP.system
     : isMaterials
       ? SIDEBAR_GROUP.materials
-      : isTeamManagement
-        ? SIDEBAR_GROUP.teamManagement
-        : isSchedule
-          ? SIDEBAR_GROUP.schedule
-          : null;
+      : isExpensesManagement
+        ? SIDEBAR_GROUP.expensesManagement
+        : isTeamManagement
+          ? SIDEBAR_GROUP.teamManagement
+          : isSchedule
+            ? SIDEBAR_GROUP.schedule
+            : null;
   const [openGroup, setOpenGroup] = useState<string | null>(activeGroup);
   useEffect(() => {
     setOpenGroup(activeGroup);
@@ -245,6 +251,21 @@ export function DashboardSidebar({
                   onClick={onClose}
                 />
               )}
+            </SidebarSection>
+          )}
+          {canExpensesManagement && (
+            <SidebarSection
+              title={t('nav.expensesManagement')}
+              icon="expensesManagement"
+              expanded={openGroup === SIDEBAR_GROUP.expensesManagement}
+              onToggle={() => toggleSection(SIDEBAR_GROUP.expensesManagement)}
+            >
+              <SidebarLink
+                route={ROUTES.paymentHistory}
+                icon="paymentHistory"
+                label={t('nav.paymentHistory')}
+                onClick={onClose}
+              />
             </SidebarSection>
           )}
 

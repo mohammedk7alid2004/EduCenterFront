@@ -21,7 +21,9 @@ interface ManagementListProps {
   error: ApiError | null;
   onRetry: () => void;
   onCreate: () => void;
+  onBack?: () => void;
   canCreate?: boolean;
+  headerActions?: ReactNode;
   statusFilter?: boolean;
   filterActive?: boolean;
   searchPlaceholder?: string;
@@ -51,7 +53,7 @@ export function ManagementList(props: ManagementListProps): JSX.Element {
         <div className="flex items-center gap-4">
           <button
             type="button"
-            onClick={() => navigate(ROUTES.dashboard)}
+            onClick={() => (props.onBack ? props.onBack() : navigate(ROUTES.dashboard))}
             aria-label={t('common.back')}
             className="grid size-11 shrink-0 place-items-center rounded-full bg-iconSurface text-primary transition hover:bg-primary/15"
           >
@@ -67,15 +69,20 @@ export function ManagementList(props: ManagementListProps): JSX.Element {
             <p className="mt-0.5 text-xs leading-[18px] text-muted">{props.description}</p>
           </div>
         </div>
-        {props.canCreate !== false && (
-          <Button
-            onClick={props.onCreate}
-            disabled={!online}
-            className="h-[43px] rounded-[10px] font-normal"
-          >
-            <Icon name="addSquare" className="size-5" />
-            {props.createLabel}
-          </Button>
+        {(props.headerActions || props.canCreate !== false) && (
+          <div className="flex flex-wrap items-center gap-3">
+            {props.headerActions}
+            {props.canCreate !== false && (
+              <Button
+                onClick={props.onCreate}
+                disabled={!online}
+                className="h-[43px] rounded-[10px] font-normal"
+              >
+                <Icon name="addSquare" className="size-5" />
+                {props.createLabel}
+              </Button>
+            )}
+          </div>
         )}
       </div>
       {props.beforeSearch}

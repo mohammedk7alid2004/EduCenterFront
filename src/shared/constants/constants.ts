@@ -2,6 +2,7 @@ export const FEEDBACK_DISMISS_DELAY_MS = 2500;
 export const SIDEBAR_GROUP = {
   schedule: 'schedule',
   materials: 'materials',
+  expensesManagement: 'expensesManagement',
   teamManagement: 'teamManagement',
   system: 'system',
 } as const;
@@ -54,6 +55,7 @@ export const ROUTES = {
   banners: '/banners',
   ourTeam: '/our-team',
   careerFields: '/career-fields',
+  paymentHistory: '/payment-history',
 } as const;
 export const API_ENDPOINTS = {
   students: {
@@ -236,6 +238,20 @@ export const API_ENDPOINTS = {
     template: '/v1/CareerFields/Template',
     import: '/v1/CareerFields/Import',
   },
+  paymentHistory: {
+    getAll: '/v1/PaymentHistories/GetAll',
+    detail: (id: string) => `/v1/PaymentHistories/GetById/${encodeURIComponent(id)}`,
+    context: '/v1/PaymentHistories/Context',
+    payFees: '/v1/PaymentHistories/PayFees',
+    changeStatus: '/v1/PaymentHistories/ChangeStatus',
+    delete: '/v1/PaymentHistories/Delete',
+    students: '/v1/select-menu/GetStudents',
+    groups: '/v1/select-menu/GetGroups',
+    levels: '/v1/select-menu/GetEducationLevels',
+    grades: '/v1/select-menu/GetEducationGrades',
+    subjects: '/v1/select-menu/GetSubjects',
+    teachers: '/v1/Appointments/GetTeachers',
+  },
   dashboardNotifications: {
     getAll: '/v1/DashboardNotifications',
     markRead: (id: string) => `/v1/DashboardNotifications/Read/${encodeURIComponent(id)}`,
@@ -265,5 +281,6 @@ export const QUERY_KEYS = {
   banners: ['banners'],
   ourTeam: ['our-team'],
   careerFields: ['career-fields'],
+  paymentHistory: ['payment-history'],
   dashboardNotifications: ['dashboard-notifications'],
 } as const;

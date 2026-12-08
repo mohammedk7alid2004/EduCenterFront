@@ -213,7 +213,9 @@
     "banners": "Banners",
     "teamManagement": "Team Management",
     "ourTeam": "Our Team",
-    "careerFields": "Career Fields"
+    "careerFields": "Career Fields",
+    "expensesManagement": "Expenses Management",
+    "paymentHistory": "Payment History"
   },
   "auth": {
     "splash": {
@@ -512,9 +514,13 @@
     "OurTeams": "Our Team",
     "ourTeams": "Our Team",
     "CareerFields": "Career Fields",
-    "careerFields": "Career Fields"
+    "careerFields": "Career Fields",
+    "PaymentHistories": "Payment History",
+    "paymentHistories": "Payment History"
   },
   "permissionActions": {
+    "PayFees": "Pay Fees",
+    "ChangeStatus": "Change Status",
     "Record": "Record",
     "record": "Record",
     "Resend": "Resend",
@@ -1342,6 +1348,78 @@
       "created": "Career field added successfully.",
       "updated": "The changes have been saved successfully.",
       "deleted": "Career field deleted successfully."
+    }
+  },
+  "paymentHistory": {
+    "title": "Payment History",
+    "description": "Manage student tuition payments, exemptions, and payment status.",
+    "exemptTitle": "Fully Exempted Students",
+    "exemptDescription": "Students exempted from paying tuition fees.",
+    "payFees": "Pay Fees",
+    "changeStatus": "Change Payment Status",
+    "fullyExempted": "Fully Exempted Students",
+    "viewTitle": "View Payment History",
+    "viewExemptTitle": "View Fully Exempt Student",
+    "currency": "EGP",
+    "fields": {
+      "id": "ID",
+      "studentName": "Student Name",
+      "basicPrice": "Basic Price",
+      "paid": "Paid",
+      "teacherName": "Teacher Name",
+      "groupName": "Group Name",
+      "time": "Time",
+      "grade": "Grade",
+      "level": "Level",
+      "subject": "Subject",
+      "feeType": "Fee Type",
+      "payingStatus": "Paying Status",
+      "status": "Status"
+    },
+    "feeTypes": {
+      "1": "Full Payment",
+      "2": "Partially Exempt",
+      "3": "Fully Exempt"
+    },
+    "statuses": {
+      "1": "Paid",
+      "2": "Partially",
+      "3": "Unpaid",
+      "4": "Exempt"
+    },
+    "form": {
+      "payTitle": "Pay Fees",
+      "changeStatusTitle": "Change Payment Status",
+      "paySubmit": "Paying",
+      "saveSubmit": "Save",
+      "selectStudent": "Select Student Name",
+      "selectGroup": "Select Group",
+      "selectLevel": "Select Level",
+      "selectGrade": "Select Grade",
+      "selectPayingStatus": "Select Paying Status",
+      "basicPricePlaceholder": "200",
+      "paidPlaceholder": "120"
+    },
+    "validation": {
+      "studentRequired": "Student is required.",
+      "groupRequired": "Group is required.",
+      "levelRequired": "Education level is required.",
+      "gradeRequired": "Education grade is required.",
+      "payingStatusRequired": "Paying status is required.",
+      "basicPriceInvalid": "Basic price must be greater than 0.",
+      "paidAmountInvalid": "Paid amount must be between 0 and the basic price."
+    },
+    "delete": {
+      "title": "Delete Payment Records",
+      "singleTitle": "Delete Payment Record",
+      "description": "Do you want to delete the {{count}} selected payment records?",
+      "singleDescription": "Do you want to delete this payment record?"
+    },
+    "feedback": {
+      "paid": "Fees payment recorded successfully.",
+      "statusUpdated": "Payment status updated successfully.",
+      "deleted": "Payment record deleted successfully.",
+      "deletedMany": "Selected payment records deleted successfully."
     }
   }
 }

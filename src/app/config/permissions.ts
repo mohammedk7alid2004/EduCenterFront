@@ -157,6 +157,13 @@ export const PERMISSIONS = {
     template: 'CareerFields.GetTemplateExcelFile',
     import: 'CareerFields.ImportExcelFile',
   },
+  paymentHistory: {
+    read: 'PaymentHistories.GetAll',
+    detail: 'PaymentHistories.GetById',
+    payFees: 'PaymentHistories.PayFees',
+    changeStatus: 'PaymentHistories.ChangeStatus',
+    delete: 'PaymentHistories.Delete',
+  },
 } as const;
 export const RESERVED_ROLE_NAMES = ['superadmin', 'customer', 'user'] as const;
 export function isReservedRole(name: string): boolean {
@@ -189,6 +196,7 @@ const DEFAULT_ROUTE_ACCESS = [
   { route: ROUTES.banners, permissions: [PERMISSIONS.banners.read] },
   { route: ROUTES.ourTeam, permissions: Object.values(PERMISSIONS.ourTeam) },
   { route: ROUTES.careerFields, permissions: Object.values(PERMISSIONS.careerFields) },
+  { route: ROUTES.paymentHistory, permissions: Object.values(PERMISSIONS.paymentHistory) },
   { route: ROUTES.attendance, permissions: [PERMISSIONS.attendance.read] },
   { route: ROUTES.roles, permissions: [PERMISSIONS.roles.read] },
   { route: ROUTES.employees, permissions: [PERMISSIONS.employees.read] },

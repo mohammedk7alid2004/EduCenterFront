@@ -213,7 +213,9 @@
     "banners": "البنرات",
     "teamManagement": "إدارة فريق العمل",
     "ourTeam": "فريق العمل",
-    "careerFields": "التخصصات المهنية"
+    "careerFields": "التخصصات المهنية",
+    "expensesManagement": "إدارة المصروفات",
+    "paymentHistory": "سجل المدفوعات"
   },
   "auth": {
     "splash": {
@@ -512,9 +514,13 @@
     "OurTeams": "فريق العمل",
     "ourTeams": "فريق العمل",
     "CareerFields": "التخصصات المهنية",
-    "careerFields": "التخصصات المهنية"
+    "careerFields": "التخصصات المهنية",
+    "PaymentHistories": "سجل المدفوعات",
+    "paymentHistories": "سجل المدفوعات"
   },
   "permissionActions": {
+    "PayFees": "سداد المصروفات",
+    "ChangeStatus": "تغيير حالة الدفع",
     "Record": "تسجيل",
     "record": "تسجيل",
     "Resend": "إعادة إرسال",
@@ -1342,6 +1348,78 @@
       "created": "تمت إضافة التخصص المهني بنجاح.",
       "updated": "تم حفظ التغييرات بنجاح.",
       "deleted": "تم حذف التخصص المهني بنجاح."
+    }
+  },
+  "paymentHistory": {
+    "title": "سجل المدفوعات",
+    "description": "إدارة مدفوعات الطلاب والإعفاءات وحالات السداد.",
+    "exemptTitle": "الطلاب المعفيون بالكامل",
+    "exemptDescription": "الطلاب المعفيون كليًا من سداد المصروفات الدراسية.",
+    "payFees": "سداد المصروفات",
+    "changeStatus": "تغيير حالة الدفع",
+    "fullyExempted": "الطلاب المعفيون بالكامل",
+    "viewTitle": "عرض سجل الدفع",
+    "viewExemptTitle": "عرض بيانات الطالب المعفي",
+    "currency": "ج.م",
+    "fields": {
+      "id": "المعرف",
+      "studentName": "اسم الطالب",
+      "basicPrice": "السعر الأساسي",
+      "paid": "المدفوع",
+      "teacherName": "اسم المدرس",
+      "groupName": "اسم المجموعة",
+      "time": "الموعد",
+      "grade": "الصف الدراسي",
+      "level": "المرحلة التعليمية",
+      "subject": "المادة",
+      "feeType": "نوع الرسوم",
+      "payingStatus": "حالة الإعفاء / السداد",
+      "status": "الحالة"
+    },
+    "feeTypes": {
+      "1": "سداد كامل",
+      "2": "إعفاء جزئي",
+      "3": "إعفاء كلي"
+    },
+    "statuses": {
+      "1": "مدفوع",
+      "2": "مدفوع جزئيًا",
+      "3": "غير مدفوع",
+      "4": "معفى"
+    },
+    "form": {
+      "payTitle": "سداد المصروفات",
+      "changeStatusTitle": "تغيير حالة الدفع",
+      "paySubmit": "سداد",
+      "saveSubmit": "حفظ",
+      "selectStudent": "اختر اسم الطالب",
+      "selectGroup": "اختر المجموعة",
+      "selectLevel": "اختر المرحلة التعليمية",
+      "selectGrade": "اختر الصف الدراسي",
+      "selectPayingStatus": "اختر حالة السداد",
+      "basicPricePlaceholder": "200",
+      "paidPlaceholder": "120"
+    },
+    "validation": {
+      "studentRequired": "الطالب مطلوب.",
+      "groupRequired": "المجموعة مطلوبة.",
+      "levelRequired": "المرحلة التعليمية مطلوبة.",
+      "gradeRequired": "الصف الدراسي مطلوب.",
+      "payingStatusRequired": "حالة السداد مطلوبة.",
+      "basicPriceInvalid": "السعر الأساسي يجب أن يكون أكبر من صفر.",
+      "paidAmountInvalid": "المبلغ المدفوع يجب أن يكون بين صفر والسعر الأساسي."
+    },
+    "delete": {
+      "title": "حذف سجلات الدفع",
+      "singleTitle": "حذف سجل الدفع",
+      "description": "هل تريد حذف سجلات الدفع المحددة وعددها {{count}}؟",
+      "singleDescription": "هل تريد حذف سجل الدفع هذا؟"
+    },
+    "feedback": {
+      "paid": "تم تسجيل سداد المصروفات بنجاح.",
+      "statusUpdated": "تم تحديث حالة الدفع بنجاح.",
+      "deleted": "تم حذف سجل الدفع بنجاح.",
+      "deletedMany": "تم حذف سجلات الدفع المحددة بنجاح."
     }
   }
 }

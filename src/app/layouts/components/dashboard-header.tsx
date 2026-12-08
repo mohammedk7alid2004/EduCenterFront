@@ -58,11 +58,13 @@ export function DashboardHeader({ onMenuClick }: { onMenuClick: () => void }): J
                             ? 'ourTeam'
                             : location.pathname.startsWith(ROUTES.careerFields)
                               ? 'careerFields'
-                              : location.pathname.startsWith(ROUTES.materials)
-                                ? 'materials'
-                                : location.pathname.startsWith(ROUTES.notifications)
-                                  ? 'notifications'
-                                  : 'dashboard';
+                              : location.pathname.startsWith(ROUTES.paymentHistory)
+                                ? 'paymentHistory'
+                                : location.pathname.startsWith(ROUTES.materials)
+                                  ? 'materials'
+                                  : location.pathname.startsWith(ROUTES.notifications)
+                                    ? 'notifications'
+                                    : 'dashboard';
   return (
     <header className="dashboard-header relative z-20 flex min-h-[77px] shrink-0 flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
       <div className="flex min-w-0 items-center gap-2 text-sm">
@@ -96,17 +98,19 @@ export function DashboardHeader({ onMenuClick }: { onMenuClick: () => void }): J
                     ? 'nav.access'
                     : section === 'materials'
                       ? 'nav.materialsManagement'
-                      : section === 'ourTeam' || section === 'careerFields'
-                        ? 'nav.teamManagement'
-                        : section === 'profile' ||
-                            section === 'contactUs' ||
-                            section === 'students' ||
-                            section === 'attendance' ||
-                            section === 'notifications'
-                          ? 'nav.dashboard'
-                          : section === 'dashboard'
+                      : section === 'paymentHistory'
+                        ? 'nav.expensesManagement'
+                        : section === 'ourTeam' || section === 'careerFields'
+                          ? 'nav.teamManagement'
+                          : section === 'profile' ||
+                              section === 'contactUs' ||
+                              section === 'students' ||
+                              section === 'attendance' ||
+                              section === 'notifications'
                             ? 'nav.dashboard'
-                            : 'nav.schedule',
+                            : section === 'dashboard'
+                              ? 'nav.dashboard'
+                              : 'nav.schedule',
               )}
             </span>
             <Icon name="chevronRight" className="size-4 text-primary rtl:rotate-180" />

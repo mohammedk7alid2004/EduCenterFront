@@ -170,6 +170,19 @@ export const router = createBrowserRouter([
         },
       },
       {
+        path: ROUTES.paymentHistory,
+        lazy: async () => {
+          const { PaymentHistoryPage } = await import('@/pages/payment-history-page');
+          return {
+            Component: () => (
+              <ProtectedRoute anyPermissions={Object.values(PERMISSIONS.paymentHistory)}>
+                <PaymentHistoryPage />
+              </ProtectedRoute>
+            ),
+          };
+        },
+      },
+      {
         path: ROUTES.systemManagement,
         lazy: async () => {
           const { SystemManagementPage } = await import('@/pages/system-management-page');

@@ -12,6 +12,7 @@ export { MaterialsPage } from './materials-page';
 export { NotificationsPage } from './notifications-page';
 export { OurTeamPage } from './our-team-page';
 export { PasswordRecoveryPage } from './password-recovery-page';
+export { PaymentHistoryPage } from './payment-history-page';
 export { ProfilePage } from './profile-page';
 export { RolesPage } from './roles-page';
 export { StudentsPage } from './students-page';

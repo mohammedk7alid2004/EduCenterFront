@@ -1,5 +1,8 @@
 import { createElement, type ComponentProps } from 'react';
 import {
+  Wallet,
+  Banknote,
+  UserCheck,
   QrCode,
   Image,
   FileSpreadsheet,
@@ -227,6 +230,10 @@ export const icons = {
   ourTeam: UsersRound,
   careerFields: Briefcase,
   teamManagement: Users,
+  expensesManagement: Wallet,
+  paymentHistory: Banknote,
+  payFees: Wallet,
+  userCheck: UserCheck,
   notificationBell: NotificationBellIcon,
   qrCode: QrCode,
   imageFile: Image,
