@@ -1448,6 +1448,7 @@
     "title": "المصروفات",
     "description": "إدارة فروع ومواقع الشركة",
     "addPricing": "إضافة تسعير مجموعة",
+    "viewTitle": "تفاصيل تسعير المجموعة",
     "currency": "جنيه",
     "studentUnit": "طالب",
     "fields": {

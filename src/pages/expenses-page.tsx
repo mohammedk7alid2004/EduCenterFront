@@ -11,6 +11,7 @@ import {
   GroupPricingFormModal,
   GroupPricingTable,
   PRICING_TYPE,
+  ViewGroupPricingModal,
   useGroupPricings,
   type GroupPricingDto,
 } from '@/features/group-pricing';
@@ -32,6 +33,7 @@ export function ExpensesPage(): JSX.Element {
 
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState<GroupPricingDto | null>(null);
+  const [viewing, setViewing] = useState<GroupPricingDto | null>(null);
 
   function setFilter(key: string, value: string) {
     setParams((current) => {
@@ -109,6 +111,7 @@ export function ExpensesPage(): JSX.Element {
         <GroupPricingTable
           rows={query.data?.items ?? []}
           startIndex={(controls.page - 1) * controls.pageSize}
+          onView={setViewing}
           onEdit={(row) => {
             setEditing(row);
             setModalOpen(true);
@@ -125,6 +128,8 @@ export function ExpensesPage(): JSX.Element {
           }}
         />
       )}
+
+      {viewing && <ViewGroupPricingModal id={viewing.id} onClose={() => setViewing(null)} />}
     </>
   );
 }

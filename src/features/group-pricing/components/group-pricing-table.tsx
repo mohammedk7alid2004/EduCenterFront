@@ -10,10 +10,12 @@ import type { GroupPricingDto } from '../types';
 export function GroupPricingTable({
   rows,
   startIndex,
+  onView,
   onEdit,
 }: {
   rows: GroupPricingDto[];
   startIndex?: number;
+  onView: (row: GroupPricingDto) => void;
   onEdit: (row: GroupPricingDto) => void;
 }): JSX.Element {
   const { t } = useTranslation();
@@ -97,10 +99,10 @@ export function GroupPricingTable({
       cell: (row) => (
         <RowActions
           disabled={pending}
-          canView={false}
+          canView={can(PERMISSIONS.groupPricing.read)}
           canEdit={can(PERMISSIONS.groupPricing.update)}
           canDelete={can(PERMISSIONS.groupPricing.delete)}
-          onView={() => undefined}
+          onView={() => onView(row)}
           onEdit={() => onEdit(row)}
           onDelete={() => deleteSelection([row.id])}
         />

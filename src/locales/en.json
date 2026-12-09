@@ -1448,6 +1448,7 @@
     "title": "Expenses",
     "description": "Manage Your Company Branches And Locations",
     "addPricing": "Add New Group Pricing",
+    "viewTitle": "Group Pricing Details",
     "currency": "EGP",
     "studentUnit": "Student",
     "fields": {
