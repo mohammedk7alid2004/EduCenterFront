@@ -6,6 +6,8 @@ import type {
   AttendanceFilters,
   AttendanceStudentOption,
   AttendanceAppointmentOption,
+  AttendanceEducationOption,
+  AttendanceGroupOption,
   RecordedAttendance,
 } from '../types';
 
@@ -115,6 +117,50 @@ export async function fetchAttendanceAppointmentOptions(
       ...option,
       days: (option.days ?? []).map((day) => normalizeWeekday(day)),
     }));
+  } catch (error) {
+    throw normalizeApiError(error);
+  }
+}
+
+export async function fetchAttendanceGroupOptions(
+  signal?: AbortSignal,
+): Promise<AttendanceGroupOption[]> {
+  try {
+    const { data } = await apiClient.get<ApiResult<AttendanceGroupOption[]>>(endpoints.groups, {
+      signal,
+    });
+    assertApiSuccess(data);
+    return data.data;
+  } catch (error) {
+    throw normalizeApiError(error);
+  }
+}
+
+export async function fetchAttendanceEducationLevels(
+  signal?: AbortSignal,
+): Promise<AttendanceEducationOption[]> {
+  try {
+    const { data } = await apiClient.get<ApiResult<AttendanceEducationOption[]>>(endpoints.levels, {
+      signal,
+    });
+    assertApiSuccess(data);
+    return data.data;
+  } catch (error) {
+    throw normalizeApiError(error);
+  }
+}
+
+export async function fetchAttendanceEducationGrades(
+  levelId?: string,
+  signal?: AbortSignal,
+): Promise<AttendanceEducationOption[]> {
+  try {
+    const { data } = await apiClient.get<ApiResult<AttendanceEducationOption[]>>(endpoints.grades, {
+      signal,
+      params: { parentId: levelId },
+    });
+    assertApiSuccess(data);
+    return data.data;
   } catch (error) {
     throw normalizeApiError(error);
   }

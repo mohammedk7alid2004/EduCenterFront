@@ -182,6 +182,9 @@ export const API_ENDPOINTS = {
     students: '/v1/select-menu/GetStudents',
     appointmentOptions: '/v1/Attendance/AppointmentOptions',
     recorded: '/v1/Attendance/Recorded',
+    groups: '/v1/select-menu/GetGroups',
+    levels: '/v1/select-menu/GetEducationLevels',
+    grades: '/v1/select-menu/GetEducationGrades',
   },
   notifications: {
     getAll: '/v1/Notifications/GetAll',

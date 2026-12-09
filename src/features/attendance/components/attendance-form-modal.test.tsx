@@ -3,7 +3,10 @@ import userEvent from '@testing-library/user-event';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import '@/app/config';
-import { fetchRecordedAttendance } from '../queries/attendance.queries.api';
+import {
+  fetchAttendanceAppointmentOptions,
+  fetchRecordedAttendance,
+} from '../queries/attendance.queries.api';
 import { recordAttendance } from '../commands/attendance.commands.api';
 import { AttendanceFormModal } from './attendance-form-modal';
 
@@ -14,6 +17,17 @@ vi.mock('../queries/attendance.queries.api', () => ({
   fetchAttendanceAppointmentOptions: vi.fn().mockResolvedValue([
     { id: 'g1', groupName: 'G1', classroomName: 'Room A', days: [0, 2] },
     { id: 'g2', groupName: 'G2', classroomName: 'Room B', days: [1] },
+  ]),
+  fetchAttendanceGroupOptions: vi.fn().mockResolvedValue([
+    { id: 'g1', name: 'G1', levelId: 'l1', gradeId: 'gr1' },
+    { id: 'g2', name: 'G2', levelId: 'l1', gradeId: 'gr2' },
+  ]),
+  fetchAttendanceEducationLevels: vi
+    .fn()
+    .mockResolvedValue([{ id: 'l1', name: { AR: 'المستوى الأول', EN: 'Level One' } }]),
+  fetchAttendanceEducationGrades: vi.fn().mockResolvedValue([
+    { id: 'gr1', name: { AR: 'الصف الأول', EN: 'Grade One' } },
+    { id: 'gr2', name: { AR: 'الصف الثاني', EN: 'Grade Two' } },
   ]),
   fetchRecordedAttendance: vi.fn().mockResolvedValue(null),
 }));
@@ -30,15 +44,21 @@ function renderModal() {
   );
 }
 
-const selects = () => Array.from(document.querySelectorAll('select'));
+const field = (id: string) => document.getElementById(id) as HTMLSelectElement;
+const studentField = () => field('studentId');
+const appointmentField = () => field('appointmentId');
+const sessionDayField = () => field('sessionDay');
+const levelField = () => field('attendance-level');
+const gradeField = () => field('attendance-grade');
+const statusField = () => field('status');
 const dateInput = () => document.querySelector('input[type="date"]') as HTMLInputElement;
 const submit = () => document.querySelector('button[type="submit"]') as HTMLButtonElement;
 
 async function pickStudentAndGroup(user: ReturnType<typeof userEvent.setup>, group: string) {
-  await waitFor(() => expect(selects()[0].options.length).toBeGreaterThan(1));
-  await user.selectOptions(selects()[0], 's1');
-  await waitFor(() => expect(selects()[1].options.length).toBeGreaterThan(1));
-  await user.selectOptions(selects()[1], group);
+  await waitFor(() => expect(studentField().options.length).toBeGreaterThan(1));
+  await user.selectOptions(studentField(), 's1');
+  await waitFor(() => expect(appointmentField().options.length).toBeGreaterThan(1));
+  await user.selectOptions(appointmentField(), group);
 }
 
 describe('attendance form lesson day', () => {
@@ -57,14 +77,14 @@ describe('attendance form lesson day', () => {
     const user = userEvent.setup();
     renderModal();
     await pickStudentAndGroup(user, 'g1');
-    expect(Array.from(selects()[2].options).map((option) => option.textContent)).toEqual([
+    expect(Array.from(sessionDayField().options).map((option) => option.textContent)).toEqual([
       'Select lesson day',
       'Sunday',
       'Tuesday',
     ]);
-    await user.selectOptions(selects()[2], '2');
+    await user.selectOptions(sessionDayField(), '2');
     expect(dateInput().value).toBe('2026-11-24');
-    await user.selectOptions(selects()[4], '1');
+    await user.selectOptions(statusField(), '1');
     await user.click(submit());
 
     await waitFor(() => expect(recordAttendance).toHaveBeenCalled());
@@ -80,8 +100,8 @@ describe('attendance form lesson day', () => {
     const user = userEvent.setup();
     renderModal();
     await pickStudentAndGroup(user, 'g1');
-    await user.selectOptions(selects()[2], '2');
-    await user.selectOptions(selects()[4], '1');
+    await user.selectOptions(sessionDayField(), '2');
+    await user.selectOptions(statusField(), '1');
 
     fireEvent.change(dateInput(), { target: { value: '2026-11-23' } }); // Monday
     await user.click(submit());
@@ -107,12 +127,12 @@ describe('attendance form lesson day', () => {
     const user = userEvent.setup();
     renderModal();
     await pickStudentAndGroup(user, 'g1');
-    await user.selectOptions(selects()[2], '0');
+    await user.selectOptions(sessionDayField(), '0');
     expect(dateInput().value).toBe('2026-11-22');
-    await user.selectOptions(selects()[1], 'g2');
-    expect(selects()[2].value).toBe('');
+    await user.selectOptions(appointmentField(), 'g2');
+    expect(sessionDayField().value).toBe('');
     expect(dateInput().value).toBe('');
-    expect(Array.from(selects()[2].options).map((option) => option.textContent)).toEqual([
+    expect(Array.from(sessionDayField().options).map((option) => option.textContent)).toEqual([
       'Select lesson day',
       'Monday',
     ]);
@@ -122,10 +142,39 @@ describe('attendance form lesson day', () => {
     const user = userEvent.setup();
     renderModal();
     await pickStudentAndGroup(user, 'g1');
-    await user.selectOptions(selects()[4], '1');
+    await user.selectOptions(statusField(), '1');
     await user.click(submit());
     await waitFor(() => expect(screen.getAllByText(/required/i).length).toBeGreaterThan(0));
     expect(recordAttendance).not.toHaveBeenCalled();
+  });
+
+  it('fills grade and level from the chosen group instead of asking for them', async () => {
+    const user = userEvent.setup();
+    renderModal();
+    await pickStudentAndGroup(user, 'g2');
+    await waitFor(() => expect(levelField().value).toBe('l1'));
+    await waitFor(() => expect(gradeField().value).toBe('gr2'));
+    expect(levelField().selectedOptions[0].textContent).toBe('Level One');
+    expect(gradeField().selectedOptions[0].textContent).toBe('Grade Two');
+    expect(levelField().disabled).toBe(true);
+    expect(gradeField().disabled).toBe(true);
+
+    await user.selectOptions(appointmentField(), 'g1');
+    await waitFor(() => expect(gradeField().value).toBe('gr1'));
+    expect(gradeField().selectedOptions[0].textContent).toBe('Grade One');
+  });
+
+  it('says the student is not enrolled in any group and blocks submit when he has none', async () => {
+    vi.mocked(fetchAttendanceAppointmentOptions).mockResolvedValueOnce([]);
+    const user = userEvent.setup();
+    renderModal();
+    await waitFor(() => expect(studentField().options.length).toBeGreaterThan(1));
+    await user.selectOptions(studentField(), 's1');
+    await waitFor(() =>
+      expect(screen.getByText(/not enrolled in any group yet/i)).toBeInTheDocument(),
+    );
+    expect(appointmentField().disabled).toBe(true);
+    expect(submit().disabled).toBe(true);
   });
 
   it('shows the server message and keeps the form open when the status is locked', async () => {
@@ -135,8 +184,8 @@ describe('attendance form lesson day', () => {
     const user = userEvent.setup();
     renderModal();
     await pickStudentAndGroup(user, 'g1');
-    await user.selectOptions(selects()[2], '2');
-    await user.selectOptions(selects()[4], '2');
+    await user.selectOptions(sessionDayField(), '2');
+    await user.selectOptions(statusField(), '2');
     await user.click(submit());
     await waitFor(() => expect(screen.getByText(/status cannot be changed/)).toBeTruthy());
     expect(submit()).toBeTruthy();
@@ -152,9 +201,9 @@ describe('attendance form lesson day', () => {
     const user = userEvent.setup();
     renderModal();
     await pickStudentAndGroup(user, 'g1');
-    await user.selectOptions(selects()[2], '2');
-    await waitFor(() => expect(selects()[4].value).toBe('3'));
-    expect(selects()[4].closest('fieldset')?.disabled).toBe(true);
+    await user.selectOptions(sessionDayField(), '2');
+    await waitFor(() => expect(statusField().value).toBe('3'));
+    expect(statusField().closest('fieldset')?.disabled).toBe(true);
     const notes = document.querySelector('textarea') as HTMLTextAreaElement;
     expect(notes.value).toBe('old note');
     expect(notes.disabled).toBe(false);

@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { Button, Select } from '@/shared/components';
-import { useGroups } from '@/features/groups';
+import { useGroups, GROUP_CALENDAR_PAGE_SIZE } from '@/features/groups';
 import { ATTENDANCE_FILTER_STATUSES } from '../constants';
 import { ATTENDANCE_STATUS } from '../types';
 
@@ -27,7 +27,9 @@ export function AttendanceFilters({
   onClear: () => void;
 }): JSX.Element {
   const { t } = useTranslation();
-  const groups = useGroups({ pageNumber: 1, pageSize: 100 });
+  // Every group, not just the first page: the selector was capped at 100 rows, so groups beyond
+  // that never appeared. The calendar flag makes the hook read every page.
+  const groups = useGroups({ pageNumber: 1, pageSize: GROUP_CALENDAR_PAGE_SIZE }, true);
 
   return (
     <>

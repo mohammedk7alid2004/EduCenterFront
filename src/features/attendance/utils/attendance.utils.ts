@@ -1,3 +1,17 @@
+/** The select-menu endpoints answer with either casing, so both are read here. */
+export function attendanceLocalizedName(
+  value:
+    | { ar?: string | null; en?: string | null; AR?: string | null; EN?: string | null }
+    | null
+    | undefined,
+  language: string,
+): string {
+  if (!value) return '';
+  const ar = value.ar ?? value.AR ?? '';
+  const en = value.en ?? value.EN ?? '';
+  return language.startsWith('ar') ? ar || en : en || ar;
+}
+
 export function toIsoDate(value: Date): string {
   const month = String(value.getMonth() + 1).padStart(2, '0');
   const day = String(value.getDate()).padStart(2, '0');

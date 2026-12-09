@@ -29,6 +29,21 @@ export interface AttendanceAppointmentOption {
   classroomName: string;
   days: number[];
 }
+export interface AttendanceGroupOption {
+  id: string;
+  name: string;
+  levelId: string | null;
+  gradeId: string | null;
+}
+export interface AttendanceEducationOption {
+  id: string;
+  name: {
+    ar?: string | null;
+    en?: string | null;
+    AR?: string | null;
+    EN?: string | null;
+  };
+}
 export interface RecordedAttendance {
   id: string;
   status: AttendanceStatus;
