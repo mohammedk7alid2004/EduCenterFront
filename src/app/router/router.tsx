@@ -183,6 +183,19 @@ export const router = createBrowserRouter([
         },
       },
       {
+        path: ROUTES.expenses,
+        lazy: async () => {
+          const { ExpensesPage } = await import('@/pages/expenses-page');
+          return {
+            Component: () => (
+              <ProtectedRoute anyPermissions={Object.values(PERMISSIONS.groupPricing)}>
+                <ExpensesPage />
+              </ProtectedRoute>
+            ),
+          };
+        },
+      },
+      {
         path: ROUTES.systemManagement,
         lazy: async () => {
           const { SystemManagementPage } = await import('@/pages/system-management-page');

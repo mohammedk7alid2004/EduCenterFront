@@ -62,7 +62,8 @@
     "desktopSite": "Desktop Site",
     "mobileSite": "Mobile Site",
     "details": "Details",
-    "noOptions": "No available options."
+    "noOptions": "No available options.",
+    "clear": "Clear"
   },
   "excel": {
     "label": "Excel",
@@ -189,7 +190,7 @@
     "appointments": "Appointments",
     "groups": "Groups",
     "classrooms": "Classroom",
-    "expenses": "Expenses Management",
+    "expenses": "Expenses",
     "purchases": "Purchases Management",
     "blogs": "Blogs Management",
     "geographic": "Geographic Data",
@@ -483,7 +484,7 @@
     "City": "City",
     "Government": "Government",
     "Village": "Village",
-    "OurTeams": "Our Teams",
+    "OurTeams": "Our Team",
     "Classrooms": "Classrooms",
     "Appointments": "Appointments",
     "appointments": "Appointments",
@@ -511,9 +512,7 @@
     "materials": "Materials",
     "Banners": "Banners",
     "banners": "Banners",
-    "OurTeams": "Our Team",
     "ourTeams": "Our Team",
-    "CareerFields": "Career Fields",
     "careerFields": "Career Fields",
     "PaymentHistories": "Payment History",
     "paymentHistories": "Payment History"
@@ -733,11 +732,17 @@
     }
   },
   "appointments": {
-    "tabs": { "regular": "Regular Appointment", "special": "Special Appointment" },
+    "tabs": {
+      "regular": "Regular Appointment",
+      "special": "Special Appointment"
+    },
     "noSlots": "No appointment times yet. Add at least two.",
     "addSlot": "Add appointment",
     "removeSlot": "Remove appointment",
-    "types": { "regular": "Regular", "special": "Special" },
+    "types": {
+      "regular": "Regular",
+      "special": "Special"
+    },
     "title": "Appointments",
     "export": "Export Excel",
     "importHint": "Download the template, fill in the appointment details (enter comma-separated days such as Saturday, Monday and times as HH:mm such as 15:00), then upload an Excel file. Maximum file size: 10 MB.",
@@ -1054,8 +1059,15 @@
     "selectStatus": "Select Status",
     "notes": "Notes",
     "notesPlaceholder": "Enter Notes...",
-    "statuses": { "present": "Present", "late": "Late", "excused": "Excused", "absent": "Absent" },
-    "feedback": { "recorded": "Your attendance has been successfully recorded." },
+    "statuses": {
+      "present": "Present",
+      "late": "Late",
+      "excused": "Excused",
+      "absent": "Absent"
+    },
+    "feedback": {
+      "recorded": "Your attendance has been successfully recorded."
+    },
     "pdf": {
       "title": "Student Attendance Report",
       "generatedAt": "Generated",
@@ -1430,6 +1442,53 @@
       "statusUpdated": "Payment status updated successfully.",
       "deleted": "Payment record deleted successfully.",
       "deletedMany": "Selected payment records deleted successfully."
+    }
+  },
+  "expenses": {
+    "title": "Expenses",
+    "description": "Manage Your Company Branches And Locations",
+    "addPricing": "Add New Group Pricing",
+    "currency": "EGP",
+    "studentUnit": "Student",
+    "fields": {
+      "id": "ID",
+      "group": "Group Name",
+      "days": "Days",
+      "time": "Time",
+      "basicPrice": "Basic Price",
+      "students": "No Of Students",
+      "pricingType": "Pricing Type"
+    },
+    "pricingTypes": {
+      "monthly": "Monthly",
+      "perGroup": "Per Group"
+    },
+    "filters": {
+      "allGroups": "All Groups",
+      "allTypes": "All Pricing Types"
+    },
+    "form": {
+      "createTitle": "Add New Group Pricing",
+      "editTitle": "Edit Group Pricing",
+      "selectGroup": "Select Group",
+      "submit": "Save"
+    },
+    "validation": {
+      "groupRequired": "Group is required",
+      "priceInvalid": "Enter a basic price greater than zero",
+      "typeRequired": "Select a pricing type"
+    },
+    "feedback": {
+      "created": "Group pricing added",
+      "updated": "Group pricing updated",
+      "deleted": "Group pricing deleted",
+      "deletedMany": "Selected group pricings deleted"
+    },
+    "delete": {
+      "title": "Delete Group Pricing",
+      "singleTitle": "Delete Group Pricing",
+      "description": "Delete {{count}} group pricings?",
+      "singleDescription": "Delete this group pricing?"
     }
   }
 }

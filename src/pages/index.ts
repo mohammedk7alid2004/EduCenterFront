@@ -6,6 +6,7 @@ export { ClassroomsPage } from './classrooms-page';
 export { ContactUsPage } from './contact-us-page';
 export { DashboardPage } from './dashboard-page';
 export { EmployeesPage } from './employees-page';
+export { ExpensesPage } from './expenses-page';
 export { GroupsPage } from './groups-page';
 export { LoginPage } from './login-page';
 export { MaterialsPage } from './materials-page';

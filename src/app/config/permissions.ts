@@ -164,6 +164,13 @@ export const PERMISSIONS = {
     changeStatus: 'PaymentHistories.ChangeStatus',
     delete: 'PaymentHistories.Delete',
   },
+  groupPricing: {
+    read: 'GroupPricings.GetAll',
+    detail: 'GroupPricings.GetById',
+    create: 'GroupPricings.Create',
+    update: 'GroupPricings.Update',
+    delete: 'GroupPricings.Delete',
+  },
 } as const;
 export const RESERVED_ROLE_NAMES = ['superadmin', 'customer', 'user'] as const;
 export function isReservedRole(name: string): boolean {
@@ -197,6 +204,7 @@ const DEFAULT_ROUTE_ACCESS = [
   { route: ROUTES.ourTeam, permissions: Object.values(PERMISSIONS.ourTeam) },
   { route: ROUTES.careerFields, permissions: Object.values(PERMISSIONS.careerFields) },
   { route: ROUTES.paymentHistory, permissions: Object.values(PERMISSIONS.paymentHistory) },
+  { route: ROUTES.expenses, permissions: Object.values(PERMISSIONS.groupPricing) },
   { route: ROUTES.attendance, permissions: [PERMISSIONS.attendance.read] },
   { route: ROUTES.roles, permissions: [PERMISSIONS.roles.read] },
   { route: ROUTES.employees, permissions: [PERMISSIONS.employees.read] },

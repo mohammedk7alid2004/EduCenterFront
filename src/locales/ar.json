@@ -62,7 +62,8 @@
     "desktopSite": "موقع سطح المكتب",
     "mobileSite": "موقع الموبايل",
     "details": "التفاصيل",
-    "noOptions": "لا توجد خيارات متاحة."
+    "noOptions": "لا توجد خيارات متاحة.",
+    "clear": "مسح"
   },
   "excel": {
     "label": "Excel",
@@ -189,7 +190,7 @@
     "appointments": "المواعيد",
     "groups": "المجموعات",
     "classrooms": "القاعات الدراسية",
-    "expenses": "إدارة المصروفات",
+    "expenses": "المصروفات",
     "purchases": "إدارة المشتريات",
     "blogs": "إدارة المقالات",
     "geographic": "البيانات الجغرافية",
@@ -477,7 +478,7 @@
     "Statistics": "الإحصائيات",
     "SubAdminEmployee": "الموظفون الإداريون",
     "Teachers": "المدرسون",
-    "CareerFields": "المجالات المهنية",
+    "CareerFields": "التخصصات المهنية",
     "Subjects": "المواد الدراسية",
     "Country": "الدول",
     "City": "المدن",
@@ -511,9 +512,7 @@
     "materials": "المواد العلمية",
     "Banners": "البنرات",
     "banners": "البنرات",
-    "OurTeams": "فريق العمل",
     "ourTeams": "فريق العمل",
-    "CareerFields": "التخصصات المهنية",
     "careerFields": "التخصصات المهنية",
     "PaymentHistories": "سجل المدفوعات",
     "paymentHistories": "سجل المدفوعات"
@@ -733,11 +732,17 @@
     }
   },
   "appointments": {
-    "tabs": { "regular": "موعد عادي", "special": "موعد مميز" },
+    "tabs": {
+      "regular": "موعد عادي",
+      "special": "موعد مميز"
+    },
     "noSlots": "مفيش مواعيد لسه، أضف ميعادين على الأقل.",
     "addSlot": "إضافة ميعاد",
     "removeSlot": "حذف الميعاد",
-    "types": { "regular": "عادي", "special": "مميز" },
+    "types": {
+      "regular": "عادي",
+      "special": "مميز"
+    },
     "title": "المواعيد",
     "export": "تصدير Excel",
     "importHint": "حمّل النموذج وأدخل بيانات المواعيد (اكتب الأيام مفصولة بفاصلة مثل: السبت، الاثنين، والوقت بصيغة HH:mm مثل 15:00)، ثم ارفع ملف Excel. الحد الأقصى لحجم الملف: ١٠ ميجابايت.",
@@ -1054,8 +1059,15 @@
     "selectStatus": "اختر الحالة",
     "notes": "ملاحظات",
     "notesPlaceholder": "أدخل ملاحظات...",
-    "statuses": { "present": "حاضر", "late": "متأخر", "excused": "بعذر", "absent": "غائب" },
-    "feedback": { "recorded": "تم تسجيل الحضور بنجاح." },
+    "statuses": {
+      "present": "حاضر",
+      "late": "متأخر",
+      "excused": "بعذر",
+      "absent": "غائب"
+    },
+    "feedback": {
+      "recorded": "تم تسجيل الحضور بنجاح."
+    },
     "pdf": {
       "title": "تقرير حضور الطلاب",
       "generatedAt": "تاريخ التصدير",
@@ -1430,6 +1442,53 @@
       "statusUpdated": "تم تحديث حالة الدفع بنجاح.",
       "deleted": "تم حذف سجل الدفع بنجاح.",
       "deletedMany": "تم حذف سجلات الدفع المحددة بنجاح."
+    }
+  },
+  "expenses": {
+    "title": "المصروفات",
+    "description": "إدارة فروع ومواقع الشركة",
+    "addPricing": "إضافة تسعير مجموعة",
+    "currency": "جنيه",
+    "studentUnit": "طالب",
+    "fields": {
+      "id": "الكود",
+      "group": "اسم المجموعة",
+      "days": "الأيام",
+      "time": "الوقت",
+      "basicPrice": "السعر الأساسي",
+      "students": "عدد الطلاب",
+      "pricingType": "نوع التسعير"
+    },
+    "pricingTypes": {
+      "monthly": "شهري",
+      "perGroup": "لكل مجموعة"
+    },
+    "filters": {
+      "allGroups": "كل المجموعات",
+      "allTypes": "كل الأنواع"
+    },
+    "form": {
+      "createTitle": "إضافة تسعير مجموعة",
+      "editTitle": "تعديل تسعير المجموعة",
+      "selectGroup": "اختر المجموعة",
+      "submit": "حفظ"
+    },
+    "validation": {
+      "groupRequired": "المجموعة مطلوبة",
+      "priceInvalid": "أدخل سعر أساسي أكبر من صفر",
+      "typeRequired": "اختر نوع التسعير"
+    },
+    "feedback": {
+      "created": "تم إضافة التسعير",
+      "updated": "تم تحديث التسعير",
+      "deleted": "تم حذف التسعير",
+      "deletedMany": "تم حذف التسعيرات المحددة"
+    },
+    "delete": {
+      "title": "حذف تسعير المجموعة",
+      "singleTitle": "حذف تسعير المجموعة",
+      "description": "حذف {{count}} تسعيرات؟",
+      "singleDescription": "حذف التسعير ده؟"
     }
   }
 }

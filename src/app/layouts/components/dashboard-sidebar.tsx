@@ -42,10 +42,12 @@ export function DashboardSidebar({
     can(permission),
   );
   const canTeamManagement = canOurTeam || canCareerFields;
-  const isExpensesManagement = location.pathname.startsWith(ROUTES.paymentHistory);
-  const canExpensesManagement = Object.values(PERMISSIONS.paymentHistory).some((permission) =>
-    can(permission),
-  );
+  const isExpensesManagement =
+    location.pathname.startsWith(ROUTES.paymentHistory) ||
+    location.pathname.startsWith(ROUTES.expenses);
+  const canExpensesManagement =
+    Object.values(PERMISSIONS.paymentHistory).some((permission) => can(permission)) ||
+    Object.values(PERMISSIONS.groupPricing).some((permission) => can(permission));
   const activeGroup = isSystem
     ? SIDEBAR_GROUP.system
     : isMaterials
@@ -266,6 +268,14 @@ export function DashboardSidebar({
                 label={t('nav.paymentHistory')}
                 onClick={onClose}
               />
+              {can(PERMISSIONS.groupPricing.read) && (
+                <SidebarLink
+                  route={ROUTES.expenses}
+                  icon="expensesManagement"
+                  label={t('nav.expenses')}
+                  onClick={onClose}
+                />
+              )}
             </SidebarSection>
           )}
 

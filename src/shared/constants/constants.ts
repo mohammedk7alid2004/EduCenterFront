@@ -56,6 +56,7 @@ export const ROUTES = {
   ourTeam: '/our-team',
   careerFields: '/career-fields',
   paymentHistory: '/payment-history',
+  expenses: '/expenses',
 } as const;
 export const API_ENDPOINTS = {
   students: {
@@ -255,6 +256,14 @@ export const API_ENDPOINTS = {
     subjects: '/v1/select-menu/GetSubjects',
     teachers: '/v1/Appointments/GetTeachers',
   },
+  groupPricing: {
+    getAll: '/v1/GroupPricings/GetAll',
+    detail: (id: string) => `/v1/GroupPricings/ShowOneDetails/${encodeURIComponent(id)}`,
+    create: '/v1/GroupPricings/Create',
+    update: '/v1/GroupPricings/Update',
+    delete: '/v1/GroupPricings/Delete',
+    groups: '/v1/select-menu/GetGroups',
+  },
   dashboardNotifications: {
     getAll: '/v1/DashboardNotifications',
     markRead: (id: string) => `/v1/DashboardNotifications/Read/${encodeURIComponent(id)}`,
@@ -281,6 +290,7 @@ export const QUERY_KEYS = {
   teachers: ['teachers'],
   notifications: ['notifications'],
   materials: ['materials'],
+  groupPricing: ['group-pricing'],
   banners: ['banners'],
   ourTeam: ['our-team'],
   careerFields: ['career-fields'],
