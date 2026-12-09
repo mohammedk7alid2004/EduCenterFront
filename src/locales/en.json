@@ -1404,7 +1404,11 @@
       "selectPayingStatus": "Select Paying Status",
       "basicPricePlaceholder": "200",
       "paidPlaceholder": "120",
-      "markAsLate": "Mark payment as late"
+      "markAsLate": "Mark payment as late",
+      "selectStudentFirst": "Select a student first",
+      "autoFromGroup": "Selected automatically from the group",
+      "noGroups": "This student is not enrolled in any group yet. Add them to a group from the Groups screen first.",
+      "groupMissingEducation": "This group has no level and grade set. Set them on the Groups screen before recording a payment."
     },
     "validation": {
       "studentRequired": "Student is required.",

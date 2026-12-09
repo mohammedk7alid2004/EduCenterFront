@@ -81,13 +81,35 @@ export function PaymentFormModal({
   const currentPaidAmount = watch('paidAmount');
 
   const students = usePaymentStudents();
-  const groups = usePaymentGroups();
+  // A new payment starts from the student, so the group list is only the groups he is enrolled in.
+  // Editing an existing record keeps the full list so that record's own group still resolves.
+  const groups = usePaymentGroups(
+    record ? undefined : selectedStudentId,
+    Boolean(record) || Boolean(selectedStudentId),
+  );
   const levels = usePaymentLevels();
   const grades = usePaymentGrades(selectedLevelId || undefined);
   const contextQuery = usePaymentContext(
     !record ? selectedStudentId : undefined,
     !record ? selectedGroupId : undefined,
   );
+
+  const selectedGradeId = watch('gradeId');
+  const selectedGroup = groups.data?.find((group) => group.id === selectedGroupId);
+  const selectedLevel = levels.data?.find((level) => level.id === selectedLevelId);
+  const selectedGrade = grades.data?.find((grade) => grade.id === selectedGradeId);
+  const levelOptions = selectedLevel
+    ? [{ id: selectedLevel.id, name: paymentLocalizedName(selectedLevel.name, i18n.language) }]
+    : [];
+  const gradeOptions = selectedGrade
+    ? [{ id: selectedGrade.id, name: paymentLocalizedName(selectedGrade.name, i18n.language) }]
+    : [];
+  const hasNoEnrolledGroups =
+    !record && Boolean(selectedStudentId) && !groups.isLoading && (groups.data?.length ?? 0) === 0;
+  // The API refuses a payment whose group has no level and grade, so say it here instead of
+  // letting the form fail on submit.
+  const groupHasNoEducation =
+    Boolean(selectedGroup) && (!selectedGroup?.levelId || !selectedGroup?.gradeId);
 
   // Auto-fill level & grade when selecting a group
   useEffect(() => {
@@ -194,10 +216,16 @@ export function PaymentFormModal({
             name="studentId"
             render={({ field }) => (
               <Select
+                id="payment-student"
                 label={t('paymentHistory.fields.studentName')}
                 requiredAsterisk
                 value={field.value}
-                onChange={field.onChange}
+                onChange={(event) => {
+                  field.onChange(event);
+                  setValue('groupId', '');
+                  setValue('levelId', '');
+                  setValue('gradeId', '');
+                }}
                 options={(students.data ?? []).map((item) => ({
                   id: item.id,
                   name: item.name,
@@ -217,6 +245,7 @@ export function PaymentFormModal({
               name="groupId"
               render={({ field }) => (
                 <Select
+                  id="payment-group"
                   label={t('paymentHistory.fields.groupName')}
                   requiredAsterisk
                   value={field.value}
@@ -226,13 +255,28 @@ export function PaymentFormModal({
                     name: item.name,
                   }))}
                   placeholder={t(
-                    groups.isLoading ? 'common.loading' : 'paymentHistory.form.selectGroup',
+                    !selectedStudentId
+                      ? 'paymentHistory.form.selectStudentFirst'
+                      : groups.isLoading
+                        ? 'common.loading'
+                        : 'paymentHistory.form.selectGroup',
                   )}
-                  disabled={Boolean(record) || groups.isLoading}
+                  disabled={
+                    Boolean(record) || !selectedStudentId || groups.isLoading || hasNoEnrolledGroups
+                  }
                   error={errors.groupId?.message}
                 />
               )}
             />
+
+            {hasNoEnrolledGroups && (
+              <p
+                role="status"
+                className="rounded-xl border border-warning/30 bg-warning/10 p-3 text-xs text-warning sm:col-span-2"
+              >
+                {t('paymentHistory.form.noGroups')}
+              </p>
+            )}
 
             <Controller
               control={control}
@@ -258,21 +302,14 @@ export function PaymentFormModal({
               name="levelId"
               render={({ field }) => (
                 <Select
+                  id="payment-level"
                   label={t('paymentHistory.fields.level')}
-                  requiredAsterisk
                   value={field.value}
-                  onChange={(e) => {
-                    field.onChange(e.target.value);
-                    setValue('gradeId', '');
-                  }}
-                  options={(levels.data ?? []).map((item) => ({
-                    id: item.id,
-                    name: paymentLocalizedName(item.name, i18n.language),
-                  }))}
+                  options={levelOptions}
                   placeholder={t(
-                    levels.isLoading ? 'common.loading' : 'paymentHistory.form.selectLevel',
+                    levels.isLoading ? 'common.loading' : 'paymentHistory.form.autoFromGroup',
                   )}
-                  disabled={levels.isLoading}
+                  disabled
                   error={errors.levelId?.message}
                 />
               )}
@@ -283,20 +320,16 @@ export function PaymentFormModal({
               name="gradeId"
               render={({ field }) => (
                 <Select
+                  id="payment-grade"
                   label={t('paymentHistory.fields.grade')}
-                  requiredAsterisk
                   value={field.value}
-                  onChange={field.onChange}
-                  options={(grades.data ?? []).map((item) => ({
-                    id: item.id,
-                    name: paymentLocalizedName(item.name, i18n.language),
-                  }))}
+                  options={gradeOptions}
                   placeholder={t(
                     selectedLevelId && grades.isLoading
                       ? 'common.loading'
-                      : 'paymentHistory.form.selectGrade',
+                      : 'paymentHistory.form.autoFromGroup',
                   )}
-                  disabled={!selectedLevelId || grades.isLoading}
+                  disabled
                   error={errors.gradeId?.message}
                 />
               )}
@@ -338,6 +371,15 @@ export function PaymentFormModal({
             </label>
           )}
 
+          {groupHasNoEducation && (
+            <p
+              role="alert"
+              className="rounded-xl border border-danger/30 bg-danger/10 p-3 text-xs text-danger"
+            >
+              {t('paymentHistory.form.groupMissingEducation')}
+            </p>
+          )}
+
           <div className="flex justify-end gap-3 pt-4">
             <Button
               type="button"
@@ -348,7 +390,12 @@ export function PaymentFormModal({
               {t('common.cancel')}
               <Icon name="close" className="size-4" />
             </Button>
-            <Button type="submit" disabled={!online || mutation.isPending}>
+            <Button
+              type="submit"
+              disabled={
+                !online || mutation.isPending || hasNoEnrolledGroups || groupHasNoEducation
+              }
+            >
               {t(isPayMode ? 'paymentHistory.form.paySubmit' : 'paymentHistory.form.saveSubmit')}
               <Icon name="check" className="size-4" />
             </Button>

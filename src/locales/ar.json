@@ -1404,7 +1404,11 @@
       "selectPayingStatus": "اختر حالة السداد",
       "basicPricePlaceholder": "200",
       "paidPlaceholder": "120",
-      "markAsLate": "تحديد كمتأخر"
+      "markAsLate": "تحديد كمتأخر",
+      "selectStudentFirst": "اختر الطالب أولاً",
+      "autoFromGroup": "تُحدد تلقائيًا حسب المجموعة",
+      "noGroups": "الطالب ده مش متسجل في أي مجموعة. ضيفه على مجموعة من شاشة المجموعات الأول.",
+      "groupMissingEducation": "المجموعة دي مش محدد لها مستوى وصف. حددهم من شاشة المجموعات قبل تسجيل الدفع."
     },
     "validation": {
       "studentRequired": "الطالب مطلوب.",

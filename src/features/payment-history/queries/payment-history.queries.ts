@@ -58,11 +58,22 @@ export function usePaymentStudents() {
   });
 }
 
-export function usePaymentGroups() {
+/**
+ * Group options for the payment screens. Pass a studentId to get only the groups that student is
+ * enrolled in, which is what the pay form needs; leave it out for the full list the filters use.
+ */
+export function usePaymentGroups(studentId?: string, enabled = true) {
   const { i18n } = useTranslation();
   return useQuery<PaymentGroupOption[], ApiError>({
-    queryKey: [...QUERY_KEYS.paymentHistory, QUERY_KEYS.options, 'groups', i18n.language],
-    queryFn: ({ signal }) => fetchPaymentGroups(signal),
+    queryKey: [
+      ...QUERY_KEYS.paymentHistory,
+      QUERY_KEYS.options,
+      'groups',
+      i18n.language,
+      studentId,
+    ],
+    queryFn: ({ signal }) => fetchPaymentGroups(studentId, signal),
+    enabled,
   });
 }
 
