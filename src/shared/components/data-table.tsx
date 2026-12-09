@@ -1,6 +1,5 @@
 import { Fragment, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { EmptyState } from './states';
 import { Button } from './button';
 import { Icon } from './icon';
 
@@ -39,7 +38,6 @@ export function DataTable<T extends { id: string }>({
   const [selection, setSelection] = useState<string[]>([]);
   const selected = selection.filter((id) => rows.some((row) => row.id === id));
   const allSelected = rows.length > 0 && selected.length === rows.length;
-  if (!rows.length) return <EmptyState />;
   return (
     <div className={className}>
       {selected.length > 0 && (
@@ -85,6 +83,16 @@ export function DataTable<T extends { id: string }>({
             </tr>
           </thead>
           <tbody className="divide-y divide-border">
+            {!rows.length && (
+              <tr>
+                <td
+                  colSpan={columns.length + 1 + (renderExpanded ? 1 : 0)}
+                  className="px-4 py-16 text-center text-sm text-muted"
+                >
+                  {t('common.empty')}
+                </td>
+              </tr>
+            )}
             {rows.map((row, index) => (
               <Fragment key={row.id}>
                 <tr className="h-[66px] transition hover:bg-primary/[0.025]">

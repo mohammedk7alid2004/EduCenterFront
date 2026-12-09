@@ -271,7 +271,7 @@ export function DashboardSidebar({
               {can(PERMISSIONS.groupPricing.read) && (
                 <SidebarLink
                   route={ROUTES.expenses}
-                  icon="expensesManagement"
+                  icon="expenses"
                   label={t('nav.expenses')}
                   onClick={onClose}
                 />

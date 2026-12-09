@@ -81,7 +81,7 @@ export function GroupPricingFormModal({
     <>
       <Modal
         title={t(record ? 'expenses.form.editTitle' : 'expenses.form.createTitle')}
-        icon="expensesManagement"
+        icon="expenses"
         size="form"
         onClose={onClose}
         pending={mutation.isPending}
@@ -135,15 +135,17 @@ export function GroupPricingFormModal({
             name="pricingType"
             render={({ field }) => (
               <fieldset>
-                <legend className="mb-3 block text-sm font-medium">
+                <legend className="mb-2 block text-sm font-medium">
                   {t('expenses.fields.pricingType')}
                   <span className="ms-1 text-danger">*</span>
                 </legend>
-                <div className="flex flex-col gap-3">
+                <div
+                  className={`flex min-h-10 flex-wrap items-center gap-x-6 gap-y-2 rounded-full border bg-card px-4 ${errors.pricingType ? 'border-danger' : 'border-muted/60'}`}
+                >
                   {pricingOptions.map((option) => (
                     <label
                       key={option.value}
-                      className="flex cursor-pointer items-center gap-3 text-sm"
+                      className="flex cursor-pointer items-center gap-2 text-sm text-foreground"
                     >
                       <input
                         type="radio"
@@ -151,9 +153,10 @@ export function GroupPricingFormModal({
                         value={option.value}
                         checked={Number(field.value) === option.value}
                         onChange={() => field.onChange(option.value)}
-                        className="size-5 accent-primary"
+                        onBlur={field.onBlur}
+                        className="size-4 accent-primary"
                       />
-                      <span>{option.label}</span>
+                      {option.label}
                     </label>
                   ))}
                 </div>

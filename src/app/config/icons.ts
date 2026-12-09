@@ -261,6 +261,27 @@ function PaymentHistoryIcon(props: ComponentProps<'svg'>) {
   );
 }
 
+function ExpensesIcon(props: ComponentProps<'svg'>) {
+  return createElement(
+    'svg',
+    {
+      viewBox: '0 0 24 24',
+      fill: 'none',
+      stroke: 'currentColor',
+      strokeWidth: 1.7,
+      strokeLinecap: 'round',
+      strokeLinejoin: 'round',
+      ...props,
+    },
+    createElement('path', {
+      d: 'M6.2 3h11.6a1.2 1.2 0 0 1 1.2 1.2v16.3l-2.8-1.8-2.8 1.8-2.8-1.8-2.8 1.8-2.8-1.8V4.2A1.2 1.2 0 0 1 6.2 3Z',
+    }),
+    createElement('path', { d: 'M9 8.2h6' }),
+    createElement('path', { d: 'M9 12.2h6' }),
+    createElement('path', { d: 'M9 16.2h3.5' }),
+  );
+}
+
 export const icons = {
   monitor: Monitor,
   smartphone: Smartphone,
@@ -270,6 +291,7 @@ export const icons = {
   careerFields: Briefcase,
   teamManagement: Users,
   expensesManagement: ExpensesManagementIcon,
+  expenses: ExpensesIcon,
   paymentHistory: PaymentHistoryIcon,
   payFees: PaymentHistoryIcon,
   userCheck: UserCheck,

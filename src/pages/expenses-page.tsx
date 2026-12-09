@@ -4,7 +4,7 @@ import { useSearchParams } from 'react-router-dom';
 import { LIST_PARAMS } from '@/shared/constants';
 import { PERMISSIONS } from '@/app/config';
 import { useListControls, usePermission } from '@/shared/hooks';
-import { ManagementList } from '@/shared/components';
+import { Icon, ManagementList } from '@/shared/components';
 import {
   EXPENSES_FILTER_PARAMS,
   GroupPricingFilters,
@@ -73,20 +73,28 @@ export function ExpensesPage(): JSX.Element {
           setModalOpen(true);
         }}
         headerActions={
-          <select
-            value={pricingType}
-            onChange={(event) => setFilter(EXPENSES_FILTER_PARAMS.pricingType, event.target.value)}
-            aria-label={t('expenses.fields.pricingType')}
-            className="h-[43px] rounded-[10px] border border-muted bg-card px-4 text-sm text-foreground outline-none focus:border-primary"
-          >
-            <option value="">{t('expenses.fields.pricingType')}</option>
-            <option value={String(PRICING_TYPE.monthly)}>
-              {t('expenses.pricingTypes.monthly')}
-            </option>
-            <option value={String(PRICING_TYPE.perGroup)}>
-              {t('expenses.pricingTypes.perGroup')}
-            </option>
-          </select>
+          <div className="relative">
+            <select
+              value={pricingType}
+              onChange={(event) =>
+                setFilter(EXPENSES_FILTER_PARAMS.pricingType, event.target.value)
+              }
+              aria-label={t('expenses.fields.pricingType')}
+              className={`h-[43px] appearance-none rounded-[10px] border bg-card ps-4 pe-10 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/10 ${pricingType ? 'border-primary text-foreground' : 'border-muted text-muted'}`}
+            >
+              <option value="">{t('expenses.fields.pricingType')}</option>
+              <option value={String(PRICING_TYPE.monthly)}>
+                {t('expenses.pricingTypes.monthly')}
+              </option>
+              <option value={String(PRICING_TYPE.perGroup)}>
+                {t('expenses.pricingTypes.perGroup')}
+              </option>
+            </select>
+            <Icon
+              name="chevronDown"
+              className="pointer-events-none absolute end-4 top-1/2 size-4 -translate-y-1/2 text-primary"
+            />
+          </div>
         }
         filterContent={
           <GroupPricingFilters

@@ -44,7 +44,7 @@ export function GroupPricingTable({
     {
       id: 'id',
       header: t('expenses.fields.id'),
-      headerClassName: 'w-24',
+      headerClassName: 'w-20',
       cell: (row) => (
         <span className="font-medium text-muted">
           <bdi>{row.code || `#${row.id.slice(0, 4).toUpperCase()}`}</bdi>
@@ -54,7 +54,7 @@ export function GroupPricingTable({
     {
       id: 'groupName',
       header: t('expenses.fields.group'),
-      headerClassName: 'min-w-40',
+      headerClassName: 'min-w-32',
       cell: (row) => <span className="font-medium">{row.groupName}</span>,
     },
     {
@@ -66,21 +66,29 @@ export function GroupPricingTable({
     {
       id: 'time',
       header: t('expenses.fields.time'),
-      cell: (row) => formatTimeRange(row.startTime, row.endTime) || t('common.noValue'),
+      cell: (row) => (
+        <bdi>{formatTimeRange(row.startTime, row.endTime) || t('common.noValue')}</bdi>
+      ),
     },
     {
       id: 'basicPrice',
       header: t('expenses.fields.basicPrice'),
       cell: (row) => (
-        <span className="inline-flex rounded-lg border border-muted px-3 py-0.5 text-sm">
-          {formatCurrencyEgp(row.basicPrice, currency)}
-        </span>
+        <bdi>
+          <span className="inline-flex rounded-lg border border-muted px-3 py-0.5 text-sm">
+            {formatCurrencyEgp(row.basicPrice, currency)}
+          </span>
+        </bdi>
       ),
     },
     {
       id: 'students',
       header: t('expenses.fields.students'),
-      cell: (row) => `${row.maxCapacity} ${t('expenses.studentUnit')}`,
+      cell: (row) => (
+        <bdi>
+          {row.maxCapacity} {t('expenses.studentUnit')}
+        </bdi>
+      ),
     },
     {
       id: 'actions',
