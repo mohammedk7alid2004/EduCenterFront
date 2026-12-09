@@ -20,11 +20,23 @@ export function payFeesSchema(t: TFunction) {
     .object({
       ...basePaymentSchema(t),
       feeType: z.coerce.number().optional(),
+      exemptionBearer: z.coerce.number().optional(),
     })
     .refine((data) => data.paidAmount <= data.basicPrice, {
       message: t('paymentHistory.validation.paidAmountInvalid'),
       path: ['paidAmount'],
-    });
+    })
+    .refine(
+      (data) =>
+        data.feeType !== PAYMENT_FEE_TYPE.exempt ||
+        data.exemptionBearer === 1 ||
+        data.exemptionBearer === 2 ||
+        data.exemptionBearer === 3,
+      {
+        message: t('paymentHistory.validation.exemptionBearerRequired'),
+        path: ['exemptionBearer'],
+      },
+    );
 }
 
 export function changePaymentStatusSchema(t: TFunction) {
@@ -35,14 +47,24 @@ export function changePaymentStatusSchema(t: TFunction) {
         .number()
         .refine(
           (val) =>
-            val === PAYMENT_FEE_TYPE.fullPayment ||
-            val === PAYMENT_FEE_TYPE.partiallyExempt ||
-            val === PAYMENT_FEE_TYPE.fullyExempt,
+            val === PAYMENT_FEE_TYPE.fullPayment || val === PAYMENT_FEE_TYPE.exempt,
           t('paymentHistory.validation.payingStatusRequired'),
         ),
+      exemptionBearer: z.coerce.number().optional(),
     })
     .refine((data) => data.paidAmount <= data.basicPrice, {
       message: t('paymentHistory.validation.paidAmountInvalid'),
       path: ['paidAmount'],
-    });
+    })
+    .refine(
+      (data) =>
+        data.feeType !== PAYMENT_FEE_TYPE.exempt ||
+        data.exemptionBearer === 1 ||
+        data.exemptionBearer === 2 ||
+        data.exemptionBearer === 3,
+      {
+        message: t('paymentHistory.validation.exemptionBearerRequired'),
+        path: ['exemptionBearer'],
+      },
+    );
 }

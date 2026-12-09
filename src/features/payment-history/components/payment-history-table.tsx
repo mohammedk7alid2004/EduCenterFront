@@ -132,6 +132,30 @@ export function PaymentHistoryTable({
       header: t('paymentHistory.fields.feeType'),
       cell: (row) => t(`paymentHistory.feeTypes.${row.feeType}`),
     },
+    ...(onlyExempted
+      ? [
+          {
+            id: 'exemptionAmount',
+            header: t('paymentHistory.fields.exemptionAmount'),
+            cell: (row: PaymentHistoryDto) => (
+              <bdi>
+                {formatCurrencyEgp(
+                  row.exemptionAmount ?? Math.max(0, row.basicPrice - row.paidAmount),
+                  currency,
+                )}
+              </bdi>
+            ),
+          },
+          {
+            id: 'exemptionBearer',
+            header: t('paymentHistory.fields.exemptionBearer'),
+            cell: (row: PaymentHistoryDto) =>
+              row.exemptionBearer
+                ? t(`paymentHistory.exemptionBearers.${row.exemptionBearer}`)
+                : t('common.noValue'),
+          },
+        ]
+      : []),
     ...(!onlyExempted
       ? [
           {

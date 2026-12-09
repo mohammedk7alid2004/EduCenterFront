@@ -29,7 +29,7 @@ export function ViewPaymentHistoryModal({
   const query = usePaymentHistory(id);
   const row = query.data;
   const currency = t('paymentHistory.currency');
-  const isExemptView = row?.feeType === PAYMENT_FEE_TYPE.fullyExempt;
+  const isExemptView = row?.feeType === PAYMENT_FEE_TYPE.exempt;
 
   return (
     <Modal
@@ -77,13 +77,28 @@ export function ViewPaymentHistoryModal({
           <DetailField label={t('paymentHistory.fields.feeType')}>
             {t(`paymentHistory.feeTypes.${row.feeType}`)}
           </DetailField>
-          {!isExemptView && (
-            <DetailField label={t('paymentHistory.fields.status')}>
-              <span
-                className={`inline-flex rounded-lg border px-3 py-0.5 text-xs font-medium ${getPaymentStatusClasses(row.status)}`}
-              >
-                {t(`paymentHistory.statuses.${row.status}`)}
-              </span>
+          <DetailField label={t('paymentHistory.fields.status')}>
+            <span
+              className={`inline-flex rounded-lg border px-3 py-0.5 text-xs font-medium ${getPaymentStatusClasses(row.status)}`}
+            >
+              {t(`paymentHistory.statuses.${row.status}`)}
+            </span>
+          </DetailField>
+          {isExemptView && (
+            <DetailField label={t('paymentHistory.fields.exemptionAmount')}>
+              <bdi>
+                {formatCurrencyEgp(
+                  row.exemptionAmount ?? Math.max(0, row.basicPrice - row.paidAmount),
+                  currency,
+                )}
+              </bdi>
+            </DetailField>
+          )}
+          {isExemptView && (
+            <DetailField label={t('paymentHistory.fields.exemptionBearer')}>
+              {row.exemptionBearer
+                ? t(`paymentHistory.exemptionBearers.${row.exemptionBearer}`)
+                : t('common.noValue')}
             </DetailField>
           )}
           {(onPayFees || onChangeStatus) && (

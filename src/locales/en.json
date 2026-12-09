@@ -1369,19 +1369,22 @@
   "paymentHistory": {
     "title": "Payment History",
     "description": "Manage student tuition payments, exemptions, and payment status.",
-    "exemptTitle": "Fully Exempted Students",
-    "exemptDescription": "Students exempted from paying tuition fees.",
+    "exemptTitle": "Exempted Students",
+    "exemptDescription": "Students exempted from tuition fees, fully or partially.",
     "payFees": "Pay Fees",
     "changeStatus": "Change Payment Status",
-    "fullyExempted": "Fully Exempted Students",
+    "fullyExempted": "Exempted Students",
     "viewTitle": "View Payment History",
-    "viewExemptTitle": "View Fully Exempt Student",
+    "viewExemptTitle": "View Exempt Student",
     "currency": "EGP",
     "fields": {
       "id": "ID",
       "studentName": "Student Name",
       "basicPrice": "Basic Price",
       "paid": "Paid",
+      "paidAmount": "Paid Amount",
+      "exemptionAmount": "Exemption Amount",
+      "exemptionBearer": "Who bears the exemption",
       "teacherName": "Teacher Name",
       "groupName": "Group Name",
       "time": "Time",
@@ -1394,8 +1397,12 @@
     },
     "feeTypes": {
       "1": "Full Payment",
-      "2": "Partially Exempt",
-      "3": "Fully Exempt"
+      "2": "Exempt"
+    },
+    "exemptionBearers": {
+      "1": "Teacher",
+      "2": "Center",
+      "3": "Teacher and Center"
     },
     "statuses": {
       "1": "Paid",
@@ -1414,6 +1421,14 @@
       "selectLevel": "Select Level",
       "selectGrade": "Select Grade",
       "selectPayingStatus": "Select Paying Status",
+      "selectBearer": "Select who bears the exempted amount",
+      "exemptHint": "0 means the student pays nothing. Any amount he pays is counted, and the rest is the exemption.",
+      "exemptionPreview": "Exemption amount: {{amount}}",
+      "bearerHints": {
+        "1": "The exempted amount is deducted from the teacher's money.",
+        "2": "The exempted amount is carried by the center.",
+        "3": "Half of the exempted amount is deducted from the teacher, and half is carried by the center."
+      },
       "basicPricePlaceholder": "200",
       "paidPlaceholder": "120",
       "markAsLate": "Mark payment as late",
@@ -1428,6 +1443,7 @@
       "levelRequired": "Education level is required.",
       "gradeRequired": "Education grade is required.",
       "payingStatusRequired": "Paying status is required.",
+      "exemptionBearerRequired": "Choose who bears the exempted amount.",
       "basicPriceInvalid": "Basic price must be greater than 0.",
       "paidAmountInvalid": "Paid amount must be between 0 and the basic price."
     },

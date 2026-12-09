@@ -25,7 +25,7 @@ describe('payment-history query API contract', () => {
         {
           name: 'Mahmoud',
           onlyExempted: true,
-          feeType: 3,
+          feeType: 2,
           pageNumber: 1,
           pageSize: 10,
         },
@@ -48,7 +48,7 @@ describe('payment-history query API contract', () => {
           GradeId: undefined,
           SubjectId: undefined,
           TeacherId: undefined,
-          FeeType: 3,
+          FeeType: 2,
           Status: undefined,
           OnlyExempted: true,
         },

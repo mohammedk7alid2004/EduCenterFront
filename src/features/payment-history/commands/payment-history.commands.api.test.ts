@@ -31,6 +31,7 @@ describe('payment-history command API contract', () => {
       basicPrice: 200,
       paidAmount: 140,
       feeType: 2 as const,
+      exemptionBearer: 1 as const,
     };
     expect(await payFees(payPayload)).toBe('ph-1');
     expect(apiClient.post).toHaveBeenCalledWith(
@@ -44,7 +45,8 @@ describe('payment-history command API contract', () => {
       groupId: 'gr-1',
       levelId: 'lv-1',
       gradeId: 'gd-1',
-      feeType: 3 as const,
+      feeType: 2 as const,
+      exemptionBearer: 2 as const,
       basicPrice: 200,
       paidAmount: 0,
     };

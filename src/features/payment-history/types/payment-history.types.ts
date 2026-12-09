@@ -7,7 +7,8 @@ export interface PaymentLocalizedText {
   EN?: string | null;
 }
 
-export type FeeTypeValue = 1 | 2 | 3;
+export type FeeTypeValue = 1 | 2;
+export type ExemptionBearerValue = 1 | 2 | 3;
 export type PaymentStatusValue = 1 | 2 | 3 | 4 | 5;
 
 export interface PaymentHistoryDto {
@@ -30,6 +31,8 @@ export interface PaymentHistoryDto {
   basicPrice: number;
   paidAmount: number;
   feeType: FeeTypeValue;
+  exemptionBearer?: ExemptionBearerValue | null;
+  exemptionAmount?: number;
   status: PaymentStatusValue;
   isActive: boolean;
   createdBy: string;
@@ -45,6 +48,7 @@ export interface PaymentContextDto {
   levelId?: string | null;
   gradeId?: string | null;
   feeType: FeeTypeValue;
+  exemptionBearer?: ExemptionBearerValue | null;
   basicPrice: number;
   paidAmount: number;
   status: PaymentStatusValue;
@@ -71,6 +75,7 @@ export interface PayFeesPayload {
   basicPrice: number;
   paidAmount: number;
   feeType?: FeeTypeValue;
+  exemptionBearer?: ExemptionBearerValue | null;
 }
 
 export interface ChangePaymentStatusPayload {
@@ -80,6 +85,7 @@ export interface ChangePaymentStatusPayload {
   levelId: string;
   gradeId: string;
   feeType: FeeTypeValue;
+  exemptionBearer?: ExemptionBearerValue | null;
   basicPrice: number;
   paidAmount: number;
   isLate?: boolean;

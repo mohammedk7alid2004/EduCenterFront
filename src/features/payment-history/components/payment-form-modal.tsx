@@ -6,8 +6,13 @@ import { ApiError } from '@/shared/api';
 import { useOnline } from '@/shared/hooks';
 import { setServerErrors } from '@/shared/utils';
 import { Button, FeedbackDialog, Icon, Input, Modal, Select } from '@/shared/components';
-import { DEFAULT_BASIC_PRICE, PAYMENT_FEE_TYPE, PAYMENT_STATUS } from '../constants';
-import { paymentLocalizedName } from '../utils';
+import {
+  DEFAULT_BASIC_PRICE,
+  EXEMPTION_BEARER,
+  PAYMENT_FEE_TYPE,
+  PAYMENT_STATUS,
+} from '../constants';
+import { formatCurrencyEgp, paymentLocalizedName } from '../utils';
 import {
   usePaymentContext,
   usePaymentGrades,
@@ -17,7 +22,7 @@ import {
 } from '../queries';
 import { useChangePaymentStatus, usePayFees } from '../commands';
 import { changePaymentStatusSchema, payFeesSchema } from '../schemas';
-import type { FeeTypeValue, PaymentHistoryDto } from '../types';
+import type { ExemptionBearerValue, FeeTypeValue, PaymentHistoryDto } from '../types';
 
 export type PaymentFormMode = 'payFees' | 'changeStatus';
 
@@ -27,6 +32,7 @@ interface FormValues {
   levelId: string;
   gradeId: string;
   feeType: number;
+  exemptionBearer?: number;
   basicPrice: number;
   paidAmount: number;
   isLate: boolean;
@@ -68,6 +74,7 @@ export function PaymentFormModal({
       levelId: record?.levelId ?? '',
       gradeId: record?.gradeId ?? '',
       feeType: record?.feeType ?? PAYMENT_FEE_TYPE.fullPayment,
+      exemptionBearer: record?.exemptionBearer ?? undefined,
       basicPrice: record?.basicPrice ?? DEFAULT_BASIC_PRICE,
       paidAmount: record?.paidAmount ?? (isPayMode ? DEFAULT_BASIC_PRICE : 0),
       isLate: record?.status === PAYMENT_STATUS.late,
@@ -79,6 +86,8 @@ export function PaymentFormModal({
   const selectedLevelId = watch('levelId');
   const selectedFeeType = watch('feeType');
   const currentPaidAmount = watch('paidAmount');
+  const currentBasicPrice = watch('basicPrice');
+  const selectedBearer = watch('exemptionBearer');
 
   const students = usePaymentStudents();
   // A new payment starts from the student, so the group list is only the groups he is enrolled in.
@@ -124,6 +133,7 @@ export function PaymentFormModal({
     if (record || !contextQuery.data) return;
     const ctx = contextQuery.data;
     setValue('feeType', ctx.feeType);
+    setValue('exemptionBearer', ctx.exemptionBearer ?? undefined);
     setValue('basicPrice', ctx.basicPrice || DEFAULT_BASIC_PRICE);
     if (ctx.levelId) setValue('levelId', ctx.levelId);
     if (ctx.gradeId) setValue('gradeId', ctx.gradeId);
@@ -131,26 +141,39 @@ export function PaymentFormModal({
       const remaining = Math.max(0, ctx.basicPrice - ctx.paidAmount);
       setValue(
         'paidAmount',
-        ctx.feeType === PAYMENT_FEE_TYPE.fullyExempt ? 0 : remaining || ctx.basicPrice,
+        ctx.feeType === PAYMENT_FEE_TYPE.exempt && remaining === 0
+          ? 0
+          : remaining || ctx.basicPrice,
       );
     } else {
       setValue('paidAmount', ctx.paidAmount);
     }
   }, [record, contextQuery.data, isPayMode, setValue]);
 
-  // Zero out paid amount automatically when selecting Fully Exempt
+  // Choosing exemption starts from "pays nothing" unless the record already had a partial payment.
   useEffect(() => {
-    if (Number(selectedFeeType) === PAYMENT_FEE_TYPE.fullyExempt) {
-      setValue('paidAmount', 0);
-    }
-  }, [selectedFeeType, setValue]);
+    if (Number(selectedFeeType) !== PAYMENT_FEE_TYPE.exempt) return;
+    const basic = Number(currentBasicPrice) || 0;
+    if (Number(currentPaidAmount) >= basic) setValue('paidAmount', 0);
+  }, [selectedFeeType, currentBasicPrice, currentPaidAmount, setValue]);
 
   const feeTypeOptions = Object.values(PAYMENT_FEE_TYPE).map((val) => ({
     id: String(val),
     name: t(`paymentHistory.feeTypes.${val}`),
   }));
 
-  const isFullyExempt = Number(selectedFeeType) === PAYMENT_FEE_TYPE.fullyExempt;
+  const bearerOptions = Object.values(EXEMPTION_BEARER).map((val) => ({
+    id: String(val),
+    name: t(`paymentHistory.exemptionBearers.${val}`),
+  }));
+
+  const isExempt = Number(selectedFeeType) === PAYMENT_FEE_TYPE.exempt;
+  const basicPrice = Number(currentBasicPrice) || 0;
+  const paidAmount = Number(currentPaidAmount) || 0;
+  const exemptionAmount = isExempt ? Math.max(0, basicPrice - Math.min(paidAmount, basicPrice)) : 0;
+  const bearerHint = selectedBearer
+    ? t(`paymentHistory.form.bearerHints.${selectedBearer}`)
+    : '';
   const serverError = errors.root?.message;
 
   async function submit(values: FormValues) {
@@ -165,6 +188,9 @@ export function PaymentFormModal({
           basicPrice: Number(values.basicPrice),
           paidAmount: Number(values.paidAmount),
           feeType: Number(values.feeType) as FeeTypeValue,
+          exemptionBearer: isExempt
+            ? (Number(values.exemptionBearer) as ExemptionBearerValue)
+            : undefined,
         });
       } else {
         await statusMutation.mutateAsync({
@@ -174,10 +200,13 @@ export function PaymentFormModal({
           levelId: values.levelId,
           gradeId: values.gradeId,
           feeType: Number(values.feeType) as FeeTypeValue,
+          exemptionBearer: isExempt
+            ? (Number(values.exemptionBearer) as ExemptionBearerValue)
+            : undefined,
           basicPrice: Number(values.basicPrice),
-          paidAmount: isFullyExempt ? 0 : Number(values.paidAmount),
+          paidAmount: Number(values.paidAmount),
           isLate:
-            !isFullyExempt && Number(values.paidAmount) === 0 ? Boolean(values.isLate) : false,
+            !isExempt && Number(values.paidAmount) === 0 ? Boolean(values.isLate) : false,
         });
       }
       setFeedback(true);
@@ -351,19 +380,53 @@ export function PaymentFormModal({
             />
 
             <Input
-              label={`${t('paymentHistory.fields.paid')} (${t('paymentHistory.currency')})`}
+              label={`${t('paymentHistory.fields.paidAmount')} (${t('paymentHistory.currency')})`}
               requiredAsterisk
               type="number"
               min="0"
               step="any"
-              disabled={isFullyExempt}
               placeholder={t('paymentHistory.form.paidPlaceholder')}
               {...register('paidAmount', { valueAsNumber: true })}
               error={errors.paidAmount?.message}
             />
           </div>
 
-          {!isPayMode && !isFullyExempt && Number(currentPaidAmount) === 0 && (
+          {isExempt && (
+            <div className="space-y-2 rounded-xl border border-primary/20 bg-primary/5 p-3">
+              <p className="text-xs text-muted">{t('paymentHistory.form.exemptHint')}</p>
+              <p className="text-sm font-medium text-foreground">
+                {t('paymentHistory.form.exemptionPreview', {
+                  amount: formatCurrencyEgp(exemptionAmount, t('paymentHistory.currency')),
+                })}
+              </p>
+            </div>
+          )}
+
+          {isExempt && (
+            <div className="space-y-2">
+              <Controller
+                control={control}
+                name="exemptionBearer"
+                render={({ field }) => (
+                  <Select
+                    id="payment-exemption-bearer"
+                    label={t('paymentHistory.fields.exemptionBearer')}
+                    requiredAsterisk
+                    value={field.value ? String(field.value) : ''}
+                    onChange={(event) =>
+                      field.onChange(event.target.value ? Number(event.target.value) : undefined)
+                    }
+                    options={bearerOptions}
+                    placeholder={t('paymentHistory.form.selectBearer')}
+                    error={errors.exemptionBearer?.message}
+                  />
+                )}
+              />
+              {bearerHint && <p className="text-xs text-muted">{bearerHint}</p>}
+            </div>
+          )}
+
+          {!isPayMode && !isExempt && Number(currentPaidAmount) === 0 && (
             <label className="flex cursor-pointer items-center gap-2 text-sm text-foreground">
               <input
                 type="checkbox"

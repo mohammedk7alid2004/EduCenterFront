@@ -35,6 +35,20 @@ function StudentFees({ student }: { student: StudentDto }): JSX.Element {
           <bdi className="text-muted">
             {formatCurrencyEgp(row.paidAmount, currency)} / {formatCurrencyEgp(row.basicPrice, currency)}
           </bdi>
+          {row.feeType === 2 && (
+            <span className="text-xs text-muted">
+              {t('paymentHistory.fields.exemptionAmount')}:{' '}
+              <bdi>
+                {formatCurrencyEgp(
+                  row.exemptionAmount ?? Math.max(0, row.basicPrice - row.paidAmount),
+                  currency,
+                )}
+              </bdi>
+              {row.exemptionBearer
+                ? ` · ${t(`paymentHistory.exemptionBearers.${row.exemptionBearer}`)}`
+                : ''}
+            </span>
+          )}
         </li>
       ))}
     </ul>

@@ -1,7 +1,12 @@
 export const PAYMENT_FEE_TYPE = {
   fullPayment: 1,
-  partiallyExempt: 2,
-  fullyExempt: 3,
+  exempt: 2,
+} as const;
+
+export const EXEMPTION_BEARER = {
+  teacher: 1,
+  center: 2,
+  both: 3,
 } as const;
 
 export const PAYMENT_STATUS = {
