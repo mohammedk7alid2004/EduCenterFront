@@ -342,15 +342,10 @@ export function PaymentFormModal({
               type="number"
               min="1"
               step="any"
-              placeholder={t('paymentHistory.form.basicPricePlaceholder')}
-              readOnly={isPayMode}
-              tabIndex={isPayMode ? -1 : undefined}
-              aria-readonly={isPayMode || undefined}
-              className={
-                isPayMode
-                  ? 'cursor-not-allowed opacity-50 focus:border-muted/60 focus:ring-0 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none'
-                  : undefined
-              }
+              readOnly
+              tabIndex={-1}
+              aria-readonly
+              className="cursor-not-allowed opacity-50 focus:border-muted/60 focus:ring-0 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
               {...register('basicPrice', { valueAsNumber: true })}
               error={errors.basicPrice?.message}
             />

@@ -99,7 +99,7 @@ export function ViewPaymentHistoryModal({
                   {t('paymentHistory.changeStatus')}
                 </Button>
               )}
-              {onPayFees && !isExemptView && can(PERMISSIONS.paymentHistory.payFees) && (
+              {onPayFees && can(PERMISSIONS.paymentHistory.payFees) && (
                 <Button type="button" onClick={() => onPayFees(row)}>
                   <Icon name="payFees" className="size-4" />
                   {t('paymentHistory.payFees')}

@@ -1,7 +1,45 @@
 import { useTranslation } from 'react-i18next';
+import { PERMISSIONS } from '@/app/config';
 import { Icon } from '@/shared/components';
+import { usePermission } from '@/shared/hooks';
+import { usePaymentHistories } from '@/features/payment-history';
+import { formatCurrencyEgp, getPaymentStatusClasses } from '@/features/payment-history/utils';
 import { studentLocalizedName } from '../utils';
 import type { StudentDto } from '../types';
+
+function StudentFees({ student }: { student: StudentDto }): JSX.Element {
+  const { t } = useTranslation();
+  const can = usePermission();
+  const currency = t('paymentHistory.currency');
+  const allowed = can(PERMISSIONS.paymentHistory.read);
+  const query = usePaymentHistories(
+    { pageNumber: 1, pageSize: 5, studentId: student.id },
+    allowed,
+  );
+  const rows = query.data?.items ?? [];
+
+  if (!allowed) return <p className="text-sm text-muted">{student.fees || t('students.empty.fees')}</p>;
+  if (query.isPending) return <p className="text-sm text-muted">{t('common.loading')}</p>;
+  if (rows.length === 0) return <p className="text-sm text-muted">{t('students.empty.fees')}</p>;
+
+  return (
+    <ul className="space-y-3 text-sm">
+      {rows.map((row) => (
+        <li key={row.id} className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span className="font-medium">{t(`paymentHistory.feeTypes.${row.feeType}`)}</span>
+          <span
+            className={`inline-flex rounded-lg border px-2.5 py-0.5 text-xs ${getPaymentStatusClasses(row.status)}`}
+          >
+            {t(`paymentHistory.statuses.${row.status}`)}
+          </span>
+          <bdi className="text-muted">
+            {formatCurrencyEgp(row.paidAmount, currency)} / {formatCurrencyEgp(row.basicPrice, currency)}
+          </bdi>
+        </li>
+      ))}
+    </ul>
+  );
+}
 export function StudentRelatedSummary({ student }: { student: StudentDto }): JSX.Element {
   const { t, i18n } = useTranslation();
   return (
@@ -39,7 +77,7 @@ export function StudentRelatedSummary({ student }: { student: StudentDto }): JSX
           </span>
           {t('students.fees')}
         </h3>
-        <p className="text-sm">{student.fees || t('students.empty.fees')}</p>
+        <StudentFees student={student} />
       </section>
     </div>
   );
