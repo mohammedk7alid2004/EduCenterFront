@@ -13,16 +13,19 @@ import {
 } from '@/shared/components';
 import { useOnline } from '@/shared/hooks';
 import { ATTENDANCE_STATUS, type AttendanceFormValues } from '../types';
-import { latestDateForWeekday, toIsoDate } from '../utils';
+import { attendanceLocalizedName, latestDateForWeekday, toIsoDate } from '../utils';
 import { createAttendanceSchema } from '../schemas';
 import {
   useAttendanceAppointmentOptions,
+  useAttendanceEducationGrades,
+  useAttendanceEducationLevels,
+  useAttendanceGroupOptions,
   useAttendanceStudents,
   useRecordedAttendance,
 } from '../queries';
 import { useRecordAttendance } from '../commands';
 export function AttendanceFormModal({ onClose }: { onClose: () => void }): JSX.Element {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const online = useOnline();
   const [success, setSuccess] = useState(false);
   const students = useAttendanceStudents();
@@ -52,6 +55,22 @@ export function AttendanceFormModal({ onClose }: { onClose: () => void }): JSX.E
   const selectedAppointment = appointments.data?.find(
     (appointment) => appointment.id === selectedAppointmentId,
   );
+  // Grade and level are not typed on this screen: they come from the chosen group, the way the
+  // payment-history form reads them off the same select-menu payload.
+  const groupOptions = useAttendanceGroupOptions();
+  const selectedGroup = groupOptions.data?.find((option) => option.id === selectedAppointmentId);
+  const educationLevels = useAttendanceEducationLevels();
+  const educationGrades = useAttendanceEducationGrades(selectedGroup?.levelId ?? undefined);
+  const selectedLevel = educationLevels.data?.find((level) => level.id === selectedGroup?.levelId);
+  const selectedGrade = educationGrades.data?.find((grade) => grade.id === selectedGroup?.gradeId);
+  const levelOptions = selectedLevel
+    ? [{ id: selectedLevel.id, name: attendanceLocalizedName(selectedLevel.name, i18n.language) }]
+    : [];
+  const gradeOptions = selectedGrade
+    ? [{ id: selectedGrade.id, name: attendanceLocalizedName(selectedGrade.name, i18n.language) }]
+    : [];
+  const hasNoEnrolledGroups =
+    Boolean(selectedStudentId) && !appointments.isPending && (appointments.data?.length ?? 0) === 0;
   const appointmentField = register('appointmentId');
   const sessionDayField = register('sessionDay');
   const selectedSessionDate = watch('sessionDate');
@@ -142,7 +161,7 @@ export function AttendanceFormModal({ onClose }: { onClose: () => void }): JSX.E
               label={t('attendance.appointment')}
               requiredAsterisk
               error={errors.appointmentId?.message}
-              disabled={!selectedStudentId || appointments.isPending}
+              disabled={!selectedStudentId || appointments.isPending || hasNoEnrolledGroups}
               options={(appointments.data ?? []).map((appointment) => ({
                 id: appointment.id,
                 name: appointment.groupName,
@@ -155,6 +174,14 @@ export function AttendanceFormModal({ onClose }: { onClose: () => void }): JSX.E
                     : 'attendance.selectAppointment',
               )}
             />
+            {hasNoEnrolledGroups && (
+              <p
+                role="status"
+                className="rounded-xl border border-warning/30 bg-warning/10 p-3 text-xs text-warning sm:col-span-2"
+              >
+                {t('attendance.noGroups')}
+              </p>
+            )}
             <Select
               {...sessionDayField}
               onChange={(event) => {
@@ -204,6 +231,22 @@ export function AttendanceFormModal({ onClose }: { onClose: () => void }): JSX.E
               }
               placeholder={t('attendance.classroomAuto')}
             />
+            <Select
+              id="attendance-level"
+              label={t('attendance.level')}
+              disabled
+              value={selectedLevel?.id ?? ''}
+              options={levelOptions}
+              placeholder={t('attendance.autoFromGroup')}
+            />
+            <Select
+              id="attendance-grade"
+              label={t('attendance.grade')}
+              disabled
+              value={selectedGrade?.id ?? ''}
+              options={gradeOptions}
+              placeholder={t('attendance.autoFromGroup')}
+            />
             <fieldset disabled={Boolean(lockedRecord)} className="contents">
               <Select
                 {...register('status')}
@@ -250,7 +293,7 @@ export function AttendanceFormModal({ onClose }: { onClose: () => void }): JSX.E
             <Button
               type="submit"
               loading={mutation.isPending}
-              disabled={!online || students.isPending || mutation.isPending}
+              disabled={!online || students.isPending || mutation.isPending || hasNoEnrolledGroups}
               className="rounded-xl px-6"
             >
               {t('common.save')}

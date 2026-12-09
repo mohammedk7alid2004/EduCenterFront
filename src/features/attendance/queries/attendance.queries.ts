@@ -7,6 +7,9 @@ import {
   fetchAttendanceItem,
   fetchAttendanceStudents,
   fetchAttendanceAppointmentOptions,
+  fetchAttendanceGroupOptions,
+  fetchAttendanceEducationLevels,
+  fetchAttendanceEducationGrades,
   fetchRecordedAttendance,
 } from './attendance.queries.api';
 import type {
@@ -14,6 +17,8 @@ import type {
   AttendanceFilters,
   AttendanceStudentOption,
   AttendanceAppointmentOption,
+  AttendanceEducationOption,
+  AttendanceGroupOption,
   RecordedAttendance,
 } from '../types';
 
@@ -51,6 +56,28 @@ export function useAttendanceAppointmentOptions(studentId?: string) {
     queryKey: [...QUERY_KEYS.attendance, QUERY_KEYS.options, 'appointments', studentId],
     queryFn: ({ signal }) => fetchAttendanceAppointmentOptions(studentId!, signal),
     enabled: Boolean(studentId),
+  });
+}
+
+export function useAttendanceGroupOptions() {
+  return useQuery<AttendanceGroupOption[], ApiError>({
+    queryKey: [...QUERY_KEYS.attendance, QUERY_KEYS.options, 'groups'],
+    queryFn: ({ signal }) => fetchAttendanceGroupOptions(signal),
+  });
+}
+
+export function useAttendanceEducationLevels() {
+  return useQuery<AttendanceEducationOption[], ApiError>({
+    queryKey: [...QUERY_KEYS.attendance, QUERY_KEYS.options, 'levels'],
+    queryFn: ({ signal }) => fetchAttendanceEducationLevels(signal),
+  });
+}
+
+export function useAttendanceEducationGrades(levelId?: string) {
+  return useQuery<AttendanceEducationOption[], ApiError>({
+    queryKey: [...QUERY_KEYS.attendance, QUERY_KEYS.options, 'grades', levelId],
+    queryFn: ({ signal }) => fetchAttendanceEducationGrades(levelId, signal),
+    enabled: Boolean(levelId),
   });
 }
 
