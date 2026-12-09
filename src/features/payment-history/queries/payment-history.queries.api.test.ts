@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { apiClient } from '@/shared/api';
 import {
   fetchPaymentContext,
+  fetchPaymentGroups,
   fetchPaymentHistories,
   fetchPaymentHistory,
 } from './payment-history.queries.api';
@@ -72,6 +73,24 @@ describe('payment-history query API contract', () => {
     expect(apiClient.get).toHaveBeenCalledWith(
       expect.stringContaining('/PaymentHistories/Context'),
       { signal: undefined, params: { studentId: 'st-1', groupId: 'gr-1' } },
+    );
+  });
+
+  it('asks the group select menu for one student only when a student is given', async () => {
+    const groups = [{ id: 'gr-1', name: 'Group A', levelId: 'lv-1', gradeId: 'gd-1' }];
+    vi.mocked(apiClient.get).mockResolvedValueOnce({ data: { isSuccess: true, data: groups } });
+
+    expect(await fetchPaymentGroups('st-1')).toEqual(groups);
+    expect(apiClient.get).toHaveBeenCalledWith(expect.stringContaining('/select-menu/GetGroups'), {
+      signal: undefined,
+      params: { studentId: 'st-1' },
+    });
+
+    vi.mocked(apiClient.get).mockResolvedValueOnce({ data: { isSuccess: true, data: groups } });
+    await fetchPaymentGroups();
+    expect(apiClient.get).toHaveBeenLastCalledWith(
+      expect.stringContaining('/select-menu/GetGroups'),
+      { signal: undefined, params: undefined },
     );
   });
 });

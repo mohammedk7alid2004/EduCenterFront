@@ -90,10 +90,14 @@ export async function fetchPaymentStudents(signal?: AbortSignal): Promise<Paymen
   }
 }
 
-export async function fetchPaymentGroups(signal?: AbortSignal): Promise<PaymentGroupOption[]> {
+export async function fetchPaymentGroups(
+  studentId?: string,
+  signal?: AbortSignal,
+): Promise<PaymentGroupOption[]> {
   try {
     const { data } = await apiClient.get<ApiResult<PaymentGroupOption[]>>(endpoints.groups, {
       signal,
+      params: studentId ? { studentId } : undefined,
     });
     assertApiSuccess(data);
     return data.data;
