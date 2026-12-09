@@ -15,6 +15,8 @@ interface DataTableProps<T extends { id: string }> {
   rows: readonly T[];
   startIndex?: number;
   className?: string;
+  /** Tighter horizontal cell padding, for tables with many columns. */
+  compact?: boolean;
   onDeleteSelected?: (ids: string[]) => void;
   pending?: boolean;
   renderExpanded?: (row: T) => ReactNode;
@@ -27,6 +29,7 @@ export function DataTable<T extends { id: string }>({
   rows,
   startIndex = 0,
   className = '',
+  compact = false,
   onDeleteSelected,
   pending,
   renderExpanded,
@@ -75,7 +78,7 @@ export function DataTable<T extends { id: string }>({
               {columns.map((column) => (
                 <th
                   key={column.id}
-                  className={`h-[60px] px-4 py-[18px] text-start font-semibold ${column.headerClassName ?? ''}`}
+                  className={`h-[60px] py-[18px] text-start font-semibold ${compact ? 'px-3' : 'px-4'} ${column.headerClassName ?? ''}`}
                 >
                   {column.header}
                 </th>
@@ -131,7 +134,7 @@ export function DataTable<T extends { id: string }>({
                   {columns.map((column) => (
                     <td
                       key={column.id}
-                      className={`px-4 py-3.5 align-middle ${column.className ?? ''}`}
+                      className={`py-3.5 align-middle ${compact ? 'px-3' : 'px-4'} ${column.className ?? ''}`}
                     >
                       {column.cell(row, startIndex + index)}
                     </td>

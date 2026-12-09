@@ -75,7 +75,7 @@ export function GroupPricingTable({
       header: t('expenses.fields.basicPrice'),
       cell: (row) => (
         <bdi>
-          <span className="inline-flex rounded-lg border border-muted px-3 py-0.5 text-sm">
+          <span className="inline-flex rounded-lg border border-muted px-2.5 py-0.5 text-sm">
             {formatCurrencyEgp(row.basicPrice, currency)}
           </span>
         </bdi>
@@ -111,6 +111,7 @@ export function GroupPricingTable({
   return (
     <>
       <DataTable
+        compact
         columns={columns}
         rows={rows}
         startIndex={startIndex}
