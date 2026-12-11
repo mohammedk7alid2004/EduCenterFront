@@ -6,12 +6,13 @@ export const repetitionLabels = {
   [INVOICE_REPETITION.monthly]: 'invoices.repetitions.monthly',
 } as const;
 
-export function formatInvoiceDate(value: string, language: string) {
+/** Invoices print day/month/year, the way the center reads dates. */
+export function formatInvoiceDate(value: string) {
   const [date] = value.split('T');
-  return new Intl.DateTimeFormat(language, {
-    dateStyle: 'short',
-    timeZone: 'UTC',
-  }).format(new Date(date));
+  const [year, month, day] = date.split('-');
+  if (!year || !month || !day) return value;
+  // Keep the date left-to-right inside Arabic text.
+  return `\u2066${day}/${month}/${year}\u2069`;
 }
 
 export function formatInvoiceMoney(amount: number, language: string) {
@@ -26,4 +27,15 @@ export function formatInvoiceWeekday(day: number, language: string) {
   return new Intl.DateTimeFormat(language, { weekday: 'long', timeZone: 'UTC' }).format(
     new Date(Date.UTC(2026, 0, 4 + day)),
   );
+}
+
+export function formatInvoiceAmount(amount: number, language: string) {
+  return `\u2066${new Intl.NumberFormat(language, {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(amount)} ${INVOICE_CURRENCY}\u2069`;
+}
+
+export function formatInvoicePercent(value: number, language: string) {
+  return `${new Intl.NumberFormat(language, { maximumFractionDigits: 2 }).format(value)}%`;
 }

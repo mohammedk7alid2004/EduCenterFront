@@ -1408,6 +1408,22 @@
     "teacher": "Teacher",
     "splitUnavailable": "Revenue split is unavailable until the center percentage is configured.",
     "phone": "Phone: {{number}}",
+    "documentNumber": "Invoice No : {{number}}",
+    "reference": "Ref: {{reference}}",
+    "document": {
+      "feeType": "Fee Type",
+      "students": "No Of Student",
+      "price": "Price",
+      "type": "Type",
+      "percentage": "Percentage",
+      "groups": "No Of Groups",
+      "attending": "No Of Students Attending",
+      "absent": "No Of Students Absent",
+      "excused": "No Of Students Exclude",
+      "assistant": "Assistant",
+      "superAdmin": "Super Admin",
+      "phone": "Phone Number : {{number}}"
+    },
     "repetitions": {
       "group": "Group",
       "daily": "Daily",

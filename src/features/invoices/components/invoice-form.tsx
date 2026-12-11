@@ -82,8 +82,8 @@ export function InvoiceForm({
   const dateLabel =
     fromDate && toDate
       ? t('invoices.dateInterval', {
-          from: formatInvoiceDate(fromDate, i18n.language),
-          to: formatInvoiceDate(toDate, i18n.language),
+          from: formatInvoiceDate(fromDate),
+          to: formatInvoiceDate(toDate),
         })
       : t('invoices.selectDate');
   const weekdayLabel = weekdays.length

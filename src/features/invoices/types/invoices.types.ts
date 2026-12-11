@@ -27,6 +27,9 @@ export interface InvoiceDetails {
     fees: { feeType: FeeTypeValue; studentCount: number; amount: number }[];
     centerPercentage: number | null;
     centerAmount: number | null;
+    /** The invoice design prints both names and a reference; the API does not send them yet. */
+    superAdmin?: string | null;
+    reference?: string | null;
   };
 }
 

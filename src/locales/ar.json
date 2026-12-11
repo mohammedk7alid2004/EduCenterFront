@@ -1408,6 +1408,22 @@
     "teacher": "المدرس",
     "splitUnavailable": "يظهر توزيع الإيراد بعد ضبط نسبة المركز.",
     "phone": "رقم الهاتف: {{number}}",
+    "documentNumber": "فاتورة رقم: {{number}}",
+    "reference": "المرجع: {{reference}}",
+    "document": {
+      "feeType": "نوع الرسوم",
+      "students": "عدد الطلاب",
+      "price": "السعر",
+      "type": "النوع",
+      "percentage": "النسبة",
+      "groups": "عدد المجموعات",
+      "attending": "عدد الطلاب الحاضرين",
+      "absent": "عدد الطلاب الغائبين",
+      "excused": "عدد الطلاب المستثنين",
+      "assistant": "المساعد",
+      "superAdmin": "السوبر أدمن",
+      "phone": "رقم الهاتف: {{number}}"
+    },
     "repetitions": {
       "group": "مجموعة",
       "daily": "يومي",

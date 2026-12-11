@@ -135,7 +135,7 @@ export function InvoiceManagement(): JSX.Element {
                 </p>
                 <p className="mt-1 text-xs text-muted">
                   {t('invoices.issuedOn', {
-                    date: formatInvoiceDate(invoice.createdAt, i18n.language),
+                    date: formatInvoiceDate(invoice.createdAt),
                   })}
                 </p>
                 <p className="mt-2 text-xs font-semibold">
