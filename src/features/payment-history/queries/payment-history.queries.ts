@@ -58,11 +58,12 @@ export function usePaymentStudents() {
   });
 }
 
-export function usePaymentGroups() {
+export function usePaymentGroups(enabled = true) {
   const { i18n } = useTranslation();
   return useQuery<PaymentGroupOption[], ApiError>({
     queryKey: [...QUERY_KEYS.paymentHistory, QUERY_KEYS.options, 'groups', i18n.language],
     queryFn: ({ signal }) => fetchPaymentGroups(signal),
+    enabled,
   });
 }
 

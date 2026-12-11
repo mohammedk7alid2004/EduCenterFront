@@ -157,6 +157,10 @@ export const PERMISSIONS = {
     template: 'CareerFields.GetTemplateExcelFile',
     import: 'CareerFields.ImportExcelFile',
   },
+  invoices: {
+    read: 'Invoices.Read',
+    create: 'Invoices.Create',
+  },
   paymentHistory: {
     read: 'PaymentHistories.GetAll',
     detail: 'PaymentHistories.GetById',
@@ -197,6 +201,7 @@ const DEFAULT_ROUTE_ACCESS = [
   { route: ROUTES.ourTeam, permissions: Object.values(PERMISSIONS.ourTeam) },
   { route: ROUTES.careerFields, permissions: Object.values(PERMISSIONS.careerFields) },
   { route: ROUTES.paymentHistory, permissions: Object.values(PERMISSIONS.paymentHistory) },
+  { route: ROUTES.invoices, permissions: [PERMISSIONS.invoices.read] },
   { route: ROUTES.attendance, permissions: [PERMISSIONS.attendance.read] },
   { route: ROUTES.roles, permissions: [PERMISSIONS.roles.read] },
   { route: ROUTES.employees, permissions: [PERMISSIONS.employees.read] },

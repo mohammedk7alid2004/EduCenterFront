@@ -30,41 +30,43 @@ export function DashboardHeader({ onMenuClick }: { onMenuClick: () => void }): J
         (tab) => tab.key === new URLSearchParams(location.search).get(SYSTEM_TAB_PARAM),
       ) ?? allowedTabs[0])
     : undefined;
-  const section = location.pathname.startsWith(ROUTES.students)
-    ? 'students'
-    : location.pathname.startsWith(ROUTES.contactUs)
-      ? 'contactUs'
-      : location.pathname.startsWith(ROUTES.appointments)
-        ? 'appointments'
-        : location.pathname.startsWith(ROUTES.classrooms)
-          ? 'classrooms'
-          : location.pathname.startsWith(ROUTES.profile)
-            ? 'profile'
-            : location.pathname.startsWith(ROUTES.roles)
-              ? 'roles'
-              : location.pathname.startsWith(ROUTES.employees)
-                ? 'employees'
-                : location.pathname.startsWith(ROUTES.teachers)
-                  ? 'teachers'
-                  : location.pathname.startsWith(ROUTES.groups)
-                    ? 'groups'
-                    : location.pathname.startsWith(ROUTES.subjects)
-                      ? 'subjects'
-                      : location.pathname.startsWith(ROUTES.attendance)
-                        ? 'attendance'
-                        : location.pathname.startsWith(ROUTES.banners)
-                          ? 'banners'
-                          : location.pathname.startsWith(ROUTES.ourTeam)
-                            ? 'ourTeam'
-                            : location.pathname.startsWith(ROUTES.careerFields)
-                              ? 'careerFields'
-                              : location.pathname.startsWith(ROUTES.paymentHistory)
-                                ? 'paymentHistory'
-                                : location.pathname.startsWith(ROUTES.materials)
-                                  ? 'materials'
-                                  : location.pathname.startsWith(ROUTES.notifications)
-                                    ? 'notifications'
-                                    : 'dashboard';
+  const section = location.pathname.startsWith(ROUTES.invoices)
+    ? 'invoices'
+    : location.pathname.startsWith(ROUTES.students)
+      ? 'students'
+      : location.pathname.startsWith(ROUTES.contactUs)
+        ? 'contactUs'
+        : location.pathname.startsWith(ROUTES.appointments)
+          ? 'appointments'
+          : location.pathname.startsWith(ROUTES.classrooms)
+            ? 'classrooms'
+            : location.pathname.startsWith(ROUTES.profile)
+              ? 'profile'
+              : location.pathname.startsWith(ROUTES.roles)
+                ? 'roles'
+                : location.pathname.startsWith(ROUTES.employees)
+                  ? 'employees'
+                  : location.pathname.startsWith(ROUTES.teachers)
+                    ? 'teachers'
+                    : location.pathname.startsWith(ROUTES.groups)
+                      ? 'groups'
+                      : location.pathname.startsWith(ROUTES.subjects)
+                        ? 'subjects'
+                        : location.pathname.startsWith(ROUTES.attendance)
+                          ? 'attendance'
+                          : location.pathname.startsWith(ROUTES.banners)
+                            ? 'banners'
+                            : location.pathname.startsWith(ROUTES.ourTeam)
+                              ? 'ourTeam'
+                              : location.pathname.startsWith(ROUTES.careerFields)
+                                ? 'careerFields'
+                                : location.pathname.startsWith(ROUTES.paymentHistory)
+                                  ? 'paymentHistory'
+                                  : location.pathname.startsWith(ROUTES.materials)
+                                    ? 'materials'
+                                    : location.pathname.startsWith(ROUTES.notifications)
+                                      ? 'notifications'
+                                      : 'dashboard';
   return (
     <header className="dashboard-header relative z-20 flex min-h-[77px] shrink-0 flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
       <div className="flex min-w-0 items-center gap-2 text-sm">
@@ -98,7 +100,7 @@ export function DashboardHeader({ onMenuClick }: { onMenuClick: () => void }): J
                     ? 'nav.access'
                     : section === 'materials'
                       ? 'nav.materialsManagement'
-                      : section === 'paymentHistory'
+                      : section === 'paymentHistory' || section === 'invoices'
                         ? 'nav.expensesManagement'
                         : section === 'ourTeam' || section === 'careerFields'
                           ? 'nav.teamManagement'

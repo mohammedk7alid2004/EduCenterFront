@@ -42,10 +42,14 @@ export function DashboardSidebar({
     can(permission),
   );
   const canTeamManagement = canOurTeam || canCareerFields;
-  const isExpensesManagement = location.pathname.startsWith(ROUTES.paymentHistory);
-  const canExpensesManagement = Object.values(PERMISSIONS.paymentHistory).some((permission) =>
+  const isExpensesManagement =
+    location.pathname.startsWith(ROUTES.paymentHistory) ||
+    location.pathname.startsWith(ROUTES.invoices);
+  const canPaymentHistory = Object.values(PERMISSIONS.paymentHistory).some((permission) =>
     can(permission),
   );
+  const canInvoices = can(PERMISSIONS.invoices.read);
+  const canExpensesManagement = canPaymentHistory || canInvoices;
   const activeGroup = isSystem
     ? SIDEBAR_GROUP.system
     : isMaterials
@@ -260,12 +264,22 @@ export function DashboardSidebar({
               expanded={openGroup === SIDEBAR_GROUP.expensesManagement}
               onToggle={() => toggleSection(SIDEBAR_GROUP.expensesManagement)}
             >
-              <SidebarLink
-                route={ROUTES.paymentHistory}
-                icon="paymentHistory"
-                label={t('nav.paymentHistory')}
-                onClick={onClose}
-              />
+              {canPaymentHistory && (
+                <SidebarLink
+                  route={ROUTES.paymentHistory}
+                  icon="paymentHistory"
+                  label={t('nav.paymentHistory')}
+                  onClick={onClose}
+                />
+              )}
+              {canInvoices && (
+                <SidebarLink
+                  route={ROUTES.invoices}
+                  icon="invoice"
+                  label={t('nav.invoices')}
+                  onClick={onClose}
+                />
+              )}
             </SidebarSection>
           )}
 
