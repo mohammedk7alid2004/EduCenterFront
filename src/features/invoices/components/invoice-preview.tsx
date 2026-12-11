@@ -181,7 +181,9 @@ export function InvoicePreview({ id, onClose }: { id: string; onClose: () => voi
               t('invoices.document.price'),
             ]}
             rows={breakdown.fees.map((fee) => [
-              t(`paymentHistory.feeTypes.${fee.feeType}`),
+              fee.case
+                ? t(`invoices.feeCases.${fee.case}`)
+                : t(`paymentHistory.feeTypes.${fee.feeType}`),
               count.format(fee.studentCount),
               formatInvoiceAmount(fee.amount, language),
             ])}

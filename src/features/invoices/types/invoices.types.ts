@@ -24,7 +24,8 @@ export interface InvoiceDetails {
     attending: number;
     absent: number;
     excused: number;
-    fees: { feeType: FeeTypeValue; studentCount: number; amount: number }[];
+    /** case: 1 full payment, 2 fully exempt, 3 partially exempt; null on older invoices. */
+    fees: { feeType: FeeTypeValue; studentCount: number; amount: number; case?: number | null }[];
     centerPercentage: number | null;
     centerAmount: number | null;
     /** The invoice design prints both names and a reference; the API does not send them yet. */

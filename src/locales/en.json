@@ -1408,6 +1408,11 @@
     "teacher": "Teacher",
     "splitUnavailable": "Revenue split is unavailable until the center percentage is configured.",
     "phone": "Phone: {{number}}",
+    "feeCases": {
+      "1": "Full Payment",
+      "2": "Fully Exempt",
+      "3": "Partially Exempt"
+    },
     "documentNumber": "Invoice No : {{number}}",
     "reference": "Ref: {{reference}}",
     "document": {

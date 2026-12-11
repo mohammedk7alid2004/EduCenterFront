@@ -1408,6 +1408,11 @@
     "teacher": "المدرس",
     "splitUnavailable": "يظهر توزيع الإيراد بعد ضبط نسبة المركز.",
     "phone": "رقم الهاتف: {{number}}",
+    "feeCases": {
+      "1": "سداد كامل",
+      "2": "إعفاء كامل",
+      "3": "إعفاء جزئي"
+    },
     "documentNumber": "فاتورة رقم: {{number}}",
     "reference": "المرجع: {{reference}}",
     "document": {
