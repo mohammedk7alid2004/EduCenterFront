@@ -2,14 +2,23 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { PERMISSIONS } from '@/app/config';
-import { Button, EmptyState, FeedbackDialog, Icon, ManagementList } from '@/shared/components';
+import {
+  Button,
+  EmptyState,
+  FeedbackDialog,
+  Icon,
+  ManagementList,
+  useConfirm,
+} from '@/shared/components';
 import { LIST_PARAMS, ROUTES } from '@/shared/constants';
 import { useListControls, usePermission } from '@/shared/hooks';
 import { INVOICE_COVER, INVOICE_REPETITION } from '../constants/invoices.constants';
 import { useInvoices } from '../queries/invoices.queries';
+import { useDeleteInvoice } from '../commands/invoices.commands';
 import { formatInvoiceDate, formatInvoiceMoney, repetitionLabels } from '../utils/invoices.format';
 import { InvoiceForm } from './invoice-form';
 import { InvoicePreview } from './invoice-preview';
+import { InvoicePrint } from './invoice-print';
 
 export function InvoiceManagement(): JSX.Element {
   const { t, i18n } = useTranslation();
@@ -20,6 +29,9 @@ export function InvoiceManagement(): JSX.Element {
   const [creating, setCreating] = useState(false);
   const [saved, setSaved] = useState(false);
   const [viewingId, setViewingId] = useState<string>();
+  const [printingId, setPrintingId] = useState<string>();
+  const removeInvoice = useDeleteInvoice();
+  const { confirm, dialog } = useConfirm();
   const repetition = Object.values(INVOICE_REPETITION).find(
     (value) => String(value) === params.get(LIST_PARAMS.repetition),
   );
@@ -116,18 +128,57 @@ export function InvoiceManagement(): JSX.Element {
                     >
                       <Icon name="more" className="size-4" />
                     </summary>
-                    <button
-                      type="button"
-                      onClick={(event) => {
-                        const menu = event.currentTarget.closest('details');
-                        menu?.querySelector('summary')?.focus();
-                        menu?.removeAttribute('open');
-                        setViewingId(invoice.id);
-                      }}
-                      className="absolute end-0 top-full z-10 mt-1 flex min-w-28 items-center gap-2 rounded-lg border border-border bg-card p-2 text-sm shadow-lg hover:bg-subtle"
-                    >
-                      <Icon name="eye" className="size-4" /> {t('common.view')}
-                    </button>
+                    <div className="absolute end-0 top-full z-10 mt-1 flex min-w-40 flex-col gap-1 rounded-lg border border-border bg-card p-1 text-sm shadow-lg">
+                      <button
+                        type="button"
+                        onClick={(event) => {
+                          const menu = event.currentTarget.closest('details');
+                          menu?.querySelector('summary')?.focus();
+                          menu?.removeAttribute('open');
+                          setViewingId(invoice.id);
+                        }}
+                        className="flex items-center gap-2 whitespace-nowrap rounded-md p-2 text-start hover:bg-subtle"
+                      >
+                        <Icon name="eye" className="size-4" /> {t('common.view')}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={(event) => {
+                          const menu = event.currentTarget.closest('details');
+                          menu?.querySelector('summary')?.focus();
+                          menu?.removeAttribute('open');
+                          setPrintingId(invoice.id);
+                        }}
+                        className="flex items-center gap-2 whitespace-nowrap rounded-md p-2 text-start hover:bg-subtle"
+                      >
+                        <Icon name="pdfFile" className="size-4" /> {t('invoices.print')}
+                      </button>
+                      {can(PERMISSIONS.invoices.delete) && (
+                        <button
+                          type="button"
+                          onClick={(event) => {
+                            const menu = event.currentTarget.closest('details');
+                            menu?.querySelector('summary')?.focus();
+                            menu?.removeAttribute('open');
+                            confirm({
+                              title: t('invoices.deleteTitle'),
+                              description: t('invoices.deleteDescription', {
+                                number: invoice.number,
+                              }),
+                              variant: 'danger',
+                              successTitle: t('invoices.deleted'),
+                              successDescription: t('invoices.deletedDescription'),
+                              onConfirm: async () => {
+                                await removeInvoice.mutateAsync(invoice.id);
+                              },
+                            });
+                          }}
+                          className="flex items-center gap-2 whitespace-nowrap rounded-md p-2 text-start text-danger hover:bg-danger/10"
+                        >
+                          <Icon name="trash" className="size-4" /> {t('common.delete')}
+                        </button>
+                      )}
+                    </div>
                   </details>
                 </div>
                 <p className="mt-3 truncate text-sm font-semibold" title={invoice.number}>
@@ -166,6 +217,8 @@ export function InvoiceManagement(): JSX.Element {
         />
       )}
       {viewingId && <InvoicePreview id={viewingId} onClose={() => setViewingId(undefined)} />}
+      {printingId && <InvoicePrint id={printingId} onDone={() => setPrintingId(undefined)} />}
+      {dialog}
     </>
   );
 }

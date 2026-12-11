@@ -27,3 +27,23 @@ export function useCreateInvoice() {
     onSuccess: () => client.invalidateQueries({ queryKey: QUERY_KEYS.invoices }),
   });
 }
+
+async function removeInvoice(id: string, signal?: AbortSignal) {
+  try {
+    const { data } = await apiClient.delete<ApiResult<string>>(API_ENDPOINTS.invoices.remove(id), {
+      signal,
+    });
+    assertApiSuccess(data);
+    return data.data;
+  } catch (error) {
+    throw normalizeApiError(error);
+  }
+}
+
+export function useDeleteInvoice() {
+  const client = useQueryClient();
+  return useMutation<string, ApiError, string>({
+    mutationFn: (id) => removeInvoice(id),
+    onSuccess: () => client.invalidateQueries({ queryKey: QUERY_KEYS.invoices }),
+  });
+}

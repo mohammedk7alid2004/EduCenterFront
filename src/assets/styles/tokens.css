@@ -336,3 +336,37 @@
 [dir='rtl'] .schedule-panel::after {
   transform: scaleX(-1);
 }
+
+/* Printing an invoice: the page carries the invoice alone, on A4. */
+.invoice-print-root {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  body > *:not(.invoice-print-root) {
+    display: none !important;
+  }
+  .invoice-print-root {
+    display: block !important;
+  }
+  .invoice-print-root * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .invoice-print {
+    gap: 4mm;
+    width: 186mm;
+    max-width: 100%;
+    padding: 0;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+}

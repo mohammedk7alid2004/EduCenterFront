@@ -1413,6 +1413,12 @@
       "2": "Fully Exempt",
       "3": "Partially Exempt"
     },
+    "print": "Print as PDF",
+    "deleteTitle": "Delete invoice",
+    "deleteDescription": "Delete invoice {{number}}? The invoice document is removed; payments and attendance stay as they are.",
+    "deleted": "Invoice deleted",
+    "deletedDescription": "The invoice document was deleted. Payments and attendance were not changed.",
+    "notSet": "Not set",
     "documentNumber": "Invoice No : {{number}}",
     "reference": "Ref: {{reference}}",
     "document": {

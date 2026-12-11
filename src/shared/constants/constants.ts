@@ -65,6 +65,7 @@ export const API_ENDPOINTS = {
     list: '/v1/Invoices',
     detail: (id: string) => `/v1/Invoices/${encodeURIComponent(id)}`,
     create: '/v1/Invoices',
+    remove: (id: string) => `/v1/Invoices/${encodeURIComponent(id)}`,
   },
   students: {
     getAll: '/v1/Students',

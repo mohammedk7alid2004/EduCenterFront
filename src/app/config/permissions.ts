@@ -160,6 +160,7 @@ export const PERMISSIONS = {
   invoices: {
     read: 'Invoices.Read',
     create: 'Invoices.Create',
+    delete: 'Invoices.Delete',
   },
   paymentHistory: {
     read: 'PaymentHistories.GetAll',
