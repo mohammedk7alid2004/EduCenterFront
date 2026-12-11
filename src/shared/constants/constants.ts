@@ -12,6 +12,7 @@ export const LIST_PARAMS = {
   page: 'page',
   pageSize: 'size',
   status: 'status',
+  repetition: 'repetition',
 } as const;
 export const PAGE_SIZES = [10, 25, 50] as const;
 export const STATUS_FILTER = { all: '', active: 'active', inactive: 'inactive' } as const;
@@ -57,8 +58,14 @@ export const ROUTES = {
   careerFields: '/career-fields',
   paymentHistory: '/payment-history',
   expenses: '/expenses',
+  invoices: '/invoices',
 } as const;
 export const API_ENDPOINTS = {
+  invoices: {
+    list: '/v1/Invoices',
+    detail: (id: string) => `/v1/Invoices/${encodeURIComponent(id)}`,
+    create: '/v1/Invoices',
+  },
   students: {
     getAll: '/v1/Students',
     detail: (id: string) => `/v1/Students/${encodeURIComponent(id)}`,
@@ -295,5 +302,6 @@ export const QUERY_KEYS = {
   ourTeam: ['our-team'],
   careerFields: ['career-fields'],
   paymentHistory: ['payment-history'],
+  invoices: ['invoices'],
   dashboardNotifications: ['dashboard-notifications'],
 } as const;

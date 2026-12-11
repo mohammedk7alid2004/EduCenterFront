@@ -1,0 +1,44 @@
+import type { FeeTypeValue } from '@/features/payment-history';
+import type { ListFilters } from '@/shared/types';
+import type { INVOICE_REPETITION } from '../constants/invoices.constants';
+
+export type InvoiceRepetition = (typeof INVOICE_REPETITION)[keyof typeof INVOICE_REPETITION];
+
+export interface InvoiceSummary {
+  id: string;
+  number: string;
+  createdAt: string;
+  fromDate: string;
+  toDate: string;
+  repetition: InvoiceRepetition;
+  total: number;
+}
+
+export interface InvoiceDetails {
+  invoice: InvoiceSummary;
+  breakdown: {
+    issuedBy: string | null;
+    groupName: string | null;
+    weekdays: number[];
+    groupCount: number;
+    attending: number;
+    absent: number;
+    excused: number;
+    fees: { feeType: FeeTypeValue; studentCount: number; amount: number }[];
+    centerPercentage: number | null;
+    centerAmount: number | null;
+  };
+}
+
+export interface InvoiceFilters extends ListFilters {
+  repetition?: InvoiceRepetition;
+}
+
+export interface CreateInvoicePayload {
+  requestId: string;
+  fromDate: string;
+  toDate: string;
+  repetition: InvoiceRepetition;
+  groupId?: string;
+  weekdays?: number[];
+}
