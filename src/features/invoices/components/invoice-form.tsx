@@ -73,6 +73,15 @@ export function InvoiceForm({
     name: t(partyLabels[id]),
   }));
 
+  /** A month and a single day are different ranges, so switching type starts the date over. */
+  function selectRepetition(value: string) {
+    if (value === repetition) return;
+    setMonth('');
+    update('fromDate', '');
+    update('toDate', '');
+    update('repetition', value);
+  }
+
   function selectDate(value: string) {
     update('fromDate', value);
     update('toDate', value);
@@ -130,7 +139,7 @@ export function InvoiceForm({
               options={repetitionOptions}
               value={repetition}
               error={message(errors.repetition?.message)}
-              onChange={(event) => update('repetition', event.target.value)}
+              onChange={(event) => selectRepetition(event.target.value)}
             />
             <RadioSelect
               label={t('invoices.party')}
