@@ -356,7 +356,10 @@
       "emailPlaceholder": "Enter Email",
       "passwordPlaceholder": "Enter Password",
       "notesPlaceholder": "Enter Notes...",
-      "selectSubjects": "Select Subjects"
+      "selectSubjects": "Select Subjects",
+      "sharePercentage": "Teacher share %",
+      "sharePercentagePlaceholder": "Leave empty to use the center default",
+      "sharePercentageHelp": "The share of each student's fee this teacher takes. Empty uses the center default set in settings."
     },
     "delete": {
       "confirmTitle": "Delete Teacher",
@@ -369,6 +372,9 @@
       "created": "The Teacher Was Successfully Added.",
       "updated": "The Changes Have Been Saved Successfully.",
       "deleted": "Deleted Successfully."
+    },
+    "validation": {
+      "sharePercentage": "Enter a percentage between 0 and 100."
     }
   },
   "roles": {
@@ -732,7 +738,11 @@
       "AdministrationManagementEmail": "Administration Email",
       "AdmissionsEmail": "Admissions Email",
       "TechnicalSupportEmail": "Technical Support Email"
-    }
+    },
+    "invoiceSection": "Invoices",
+    "teacherPercentage": "Default teacher share %",
+    "teacherPercentageHint": "Used for teachers who have no rate of their own. An invoice is not split until every teacher in it has a rate.",
+    "invalidPercentage": "Enter a percentage between 0 and 100."
   },
   "appointments": {
     "tabs": {
@@ -1433,12 +1443,18 @@
       "excused": "No Of Students Exclude",
       "assistant": "Assistant",
       "superAdmin": "Super Admin",
-      "phone": "Phone Number : {{number}}"
+      "phone": "Phone Number : {{number}}",
+      "teacher": "Teacher",
+      "group": "Group",
+      "paidStudents": "Students who paid",
+      "centerShare": "Center share",
+      "teacherShare": "Teacher share",
+      "amount": "Amount"
     },
     "repetitions": {
-      "group": "Group",
-      "daily": "Daily",
-      "monthly": "Monthly"
+      "group": "Per session",
+      "daily": "Per day",
+      "monthly": "Per month"
     },
     "validation": {
       "dateRequired": "Select a date.",
@@ -1446,7 +1462,21 @@
       "dateLimit": "Select a range of up to 366 days.",
       "repetitionRequired": "Select a repetition.",
       "groupRequired": "Select a group.",
-      "weekdaysRequired": "Select at least one day."
+      "weekdaysRequired": "Select at least one day.",
+      "partyRequired": "Select the copy.",
+      "teacherRequired": "Select a teacher."
+    },
+    "documentTitleTeacher": "Teacher Invoice",
+    "party": "Copy",
+    "selectParty": "Select the copy",
+    "month": "Month",
+    "selectTeacher": "Select teacher",
+    "teacherCopyHint": "The teacher copy shows his own money only: no center share and no other teacher.",
+    "centerCopyHint": "The center copy shows every teacher and the center share next to the teacher share.",
+    "grandTotal": "Grand total",
+    "parties": {
+      "center": "Center copy",
+      "teacher": "Teacher copy"
     }
   },
   "paymentHistory": {

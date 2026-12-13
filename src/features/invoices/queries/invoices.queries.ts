@@ -16,6 +16,7 @@ async function fetchInvoices(filters: InvoiceFilters, signal: AbortSignal) {
           PageNumber: filters.pageNumber,
           PageSize: filters.pageSize,
           Repetition: filters.repetition,
+          Party: filters.party,
         },
       },
     );

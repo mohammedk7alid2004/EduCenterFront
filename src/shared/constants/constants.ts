@@ -13,6 +13,7 @@ export const LIST_PARAMS = {
   pageSize: 'size',
   status: 'status',
   repetition: 'repetition',
+  party: 'party',
 } as const;
 export const PAGE_SIZES = [10, 25, 50] as const;
 export const STATUS_FILTER = { all: '', active: 'active', inactive: 'inactive' } as const;

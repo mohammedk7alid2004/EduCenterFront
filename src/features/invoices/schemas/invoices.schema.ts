@@ -1,8 +1,9 @@
 import { z } from 'zod';
-import { INVOICE_REPETITION, MAX_INVOICE_DAYS } from '../constants/invoices.constants';
+import { INVOICE_PARTY, INVOICE_REPETITION, MAX_INVOICE_DAYS } from '../constants/invoices.constants';
 
 const isoDate = z.string().date('invoices.validation.dateRequired');
 const repetitions = Object.values(INVOICE_REPETITION);
+const parties = Object.values(INVOICE_PARTY);
 
 export const invoiceSchema = z
   .object({
@@ -14,8 +15,14 @@ export const invoiceSchema = z
         (value) => repetitions.some((mode) => String(mode) === value),
         'invoices.validation.repetitionRequired',
       ),
+    party: z
+      .string()
+      .refine(
+        (value) => parties.some((mode) => String(mode) === value),
+        'invoices.validation.partyRequired',
+      ),
     groupId: z.string(),
-    weekdays: z.array(z.number().int().min(0).max(6)),
+    teacherId: z.string(),
   })
   .superRefine((values, ctx) => {
     if (values.fromDate > values.toDate) {
@@ -41,11 +48,11 @@ export const invoiceSchema = z
         message: 'invoices.validation.groupRequired',
       });
     }
-    if (values.repetition === String(INVOICE_REPETITION.daily) && !values.weekdays.length) {
+    if (values.party === String(INVOICE_PARTY.teacher) && !values.teacherId) {
       ctx.addIssue({
         code: 'custom',
-        path: ['weekdays'],
-        message: 'invoices.validation.weekdaysRequired',
+        path: ['teacherId'],
+        message: 'invoices.validation.teacherRequired',
       });
     }
   });

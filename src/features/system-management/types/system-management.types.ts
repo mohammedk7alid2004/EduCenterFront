@@ -31,6 +31,7 @@ export interface SocialSettings {
 export interface CenterSettings {
   lateMinutes: number;
   absentMinutes: number;
+  teacherPercentage: number | null;
   centerNameAr: string | null;
   centerNameEn: string | null;
   workingHoursAr: string | null;
@@ -47,6 +48,7 @@ export interface CenterSettings {
 export interface CenterValues {
   lateMinutes: number;
   absentMinutes: number;
+  teacherPercentage: number | null;
   centerNameAr: string;
   centerNameEn: string;
   workingHoursAr: string;

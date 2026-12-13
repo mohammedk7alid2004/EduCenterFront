@@ -6,15 +6,22 @@ import { Button, DatePicker, Icon, Modal, RadioSelect } from '@/shared/component
 import { useOnline } from '@/shared/hooks';
 import { setServerErrors } from '@/shared/utils';
 import { usePaymentGroups } from '@/features/payment-history';
+import { useTeachers } from '@/features/teachers';
 import { useCreateInvoice } from '../commands/invoices.commands';
-import { INVOICE_REPETITION, INVOICE_WEEKDAYS } from '../constants/invoices.constants';
+import { INVOICE_PARTY, INVOICE_REPETITION } from '../constants/invoices.constants';
 import { invoiceSchema, type InvoiceFormValues } from '../schemas/invoices.schema';
-import type { InvoiceRepetition } from '../types/invoices.types';
-import {
-  formatInvoiceDate,
-  formatInvoiceWeekday,
-  repetitionLabels,
-} from '../utils/invoices.format';
+import type { InvoiceParty, InvoiceRepetition } from '../types/invoices.types';
+import { formatInvoiceDate, partyLabels, repetitionLabels } from '../utils/invoices.format';
+
+/** The month input gives yyyy-mm; an invoice covers the first to the last day of it. */
+function monthRange(month: string) {
+  const [year, monthNumber] = month.split('-').map(Number);
+  if (!year || !monthNumber) return null;
+  const first = new Date(Date.UTC(year, monthNumber - 1, 1));
+  const last = new Date(Date.UTC(year, monthNumber, 0));
+  const iso = (date: Date) => date.toISOString().slice(0, 10);
+  return { from: iso(first), to: iso(last) };
+}
 
 export function InvoiceForm({
   onClose,
@@ -23,11 +30,10 @@ export function InvoiceForm({
   onClose: () => void;
   onSuccess: () => void;
 }) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const online = useOnline();
   const mutation = useCreateInvoice();
-  const [showDates, setShowDates] = useState(false);
-  const [showWeekdays, setShowWeekdays] = useState(false);
+  const [month, setMonth] = useState('');
   const retry = useRef<{ key: string; id: string }>();
   const {
     handleSubmit,
@@ -37,22 +43,49 @@ export function InvoiceForm({
     formState: { errors },
   } = useForm<InvoiceFormValues>({
     resolver: zodResolver(invoiceSchema),
-    defaultValues: { fromDate: '', toDate: '', repetition: '', groupId: '', weekdays: [] },
+    defaultValues: {
+      fromDate: '',
+      toDate: '',
+      repetition: '',
+      party: String(INVOICE_PARTY.center),
+      groupId: '',
+      teacherId: '',
+    },
   });
 
-  const { fromDate, toDate, repetition, weekdays, groupId } = watch();
-  const isGroup = repetition === String(INVOICE_REPETITION.group);
-  const isDaily = repetition === String(INVOICE_REPETITION.daily);
-  const groupOptions = usePaymentGroups(undefined, isGroup);
+  const { fromDate, repetition, party, groupId, teacherId } = watch();
+  const isSession = repetition === String(INVOICE_REPETITION.group);
+  const isMonthly = repetition === String(INVOICE_REPETITION.monthly);
+  const isTeacherCopy = party === String(INVOICE_PARTY.teacher);
+  const groupOptions = usePaymentGroups(undefined, isSession);
+  const teacherOptions = useTeachers({ pageSize: 100 }, isTeacherCopy);
   const update = <K extends keyof InvoiceFormValues>(
     key: K,
     value: FieldPathValue<InvoiceFormValues, K>,
   ) => setValue(key, value, { shouldValidate: Boolean(errors[key]) });
   const message = (key?: string) => (key ? t(key, { defaultValue: key }) : undefined);
-  const options = Object.values(INVOICE_REPETITION).map((id) => ({
+  const repetitionOptions = Object.values(INVOICE_REPETITION).map((id) => ({
     id: String(id),
     name: t(repetitionLabels[id]),
   }));
+  const partyOptions = Object.values(INVOICE_PARTY).map((id) => ({
+    id: String(id),
+    name: t(partyLabels[id]),
+  }));
+
+  function selectDate(value: string) {
+    update('fromDate', value);
+    update('toDate', value);
+  }
+
+  function selectMonth(value: string) {
+    setMonth(value);
+    const range = monthRange(value);
+    if (!range) return;
+    update('fromDate', range.from);
+    update('toDate', range.to);
+  }
+
   const submit = handleSubmit(
     (values) => {
       if (!online || mutation.isPending) return;
@@ -60,8 +93,9 @@ export function InvoiceForm({
         fromDate: values.fromDate,
         toDate: values.toDate,
         repetition: Number(values.repetition) as InvoiceRepetition,
-        groupId: isGroup ? values.groupId : undefined,
-        weekdays: isDaily ? values.weekdays : undefined,
+        party: Number(values.party) as InvoiceParty,
+        groupId: isSession ? values.groupId : undefined,
+        teacherId: isTeacherCopy ? values.teacherId : undefined,
       };
       const key = JSON.stringify(payload);
       if (retry.current?.key !== key) retry.current = { key, id: crypto.randomUUID() };
@@ -74,23 +108,9 @@ export function InvoiceForm({
       );
     },
     (invalid) => {
-      if (invalid.fromDate || invalid.toDate) setShowDates(true);
-      if (invalid.weekdays) setShowWeekdays(true);
+      if (invalid.fromDate || invalid.toDate) setMonth(month);
     },
   );
-
-  const dateLabel =
-    fromDate && toDate
-      ? t('invoices.dateInterval', {
-          from: formatInvoiceDate(fromDate),
-          to: formatInvoiceDate(toDate),
-        })
-      : t('invoices.selectDate');
-  const weekdayLabel = weekdays.length
-    ? INVOICE_WEEKDAYS.filter((day) => weekdays.includes(day))
-        .map((day) => formatInvoiceWeekday(day, i18n.language))
-        .join(' · ')
-    : t('invoices.selectWeekdays');
 
   return (
     <Modal
@@ -103,55 +123,56 @@ export function InvoiceForm({
       <form onSubmit={submit} className="space-y-5" aria-busy={mutation.isPending}>
         <fieldset disabled={mutation.isPending} className="space-y-4">
           <div className="grid gap-4 sm:grid-cols-2">
-            <div>
-              <label htmlFor="invoice-date-range" className="mb-2 block text-sm font-medium">
-                {t('invoices.date')} <span className="text-danger">*</span>
-              </label>
-              <button
-                type="button"
-                id="invoice-date-range"
-                aria-expanded={showDates}
-                aria-invalid={Boolean(errors.fromDate || errors.toDate)}
-                onClick={() => setShowDates(!showDates)}
-                className="flex h-10 w-full items-center justify-between gap-2 rounded-full border border-muted/60 px-4 text-start text-sm text-primary"
-              >
-                <span className={fromDate && toDate ? 'truncate' : 'truncate text-muted'}>
-                  {dateLabel}
-                </span>
-                <Icon name="chevronDown" className="size-4 shrink-0" />
-              </button>
-            </div>
             <RadioSelect
               label={t('invoices.repetition')}
               placeholder={t('invoices.selectRepetition')}
               requiredAsterisk
-              options={options}
+              options={repetitionOptions}
               value={repetition}
               error={message(errors.repetition?.message)}
               onChange={(event) => update('repetition', event.target.value)}
             />
+            <RadioSelect
+              label={t('invoices.party')}
+              placeholder={t('invoices.selectParty')}
+              requiredAsterisk
+              options={partyOptions}
+              value={party}
+              error={message(errors.party?.message)}
+              onChange={(event) => update('party', event.target.value)}
+            />
           </div>
-          {showDates && (
-            <div className="grid gap-4 rounded-xl border border-border bg-subtle p-3 sm:grid-cols-2">
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            {isMonthly ? (
+              <div>
+                <label htmlFor="invoice-month" className="mb-2 block text-sm font-medium">
+                  {t('invoices.month')} <span className="text-danger">*</span>
+                </label>
+                <input
+                  id="invoice-month"
+                  type="month"
+                  value={month}
+                  aria-invalid={Boolean(errors.fromDate || errors.toDate)}
+                  onChange={(event) => selectMonth(event.target.value)}
+                  className="h-10 w-full rounded-full border border-muted/60 px-4 text-sm text-primary"
+                />
+                {(errors.fromDate || errors.toDate) && (
+                  <p role="alert" className="mt-1 text-xs text-danger">
+                    {message(errors.fromDate?.message ?? errors.toDate?.message)}
+                  </p>
+                )}
+              </div>
+            ) : (
               <DatePicker
-                label={t('invoices.from')}
+                label={t('invoices.date')}
                 value={fromDate}
                 requiredAsterisk
-                error={message(errors.fromDate?.message)}
-                onChange={(value) => update('fromDate', value)}
+                error={message(errors.fromDate?.message ?? errors.toDate?.message)}
+                onChange={selectDate}
               />
-              <DatePicker
-                label={t('invoices.to')}
-                value={toDate}
-                requiredAsterisk
-                minDate={fromDate}
-                error={message(errors.toDate?.message)}
-                onChange={(value) => update('toDate', value)}
-              />
-            </div>
-          )}
-          {isGroup && (
-            <div className="space-y-2">
+            )}
+            {isSession && (
               <RadioSelect
                 label={t('invoices.group')}
                 requiredAsterisk
@@ -162,59 +183,31 @@ export function InvoiceForm({
                 error={message(errors.groupId?.message)}
                 onChange={(event) => update('groupId', event.target.value)}
               />
-              {groupOptions.isError && (
-                <Button type="button" variant="ghost" onClick={() => void groupOptions.refetch()}>
-                  {t('invoices.retryGroups')}
-                </Button>
-              )}
-            </div>
-          )}
-          {isDaily && (
-            <div>
-              <label htmlFor="invoice-weekdays" className="mb-2 block text-sm font-medium">
-                {t('invoices.weekdays')} <span className="text-danger">*</span>
-              </label>
-              <button
-                type="button"
-                id="invoice-weekdays"
-                aria-expanded={showWeekdays}
-                aria-invalid={Boolean(errors.weekdays)}
-                onClick={() => setShowWeekdays(!showWeekdays)}
-                className="flex h-10 w-full items-center justify-between gap-2 rounded-full border border-muted/60 px-4 text-start text-sm text-primary"
-              >
-                <span className={weekdays.length ? 'truncate' : 'truncate text-muted'}>
-                  {weekdayLabel}
-                </span>
-                <Icon name="chevronDown" className="size-4 shrink-0" />
-              </button>
-              {showWeekdays && (
-                <div className="mt-2 grid gap-2 rounded-xl border border-border p-3 sm:grid-cols-2">
-                  {INVOICE_WEEKDAYS.map((day) => (
-                    <label key={day} className="flex cursor-pointer items-center gap-2 p-1 text-sm">
-                      <input
-                        type="checkbox"
-                        checked={weekdays.includes(day)}
-                        className="size-4 accent-primary"
-                        onChange={(event) =>
-                          update(
-                            'weekdays',
-                            event.target.checked
-                              ? [...weekdays, day]
-                              : weekdays.filter((value) => value !== day),
-                          )
-                        }
-                      />
-                      {formatInvoiceWeekday(day, i18n.language)}
-                    </label>
-                  ))}
-                </div>
-              )}
-              {errors.weekdays && (
-                <p role="alert" className="mt-1 text-xs text-danger">
-                  {message(errors.weekdays.message)}
-                </p>
-              )}
-            </div>
+            )}
+            {isTeacherCopy && (
+              <RadioSelect
+                label={t('invoices.teacher')}
+                requiredAsterisk
+                placeholder={t(teacherOptions.isPending ? 'common.loading' : 'invoices.selectTeacher')}
+                value={teacherId}
+                options={(teacherOptions.data?.items ?? []).map((teacher) => ({
+                  id: teacher.id,
+                  name: teacher.name,
+                }))}
+                disabled={teacherOptions.isPending}
+                error={message(errors.teacherId?.message)}
+                onChange={(event) => update('teacherId', event.target.value)}
+              />
+            )}
+          </div>
+
+          <p className="text-xs text-muted">
+            {isTeacherCopy ? t('invoices.teacherCopyHint') : t('invoices.centerCopyHint')}
+          </p>
+          {!isMonthly && fromDate && (
+            <p className="text-xs text-muted">
+              {t('invoices.dateRange', { range: formatInvoiceDate(fromDate) })}
+            </p>
           )}
         </fieldset>
         {!online && (
@@ -240,7 +233,7 @@ export function InvoiceForm({
           <Button
             type="submit"
             loading={mutation.isPending}
-            disabled={!online || (isGroup && groupOptions.isPending)}
+            disabled={!online || (isSession && groupOptions.isPending)}
           >
             {t('common.save')} <Icon name="checkCircle" className="size-4" />
           </Button>

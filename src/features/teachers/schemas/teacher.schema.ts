@@ -35,6 +35,15 @@ export function createTeacherSchema(t: TFunction, isEdit: boolean) {
     subjectIds: z.array(z.string()).min(1, t('validation.subjects')),
     notes: z.string(),
     isActive: z.boolean(),
+    /** Empty means the teacher takes the center's default rate. */
+    sharePercentage: z
+      .string()
+      .refine(
+        (value) =>
+          value.trim() === '' ||
+          (Number.isFinite(Number(value)) && Number(value) >= 0 && Number(value) <= 100),
+        t('teachers.validation.sharePercentage'),
+      ),
   });
 }
 

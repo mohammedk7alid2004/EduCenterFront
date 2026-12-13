@@ -356,7 +356,10 @@
       "emailPlaceholder": "أدخل البريد الإلكتروني",
       "passwordPlaceholder": "أدخل كلمة المرور",
       "notesPlaceholder": "أدخل الملاحظات...",
-      "selectSubjects": "اختر المواد الدراسية"
+      "selectSubjects": "اختر المواد الدراسية",
+      "sharePercentage": "نسبة المدرس %",
+      "sharePercentagePlaceholder": "سيبه فاضي لاستخدام نسبة السنتر",
+      "sharePercentageHelp": "نصيب المدرس من فلوس كل طالب. لو فاضي بياخد النسبة الافتراضية من الإعدادات."
     },
     "delete": {
       "confirmTitle": "حذف المعلم",
@@ -369,6 +372,9 @@
       "created": "تمت إضافة المدرس بنجاح.",
       "updated": "تم حفظ التغييرات بنجاح.",
       "deleted": "تم الحذف بنجاح."
+    },
+    "validation": {
+      "sharePercentage": "اكتب نسبة بين 0 و100."
     }
   },
   "roles": {
@@ -732,7 +738,11 @@
       "AdministrationManagementEmail": "بريد الإدارة",
       "AdmissionsEmail": "بريد القبول والتسجيل",
       "TechnicalSupportEmail": "بريد الدعم الفني"
-    }
+    },
+    "invoiceSection": "الفواتير",
+    "teacherPercentage": "نسبة المدرس الافتراضية %",
+    "teacherPercentageHint": "بتتطبق على المدرسين اللي مالهمش نسبة خاصة. الفاتورة مش بتتقسم غير لما كل مدرس فيها يكون ليه نسبة.",
+    "invalidPercentage": "اكتب نسبة بين 0 و100."
   },
   "appointments": {
     "tabs": {
@@ -1433,12 +1443,18 @@
       "excused": "عدد الطلاب المستثنين",
       "assistant": "المساعد",
       "superAdmin": "السوبر أدمن",
-      "phone": "رقم الهاتف: {{number}}"
+      "phone": "رقم الهاتف: {{number}}",
+      "teacher": "المدرس",
+      "group": "المجموعة",
+      "paidStudents": "الطلاب اللي دفعوا",
+      "centerShare": "نصيب السنتر",
+      "teacherShare": "نصيب المدرس",
+      "amount": "المبلغ"
     },
     "repetitions": {
-      "group": "مجموعة",
-      "daily": "يومي",
-      "monthly": "شهري"
+      "group": "بالحصص",
+      "daily": "باليوم",
+      "monthly": "بالشهر"
     },
     "validation": {
       "dateRequired": "اختر تاريخًا.",
@@ -1446,7 +1462,21 @@
       "dateLimit": "اختر فترة لا تتجاوز ٣٦٦ يومًا.",
       "repetitionRequired": "اختر التكرار.",
       "groupRequired": "اختر مجموعة.",
-      "weekdaysRequired": "اختر يومًا واحدًا على الأقل."
+      "weekdaysRequired": "اختر يومًا واحدًا على الأقل.",
+      "partyRequired": "اختر النسخة.",
+      "teacherRequired": "اختر مدرس."
+    },
+    "documentTitleTeacher": "فاتورة مدرس",
+    "party": "النسخة",
+    "selectParty": "اختر النسخة",
+    "month": "الشهر",
+    "selectTeacher": "اختر المدرس",
+    "teacherCopyHint": "نسخة المدرس فيها فلوسه هو بس: من غير نصيب السنتر ولا أي مدرس تاني.",
+    "centerCopyHint": "نسخة السنتر فيها كل المدرسين ونصيب السنتر جنب نصيب المدرس.",
+    "grandTotal": "المبلغ الكلي",
+    "parties": {
+      "center": "نسخة السنتر",
+      "teacher": "نسخة المدرس"
     }
   },
   "paymentHistory": {

@@ -11,6 +11,7 @@ export interface TeacherDto {
   phoneNumber: string | null;
   role: string;
   notes: string | null;
+  sharePercentage: number | null;
   subjects: TeacherSubjectRef[];
   isActive: boolean;
   createdBy: string;
@@ -51,6 +52,7 @@ export interface CreateTeacherPayload {
   subjectIds: string[];
   notes?: string;
   isActive: boolean;
+  sharePercentage?: number;
 }
 
 export interface UpdateTeacherPayload {
@@ -62,6 +64,7 @@ export interface UpdateTeacherPayload {
   subjectIds?: string[];
   notes?: string;
   isActive?: boolean;
+  sharePercentage?: number;
 }
 
 export interface DeleteTeachersPayload {

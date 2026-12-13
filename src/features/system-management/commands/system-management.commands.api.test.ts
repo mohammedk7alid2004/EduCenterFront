@@ -40,6 +40,7 @@ describe('system management command API contracts', () => {
   it('serializes all locations and files and explicitly clears empty collections', () => {
     const values: CenterValues = {
       lateMinutes: 15,
+      teacherPercentage: 80,
       absentMinutes: 30,
       centerNameAr: 'مركز',
       centerNameEn: 'Center',

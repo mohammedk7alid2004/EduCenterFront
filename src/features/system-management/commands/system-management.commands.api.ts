@@ -35,6 +35,9 @@ export function centerFormData(values: CenterValues): FormData {
     form.append(key, values[key]);
   form.append('LateMinutes', String(values.lateMinutes));
   form.append('AbsentMinutes', String(values.absentMinutes));
+  if (values.teacherPercentage === null || values.teacherPercentage === undefined)
+    form.append('ClearTeacherPercentage', 'true');
+  else form.append('TeacherPercentage', String(values.teacherPercentage));
   values.othersPhoneNumbers.forEach((phone, index) =>
     form.append(`OthersPhoneNumbers[${index}]`, phone),
   );

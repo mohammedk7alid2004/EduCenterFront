@@ -40,6 +40,10 @@ export function TeacherFormModal({
       subjectIds: teacher?.subjects.map((subject) => subject.id) ?? [],
       notes: teacher?.notes ?? '',
       isActive: teacher?.isActive ?? true,
+      sharePercentage:
+        teacher?.sharePercentage === null || teacher?.sharePercentage === undefined
+          ? ''
+          : String(teacher.sharePercentage),
     },
   });
   const create = useCreateTeacher();
@@ -52,12 +56,19 @@ export function TeacherFormModal({
       onSuccess: () => setSuccess(true),
       onError: (error: ApiError) => setServerErrors(error, setError),
     };
+    const sharePercentage =
+      values.sharePercentage.trim() === '' ? undefined : Number(values.sharePercentage);
     if (teacher)
       update.mutate(
-        { ...values, id: teacher.id, password: values.password || undefined },
+        {
+          ...values,
+          id: teacher.id,
+          password: values.password || undefined,
+          sharePercentage,
+        },
         callbacks,
       );
-    else create.mutate(values, callbacks);
+    else create.mutate({ ...values, sharePercentage }, callbacks);
   }
   const title = t(isEdit ? 'teachers.form.editTitle' : 'teachers.form.createTitle');
   if (success)
@@ -119,6 +130,17 @@ export function TeacherFormModal({
             endIcon={showPassword ? 'eyeOff' : 'eye'}
             onEndIconClick={() => setShowPassword(!showPassword)}
             helperText={isEdit ? t('teachers.form.passwordHelp') : undefined}
+          />
+          <Input
+            {...register('sharePercentage')}
+            label={t('teachers.form.sharePercentage')}
+            placeholder={t('teachers.form.sharePercentagePlaceholder')}
+            error={errors.sharePercentage?.message}
+            helperText={t('teachers.form.sharePercentageHelp')}
+            type="number"
+            min={0}
+            max={100}
+            step="0.01"
           />
           <Controller
             name="subjectIds"

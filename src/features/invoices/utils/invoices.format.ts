@@ -1,9 +1,14 @@
-import { INVOICE_CURRENCY, INVOICE_REPETITION } from '../constants/invoices.constants';
+import { INVOICE_CURRENCY, INVOICE_PARTY, INVOICE_REPETITION } from '../constants/invoices.constants';
 
 export const repetitionLabels = {
   [INVOICE_REPETITION.group]: 'invoices.repetitions.group',
   [INVOICE_REPETITION.daily]: 'invoices.repetitions.daily',
   [INVOICE_REPETITION.monthly]: 'invoices.repetitions.monthly',
+} as const;
+
+export const partyLabels = {
+  [INVOICE_PARTY.center]: 'invoices.parties.center',
+  [INVOICE_PARTY.teacher]: 'invoices.parties.teacher',
 } as const;
 
 /** Invoices print day/month/year, the way the center reads dates. */

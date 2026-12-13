@@ -35,6 +35,7 @@ export function CenterEditor({
     defaultValues: {
       lateMinutes: settings?.lateMinutes ?? 15,
       absentMinutes: settings?.absentMinutes ?? 30,
+      teacherPercentage: settings?.teacherPercentage ?? null,
       centerNameAr: settings?.centerNameAr ?? '',
       centerNameEn: settings?.centerNameEn ?? '',
       workingHoursAr: settings?.workingHoursAr ?? '',
@@ -225,6 +226,27 @@ export function CenterEditor({
               max={240}
               label={t('systemManagement.absentMinutes')}
               error={errors.absentMinutes?.message}
+            />
+          </div>
+        </div>
+        <div>
+          <h3 className="mb-1 text-sm font-semibold">{t('systemManagement.invoiceSection')}</h3>
+          <p className="mb-4 text-xs text-muted">{t('systemManagement.teacherPercentageHint')}</p>
+          <div className="grid gap-x-4 gap-y-6 sm:grid-cols-2">
+            <Input
+              {...register('teacherPercentage', {
+                setValueAs: (value) => (value === '' ? null : Number(value)),
+                validate: (value) =>
+                  value === null ||
+                  (Number.isFinite(value) && value >= 0 && value <= 100) ||
+                  t('systemManagement.invalidPercentage'),
+              })}
+              type="number"
+              min={0}
+              max={100}
+              step="0.01"
+              label={t('systemManagement.teacherPercentage')}
+              error={errors.teacherPercentage?.message}
             />
           </div>
         </div>

@@ -12,10 +12,15 @@ import {
 } from '@/shared/components';
 import { LIST_PARAMS, ROUTES } from '@/shared/constants';
 import { useListControls, usePermission } from '@/shared/hooks';
-import { INVOICE_COVER, INVOICE_REPETITION } from '../constants/invoices.constants';
+import { INVOICE_COVER, INVOICE_PARTY, INVOICE_REPETITION } from '../constants/invoices.constants';
 import { useInvoices } from '../queries/invoices.queries';
 import { useDeleteInvoice } from '../commands/invoices.commands';
-import { formatInvoiceDate, formatInvoiceMoney, repetitionLabels } from '../utils/invoices.format';
+import {
+  formatInvoiceDate,
+  formatInvoiceMoney,
+  partyLabels,
+  repetitionLabels,
+} from '../utils/invoices.format';
 import { InvoiceForm } from './invoice-form';
 import { InvoicePreview } from './invoice-preview';
 import { InvoicePrint } from './invoice-print';
@@ -35,14 +40,17 @@ export function InvoiceManagement(): JSX.Element {
   const repetition = Object.values(INVOICE_REPETITION).find(
     (value) => String(value) === params.get(LIST_PARAMS.repetition),
   );
-  const query = useInvoices({ ...controls.filters, repetition });
+  const party = Object.values(INVOICE_PARTY).find(
+    (value) => String(value) === params.get(LIST_PARAMS.party),
+  );
+  const query = useInvoices({ ...controls.filters, repetition, party });
   const invoices = query.data?.items ?? [];
 
-  function filterByRepetition(value: string) {
+  function filterBy(key: string, value: string) {
     setParams((current) => {
       const next = new URLSearchParams(current);
-      if (value) next.set(LIST_PARAMS.repetition, value);
-      else next.delete(LIST_PARAMS.repetition);
+      if (value) next.set(key, value);
+      else next.delete(key);
       next.delete(LIST_PARAMS.page);
       return next;
     });
@@ -67,7 +75,7 @@ export function InvoiceManagement(): JSX.Element {
         }
         onCreate={() => setCreating(true)}
         statusFilter={false}
-        filterActive={Boolean(repetition)}
+        filterActive={Boolean(repetition || party)}
         searchPlaceholder={t('invoices.search')}
         filterContent={
           <div className="flex flex-wrap items-center gap-3">
@@ -77,7 +85,7 @@ export function InvoiceManagement(): JSX.Element {
             <select
               id="invoice-filter-repetition"
               value={repetition ?? ''}
-              onChange={(event) => filterByRepetition(event.target.value)}
+              onChange={(event) => filterBy(LIST_PARAMS.repetition, event.target.value)}
               className="rounded-lg border border-border bg-card px-3 py-2 text-sm"
             >
               <option value="">{t('common.all')}</option>
@@ -87,7 +95,30 @@ export function InvoiceManagement(): JSX.Element {
                 </option>
               ))}
             </select>
-            <Button type="button" variant="ghost" onClick={() => filterByRepetition('')}>
+            <label htmlFor="invoice-filter-party" className="text-sm">
+              {t('invoices.party')}
+            </label>
+            <select
+              id="invoice-filter-party"
+              value={party ?? ''}
+              onChange={(event) => filterBy(LIST_PARAMS.party, event.target.value)}
+              className="rounded-lg border border-border bg-card px-3 py-2 text-sm"
+            >
+              <option value="">{t('common.all')}</option>
+              {Object.values(INVOICE_PARTY).map((value) => (
+                <option key={value} value={value}>
+                  {t(partyLabels[value])}
+                </option>
+              ))}
+            </select>
+            <Button
+              type="button"
+              variant="ghost"
+              onClick={() => {
+                filterBy(LIST_PARAMS.repetition, '');
+                filterBy(LIST_PARAMS.party, '');
+              }}
+            >
               {t('common.clearFilters')}
             </Button>
           </div>
@@ -188,6 +219,11 @@ export function InvoiceManagement(): JSX.Element {
                   {t('invoices.issuedOn', {
                     date: formatInvoiceDate(invoice.createdAt),
                   })}
+                </p>
+                <p className="mt-1 truncate text-xs text-muted">
+                  {[t(partyLabels[invoice.party]), invoice.teacherName]
+                    .filter(Boolean)
+                    .join(' · ')}
                 </p>
                 <p className="mt-2 text-xs font-semibold">
                   {t('invoices.cardTotal', {
