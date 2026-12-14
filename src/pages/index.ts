@@ -20,3 +20,7 @@ export { StudentsPage } from './students-page';
 export { SubjectsPage } from './subjects-page';
 export { SystemManagementPage } from './system-management-page';
 export { TeachersPage } from './teachers-page';
+export { CountriesPage } from './countries-page';
+export { GovernoratesPage } from './governorates-page';
+export { CitiesPage } from './cities-page';
+export { VillagesPage } from './villages-page';

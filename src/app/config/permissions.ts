@@ -22,6 +22,38 @@ export function hasPermission(roles: readonly Role[], permission: string): boole
 }
 
 export const PERMISSIONS = {
+  countries: {
+    read: 'Country.GetAll',
+    detail: 'Country.GetById',
+    create: 'Country.Create',
+    update: 'Country.Update',
+    delete: 'Country.Delete',
+    toggleStatus: 'Country.ToggleStatus',
+  },
+  governorates: {
+    read: 'Government.GetAll',
+    detail: 'Government.GetById',
+    create: 'Government.Create',
+    update: 'Government.Update',
+    delete: 'Government.Delete',
+    toggleStatus: 'Government.ToggleStatus',
+  },
+  cities: {
+    read: 'City.GetAll',
+    detail: 'City.GetById',
+    create: 'City.Create',
+    update: 'City.Update',
+    delete: 'City.Delete',
+    toggleStatus: 'City.ToggleStatus',
+  },
+  villages: {
+    read: 'Village.GetAll',
+    detail: 'Village.GetById',
+    create: 'Village.Create',
+    update: 'Village.Update',
+    delete: 'Village.Delete',
+    toggleStatus: 'Village.ToggleStatus',
+  },
   dashboard: {
     read: 'Statistics.GetDashboard',
   },
