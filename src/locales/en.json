@@ -1289,7 +1289,9 @@
       "lastMonth": "Last Month",
       "thisYear": "This Year",
       "lastYear": "Last Year"
-    }
+    },
+    "previousYear": "Previous year",
+    "nextYear": "Next year"
   },
   "ourTeam": {
     "title": "Our Team",
@@ -1477,7 +1479,8 @@
     "parties": {
       "center": "Center copy",
       "teacher": "Teacher copy"
-    }
+    },
+    "selectMonth": "Select month"
   },
   "paymentHistory": {
     "title": "Payment History",

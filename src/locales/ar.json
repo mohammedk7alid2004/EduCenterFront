@@ -1289,7 +1289,9 @@
       "lastMonth": "الشهر الماضي",
       "thisYear": "هذا العام",
       "lastYear": "العام الماضي"
-    }
+    },
+    "previousYear": "السنة السابقة",
+    "nextYear": "السنة التالية"
   },
   "ourTeam": {
     "title": "فريق العمل",
@@ -1477,7 +1479,8 @@
     "parties": {
       "center": "نسخة السنتر",
       "teacher": "نسخة المدرس"
-    }
+    },
+    "selectMonth": "اختر الشهر"
   },
   "paymentHistory": {
     "title": "سجل المدفوعات",

@@ -20,6 +20,17 @@ export function formatInvoiceDate(value: string) {
   return `\u2066${day}/${month}/${year}\u2069`;
 }
 
+/** A month is picked as yyyy-mm and the invoice covers its first to its last day. */
+export function invoiceMonthRange(month: string) {
+  const [year, monthNumber] = month.split('-').map(Number);
+  if (!year || !monthNumber) return null;
+  const iso = (date: Date) => date.toISOString().slice(0, 10);
+  return {
+    from: iso(new Date(Date.UTC(year, monthNumber - 1, 1))),
+    to: iso(new Date(Date.UTC(year, monthNumber, 0))),
+  };
+}
+
 export function formatInvoiceMoney(amount: number, language: string) {
   return new Intl.NumberFormat(language, {
     style: 'currency',

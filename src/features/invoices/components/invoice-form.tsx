@@ -11,17 +11,13 @@ import { useCreateInvoice } from '../commands/invoices.commands';
 import { INVOICE_PARTY, INVOICE_REPETITION } from '../constants/invoices.constants';
 import { invoiceSchema, type InvoiceFormValues } from '../schemas/invoices.schema';
 import type { InvoiceParty, InvoiceRepetition } from '../types/invoices.types';
-import { formatInvoiceDate, partyLabels, repetitionLabels } from '../utils/invoices.format';
-
-/** The month input gives yyyy-mm; an invoice covers the first to the last day of it. */
-function monthRange(month: string) {
-  const [year, monthNumber] = month.split('-').map(Number);
-  if (!year || !monthNumber) return null;
-  const first = new Date(Date.UTC(year, monthNumber - 1, 1));
-  const last = new Date(Date.UTC(year, monthNumber, 0));
-  const iso = (date: Date) => date.toISOString().slice(0, 10);
-  return { from: iso(first), to: iso(last) };
-}
+import {
+  formatInvoiceDate,
+  invoiceMonthRange,
+  partyLabels,
+  repetitionLabels,
+} from '../utils/invoices.format';
+import { MonthPicker } from './month-picker';
 
 export function InvoiceForm({
   onClose,
@@ -89,7 +85,7 @@ export function InvoiceForm({
 
   function selectMonth(value: string) {
     setMonth(value);
-    const range = monthRange(value);
+    const range = invoiceMonthRange(value);
     if (!range) return;
     update('fromDate', range.from);
     update('toDate', range.to);
@@ -154,24 +150,13 @@ export function InvoiceForm({
 
           <div className="grid gap-4 sm:grid-cols-2">
             {isMonthly ? (
-              <div>
-                <label htmlFor="invoice-month" className="mb-2 block text-sm font-medium">
-                  {t('invoices.month')} <span className="text-danger">*</span>
-                </label>
-                <input
-                  id="invoice-month"
-                  type="month"
-                  value={month}
-                  aria-invalid={Boolean(errors.fromDate || errors.toDate)}
-                  onChange={(event) => selectMonth(event.target.value)}
-                  className="h-10 w-full rounded-full border border-muted/60 px-4 text-sm text-primary"
-                />
-                {(errors.fromDate || errors.toDate) && (
-                  <p role="alert" className="mt-1 text-xs text-danger">
-                    {message(errors.fromDate?.message ?? errors.toDate?.message)}
-                  </p>
-                )}
-              </div>
+              <MonthPicker
+                label={t('invoices.month')}
+                value={month}
+                requiredAsterisk
+                error={message(errors.fromDate?.message ?? errors.toDate?.message)}
+                onChange={selectMonth}
+              />
             ) : (
               <DatePicker
                 label={t('invoices.date')}
