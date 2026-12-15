@@ -1783,5 +1783,60 @@
       "imageType": "Unsupported image type",
       "imageSize": "Image is too large"
     }
+  },
+  "centers": {
+    "title": "Centers",
+    "description": "Manage health centers, branches and locations",
+    "create": "Add new Center",
+    "fields": {
+      "id": "ID",
+      "name": "Center Name",
+      "nameAr": "Center Name (Arabic)",
+      "nameEn": "Center Name (English)",
+      "email": "Email",
+      "password": "Password",
+      "image": "Center Image",
+      "status": "Status"
+    },
+    "form": {
+      "createTitle": "Add New Center",
+      "editTitle": "Edit Center",
+      "nameArPlaceholder": "Enter Center Name in Arabic",
+      "nameEnPlaceholder": "Enter Center Name in English",
+      "emailPlaceholder": "Enter Email",
+      "passwordPlaceholder": "Enter Password",
+      "passwordKeep": "Leave empty to keep the current password",
+      "currentImage": "Current image",
+      "replaceHint": "Click to replace the image",
+      "uploadImage": "Replace",
+      "dragDrop": "Drag & Drop File Here",
+      "dragDropHint": "Drag And Drop Your PNG, JPG, WebP, PNG",
+      "save": "Save",
+      "saveChanges": "Save Changes"
+    },
+    "view": {
+      "title": "View Center"
+    },
+    "delete": {
+      "title": "Delete Centers",
+      "singleTitle": "Delete Center",
+      "description": "Are you sure you want to delete {{count}} centers?",
+      "singleDescription": "Are you sure you want to delete this center?"
+    },
+    "feedback": {
+      "created": "Center created successfully",
+      "updated": "Center updated successfully",
+      "deleted": "Center deleted successfully",
+      "deletedMany": "Centers deleted successfully"
+    },
+    "validation": {
+      "nameRequired": "Center name is required",
+      "emailRequired": "Email is required",
+      "emailInvalid": "Email is not valid",
+      "passwordRequired": "Password is required (at least 6 characters)",
+      "passwordShort": "Password must be at least 6 characters",
+      "imageType": "Unsupported image type",
+      "imageSize": "Image is too large"
+    }
   }
 }

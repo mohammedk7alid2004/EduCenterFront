@@ -20,12 +20,14 @@ export function DashboardSidebar({
   const isSystem =
     location.pathname.startsWith(ROUTES.roles) || location.pathname.startsWith(ROUTES.employees);
   const isGeographic = [
+    ROUTES.centers,
     ROUTES.countries,
     ROUTES.governorates,
     ROUTES.cities,
     ROUTES.villages,
   ].some((route) => location.pathname.startsWith(route));
   const canGeographic =
+    Object.values(PERMISSIONS.centers).some((permission) => can(permission)) ||
     Object.values(PERMISSIONS.countries).some((permission) => can(permission)) ||
     Object.values(PERMISSIONS.governorates).some((permission) => can(permission)) ||
     Object.values(PERMISSIONS.cities).some((permission) => can(permission)) ||
@@ -364,6 +366,14 @@ export function DashboardSidebar({
               expanded={openGroup === SIDEBAR_GROUP.geographic}
               onToggle={() => toggleSection(SIDEBAR_GROUP.geographic)}
             >
+              {can(PERMISSIONS.centers.read) && (
+                <SidebarLink
+                  route={ROUTES.centers}
+                  icon="building"
+                  label={t('centers.title')}
+                  onClick={onClose}
+                />
+              )}
               {can(PERMISSIONS.countries.read) && (
                 <SidebarLink
                   route={ROUTES.countries}

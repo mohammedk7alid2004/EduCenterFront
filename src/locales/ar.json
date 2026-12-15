@@ -1783,5 +1783,60 @@
       "imageType": "نوع الصورة غير مدعوم",
       "imageSize": "حجم الصورة كبير"
     }
+  },
+  "centers": {
+    "title": "المراكز",
+    "description": "إدارة المراكز والفروع والمواقع",
+    "create": "إضافة مركز جديد",
+    "fields": {
+      "id": "المعرف",
+      "name": "اسم المركز",
+      "nameAr": "اسم المركز (عربي)",
+      "nameEn": "اسم المركز (إنجليزي)",
+      "email": "البريد الإلكتروني",
+      "password": "كلمة المرور",
+      "image": "صورة المركز",
+      "status": "الحالة"
+    },
+    "form": {
+      "createTitle": "إضافة مركز جديد",
+      "editTitle": "تعديل المركز",
+      "nameArPlaceholder": "أدخل اسم المركز بالعربية",
+      "nameEnPlaceholder": "أدخل اسم المركز بالإنجليزية",
+      "emailPlaceholder": "أدخل البريد الإلكتروني",
+      "passwordPlaceholder": "أدخل كلمة المرور",
+      "passwordKeep": "اتركه فارغًا للاحتفاظ بكلمة المرور الحالية",
+      "currentImage": "الصورة الحالية",
+      "replaceHint": "اضغط لتغيير الصورة",
+      "uploadImage": "تغيير",
+      "dragDrop": "اسحب وأفلت الملف هنا",
+      "dragDropHint": "PNG أو JPG أو WebP",
+      "save": "حفظ",
+      "saveChanges": "حفظ التغييرات"
+    },
+    "view": {
+      "title": "عرض المركز"
+    },
+    "delete": {
+      "title": "حذف المراكز",
+      "singleTitle": "حذف المركز",
+      "description": "هل تريد حذف {{count}} مراكز؟",
+      "singleDescription": "هل تريد حذف هذا المركز؟"
+    },
+    "feedback": {
+      "created": "تم إنشاء المركز بنجاح",
+      "updated": "تم تحديث المركز بنجاح",
+      "deleted": "تم حذف المركز بنجاح",
+      "deletedMany": "تم حذف المراكز بنجاح"
+    },
+    "validation": {
+      "nameRequired": "اسم المركز مطلوب",
+      "emailRequired": "البريد الإلكتروني مطلوب",
+      "emailInvalid": "البريد الإلكتروني غير صالح",
+      "passwordRequired": "كلمة المرور مطلوبة (٦ أحرف على الأقل)",
+      "passwordShort": "كلمة المرور يجب أن تكون ٦ أحرف على الأقل",
+      "imageType": "نوع الصورة غير مدعوم",
+      "imageSize": "حجم الصورة كبير"
+    }
   }
 }

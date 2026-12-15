@@ -24,3 +24,4 @@ export { CountriesPage } from './countries-page';
 export { GovernoratesPage } from './governorates-page';
 export { CitiesPage } from './cities-page';
 export { VillagesPage } from './villages-page';
+export { CentersPage } from './centers-page';

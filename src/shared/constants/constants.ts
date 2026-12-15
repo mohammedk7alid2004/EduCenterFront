@@ -61,12 +61,21 @@ export const ROUTES = {
   paymentHistory: '/payment-history',
   expenses: '/expenses',
   invoices: '/invoices',
+  centers: '/centers',
   countries: '/geographic-data/countries',
   governorates: '/geographic-data/governorates',
   cities: '/geographic-data/cities',
   villages: '/geographic-data/villages',
 } as const;
 export const API_ENDPOINTS = {
+  centers: {
+    getAll: '/v1/Center',
+    delete: '/v1/Center',
+    detail: (id: string) => `/v1/Center/${encodeURIComponent(id)}`,
+    create: '/v1/Center',
+    update: (id: string) => `/v1/Center/${encodeURIComponent(id)}`,
+    toggleStatus: (id: string) => `/v1/Center/toggle-status/${encodeURIComponent(id)}`,
+  },
   invoices: {
     list: '/v1/Invoices',
     detail: (id: string) => `/v1/Invoices/${encodeURIComponent(id)}`,
@@ -286,6 +295,7 @@ export const API_ENDPOINTS = {
   },
 } as const;
 export const QUERY_KEYS = {
+  centers: ['centers'],
   geography: ['geography'],
   students: ['students'],
   groups: ['groups'],
