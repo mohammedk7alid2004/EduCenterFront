@@ -22,6 +22,14 @@ export function hasPermission(roles: readonly Role[], permission: string): boole
 }
 
 export const PERMISSIONS = {
+  centers: {
+    read: 'Center.GetAll',
+    detail: 'Center.GetById',
+    create: 'Center.Create',
+    update: 'Center.Update',
+    delete: 'Center.Delete',
+    toggleStatus: 'Center.ToggleStatus',
+  },
   countries: {
     read: 'Country.GetAll',
     detail: 'Country.GetById',

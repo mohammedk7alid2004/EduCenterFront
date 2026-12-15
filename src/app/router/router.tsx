@@ -355,6 +355,19 @@ export const router = createBrowserRouter([
           };
         },
       },
+      {
+        path: ROUTES.centers,
+        lazy: async () => {
+          const { CentersPage } = await import('@/pages/centers-page');
+          return {
+            Component: () => (
+              <ProtectedRoute permission={PERMISSIONS.centers.read}>
+                <CentersPage />
+              </ProtectedRoute>
+            ),
+          };
+        },
+      },
     ],
   },
   { path: ROUTES.forbidden, element: <SimplePage translationKey="pages.forbidden.title" /> },
