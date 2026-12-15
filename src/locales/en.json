@@ -1623,5 +1623,165 @@
       "description": "Delete {{count}} group pricings?",
       "singleDescription": "Delete this group pricing?"
     }
+  },
+  "countries": {
+    "title": "Countries",
+    "description": "Manage Your Company Branches And Locations",
+    "create": "Add new Country",
+    "fields": {
+      "name": "Country Name",
+      "nameAr": "Country Name (Arabic)",
+      "nameEn": "Country Name (English)"
+    },
+    "form": {
+      "createTitle": "Add New Country",
+      "editTitle": "Edit Country",
+      "nameArPlaceholder": "Enter Country Name in Arabic",
+      "nameEnPlaceholder": "Enter Country Name in English"
+    },
+    "view": {
+      "title": "View Country"
+    },
+    "delete": {
+      "title": "Delete Countries",
+      "singleTitle": "Delete Country",
+      "description": "Are you sure you want to delete {{count}} countries?",
+      "singleDescription": "Are you sure you want to delete this country?"
+    },
+    "feedback": {
+      "created": "Country created successfully",
+      "updated": "Country updated successfully",
+      "deleted": "Country deleted successfully",
+      "deletedMany": "Countries deleted successfully"
+    }
+  },
+  "governorates": {
+    "title": "Governorate",
+    "description": "Manage Your Company Branches And Locations",
+    "create": "Add New Governorate",
+    "fields": {
+      "name": "Governorate Name",
+      "nameAr": "Governorate Name (Arabic)",
+      "nameEn": "Governorate Name (English)"
+    },
+    "form": {
+      "createTitle": "Add New Governorate",
+      "editTitle": "Edit Governorate",
+      "nameArPlaceholder": "Enter Governorate Name in Arabic",
+      "nameEnPlaceholder": "Enter Governorate Name in English"
+    },
+    "view": {
+      "title": "View Governorate"
+    },
+    "delete": {
+      "title": "Delete Governorates",
+      "singleTitle": "Delete Governorate",
+      "description": "Are you sure you want to delete {{count}} governorates?",
+      "singleDescription": "Are you sure you want to delete this governorate?"
+    },
+    "feedback": {
+      "created": "Governorate created successfully",
+      "updated": "Governorate updated successfully",
+      "deleted": "Governorate deleted successfully",
+      "deletedMany": "Governorates deleted successfully"
+    }
+  },
+  "cities": {
+    "title": "Cities",
+    "description": "Manage Your Company Branches And Locations",
+    "create": "Add New City",
+    "fields": {
+      "name": "City Name",
+      "nameAr": "City Name (Arabic)",
+      "nameEn": "City Name (English)"
+    },
+    "form": {
+      "createTitle": "Add New City",
+      "editTitle": "Edit City",
+      "nameArPlaceholder": "Enter City Name in Arabic",
+      "nameEnPlaceholder": "Enter City Name in English"
+    },
+    "view": {
+      "title": "View City"
+    },
+    "delete": {
+      "title": "Delete Cities",
+      "singleTitle": "Delete City",
+      "description": "Are you sure you want to delete {{count}} cities?",
+      "singleDescription": "Are you sure you want to delete this city?"
+    },
+    "feedback": {
+      "created": "City created successfully",
+      "updated": "City updated successfully",
+      "deleted": "City deleted successfully",
+      "deletedMany": "Cities deleted successfully"
+    }
+  },
+  "villages": {
+    "title": "Villages",
+    "description": "Manage Your Company Branches And Locations",
+    "create": "Add New Village",
+    "fields": {
+      "name": "Village Name",
+      "nameAr": "Village Name (Arabic)",
+      "nameEn": "Village Name (English)"
+    },
+    "form": {
+      "createTitle": "Add New Village",
+      "editTitle": "Edit Village",
+      "nameArPlaceholder": "Enter Village Name in Arabic",
+      "nameEnPlaceholder": "Enter Village Name in English"
+    },
+    "view": {
+      "title": "View Village"
+    },
+    "delete": {
+      "title": "Delete Villages",
+      "singleTitle": "Delete Village",
+      "description": "Are you sure you want to delete {{count}} villages?",
+      "singleDescription": "Are you sure you want to delete this village?"
+    },
+    "feedback": {
+      "created": "Village created successfully",
+      "updated": "Village updated successfully",
+      "deleted": "Village deleted successfully",
+      "deletedMany": "Villages deleted successfully"
+    }
+  },
+  "geography": {
+    "fields": {
+      "id": "ID",
+      "phoneCode": "Phone Code",
+      "postalCode": "Postal Code",
+      "image": "Image",
+      "status": "Status",
+      "country": "Country",
+      "government": "Governorate",
+      "city": "City",
+      "countryName": "Country Name",
+      "governorateName": "Governorate Name",
+      "cityName": "City Name"
+    },
+    "form": {
+      "phoneCodePlaceholder": "+20",
+      "postalCodePlaceholder": "Postal Code",
+      "selectCountry": "Select Country",
+      "selectGovernment": "Select Governorate",
+      "selectCity": "Select City",
+      "currentImage": "Current image",
+      "uploadImage": "Replace",
+      "dragDrop": "Drag & Drop File Here",
+      "dragDropHint": "PNG, JPG, WebP",
+      "save": "Save",
+      "saveChanges": "Save Changes"
+    },
+    "validation": {
+      "nameRequired": "Name is required",
+      "countryRequired": "Country is required",
+      "governmentRequired": "Governorate is required",
+      "cityRequired": "City is required",
+      "imageType": "Unsupported image type",
+      "imageSize": "Image is too large"
+    }
   }
 }

@@ -303,6 +303,58 @@ export const router = createBrowserRouter([
           };
         },
       },
+      {
+        path: ROUTES.countries,
+        lazy: async () => {
+          const { CountriesPage } = await import('@/pages/countries-page');
+          return {
+            Component: () => (
+              <ProtectedRoute>
+                <CountriesPage />
+              </ProtectedRoute>
+            ),
+          };
+        },
+      },
+      {
+        path: ROUTES.governorates,
+        lazy: async () => {
+          const { GovernoratesPage } = await import('@/pages/governorates-page');
+          return {
+            Component: () => (
+              <ProtectedRoute>
+                <GovernoratesPage />
+              </ProtectedRoute>
+            ),
+          };
+        },
+      },
+      {
+        path: ROUTES.cities,
+        lazy: async () => {
+          const { CitiesPage } = await import('@/pages/cities-page');
+          return {
+            Component: () => (
+              <ProtectedRoute>
+                <CitiesPage />
+              </ProtectedRoute>
+            ),
+          };
+        },
+      },
+      {
+        path: ROUTES.villages,
+        lazy: async () => {
+          const { VillagesPage } = await import('@/pages/villages-page');
+          return {
+            Component: () => (
+              <ProtectedRoute>
+                <VillagesPage />
+              </ProtectedRoute>
+            ),
+          };
+        },
+      },
     ],
   },
   { path: ROUTES.forbidden, element: <SimplePage translationKey="pages.forbidden.title" /> },

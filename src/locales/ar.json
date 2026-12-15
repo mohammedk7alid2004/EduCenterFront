@@ -1623,5 +1623,165 @@
       "description": "حذف {{count}} تسعيرات؟",
       "singleDescription": "حذف التسعير ده؟"
     }
+  },
+  "countries": {
+    "title": "الدول",
+    "description": "إدارة الفروع والمواقع",
+    "create": "إضافة دولة جديدة",
+    "fields": {
+      "name": "اسم الدولة",
+      "nameAr": "اسم الدولة (عربي)",
+      "nameEn": "اسم الدولة (إنجليزي)"
+    },
+    "form": {
+      "createTitle": "إضافة دولة جديدة",
+      "editTitle": "تعديل الدولة",
+      "nameArPlaceholder": "أدخل اسم الدولة بالعربية",
+      "nameEnPlaceholder": "أدخل اسم الدولة بالإنجليزية"
+    },
+    "view": {
+      "title": "عرض الدولة"
+    },
+    "delete": {
+      "title": "حذف الدول",
+      "singleTitle": "حذف الدولة",
+      "description": "هل تريد حذف {{count}} دول؟",
+      "singleDescription": "هل تريد حذف هذه الدولة؟"
+    },
+    "feedback": {
+      "created": "تم إنشاء الدولة بنجاح",
+      "updated": "تم تحديث الدولة بنجاح",
+      "deleted": "تم حذف الدولة بنجاح",
+      "deletedMany": "تم حذف الدول بنجاح"
+    }
+  },
+  "governorates": {
+    "title": "المحافظات",
+    "description": "إدارة الفروع والمواقع",
+    "create": "إضافة محافظة جديدة",
+    "fields": {
+      "name": "اسم المحافظة",
+      "nameAr": "اسم المحافظة (عربي)",
+      "nameEn": "اسم المحافظة (إنجليزي)"
+    },
+    "form": {
+      "createTitle": "إضافة محافظة جديدة",
+      "editTitle": "تعديل المحافظة",
+      "nameArPlaceholder": "أدخل اسم المحافظة بالعربية",
+      "nameEnPlaceholder": "أدخل اسم المحافظة بالإنجليزية"
+    },
+    "view": {
+      "title": "عرض المحافظة"
+    },
+    "delete": {
+      "title": "حذف المحافظات",
+      "singleTitle": "حذف المحافظة",
+      "description": "هل تريد حذف {{count}} محافظات؟",
+      "singleDescription": "هل تريد حذف هذه المحافظة؟"
+    },
+    "feedback": {
+      "created": "تم إنشاء المحافظة بنجاح",
+      "updated": "تم تحديث المحافظة بنجاح",
+      "deleted": "تم حذف المحافظة بنجاح",
+      "deletedMany": "تم حذف المحافظات بنجاح"
+    }
+  },
+  "cities": {
+    "title": "المدن",
+    "description": "إدارة الفروع والمواقع",
+    "create": "إضافة مدينة جديدة",
+    "fields": {
+      "name": "اسم المدينة",
+      "nameAr": "اسم المدينة (عربي)",
+      "nameEn": "اسم المدينة (إنجليزي)"
+    },
+    "form": {
+      "createTitle": "إضافة مدينة جديدة",
+      "editTitle": "تعديل المدينة",
+      "nameArPlaceholder": "أدخل اسم المدينة بالعربية",
+      "nameEnPlaceholder": "أدخل اسم المدينة بالإنجليزية"
+    },
+    "view": {
+      "title": "عرض المدينة"
+    },
+    "delete": {
+      "title": "حذف المدن",
+      "singleTitle": "حذف المدينة",
+      "description": "هل تريد حذف {{count}} مدن؟",
+      "singleDescription": "هل تريد حذف هذه المدينة؟"
+    },
+    "feedback": {
+      "created": "تم إنشاء المدينة بنجاح",
+      "updated": "تم تحديث المدينة بنجاح",
+      "deleted": "تم حذف المدينة بنجاح",
+      "deletedMany": "تم حذف المدن بنجاح"
+    }
+  },
+  "villages": {
+    "title": "القرى",
+    "description": "إدارة الفروع والمواقع",
+    "create": "إضافة قرية جديدة",
+    "fields": {
+      "name": "اسم القرية",
+      "nameAr": "اسم القرية (عربي)",
+      "nameEn": "اسم القرية (إنجليزي)"
+    },
+    "form": {
+      "createTitle": "إضافة قرية جديدة",
+      "editTitle": "تعديل القرية",
+      "nameArPlaceholder": "أدخل اسم القرية بالعربية",
+      "nameEnPlaceholder": "أدخل اسم القرية بالإنجليزية"
+    },
+    "view": {
+      "title": "عرض القرية"
+    },
+    "delete": {
+      "title": "حذف القرى",
+      "singleTitle": "حذف القرية",
+      "description": "هل تريد حذف {{count}} قرى؟",
+      "singleDescription": "هل تريد حذف هذه القرية؟"
+    },
+    "feedback": {
+      "created": "تم إنشاء القرية بنجاح",
+      "updated": "تم تحديث القرية بنجاح",
+      "deleted": "تم حذف القرية بنجاح",
+      "deletedMany": "تم حذف القرى بنجاح"
+    }
+  },
+  "geography": {
+    "fields": {
+      "id": "المعرف",
+      "phoneCode": "كود الهاتف",
+      "postalCode": "الرمز البريدي",
+      "image": "الصورة",
+      "status": "الحالة",
+      "country": "الدولة",
+      "government": "المحافظة",
+      "city": "المدينة",
+      "countryName": "اسم الدولة",
+      "governorateName": "اسم المحافظة",
+      "cityName": "اسم المدينة"
+    },
+    "form": {
+      "phoneCodePlaceholder": "+20",
+      "postalCodePlaceholder": "الرمز البريدي",
+      "selectCountry": "اختر الدولة",
+      "selectGovernment": "اختر المحافظة",
+      "selectCity": "اختر المدينة",
+      "currentImage": "الصورة الحالية",
+      "uploadImage": "تغيير",
+      "dragDrop": "اسحب وأفلت الملف هنا",
+      "dragDropHint": "PNG أو JPG أو WebP",
+      "save": "حفظ",
+      "saveChanges": "حفظ التغييرات"
+    },
+    "validation": {
+      "nameRequired": "الاسم مطلوب",
+      "countryRequired": "الدولة مطلوبة",
+      "governmentRequired": "المحافظة مطلوبة",
+      "cityRequired": "المدينة مطلوبة",
+      "imageType": "نوع الصورة غير مدعوم",
+      "imageSize": "حجم الصورة كبير"
+    }
   }
 }

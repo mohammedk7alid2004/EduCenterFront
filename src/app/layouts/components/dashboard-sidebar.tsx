@@ -19,6 +19,17 @@ export function DashboardSidebar({
   const brand = useCenterBrand();
   const isSystem =
     location.pathname.startsWith(ROUTES.roles) || location.pathname.startsWith(ROUTES.employees);
+  const isGeographic = [
+    ROUTES.countries,
+    ROUTES.governorates,
+    ROUTES.cities,
+    ROUTES.villages,
+  ].some((route) => location.pathname.startsWith(route));
+  const canGeographic =
+    Object.values(PERMISSIONS.countries).some((permission) => can(permission)) ||
+    Object.values(PERMISSIONS.governorates).some((permission) => can(permission)) ||
+    Object.values(PERMISSIONS.cities).some((permission) => can(permission)) ||
+    Object.values(PERMISSIONS.villages).some((permission) => can(permission));
   const isSchedule = [
     ROUTES.appointments,
     ROUTES.teachers,
@@ -64,7 +75,9 @@ export function DashboardSidebar({
           ? SIDEBAR_GROUP.teamManagement
           : isSchedule
             ? SIDEBAR_GROUP.schedule
-            : null;
+            : isGeographic
+              ? SIDEBAR_GROUP.geographic
+              : null;
   const [openGroup, setOpenGroup] = useState<string | null>(activeGroup);
   useEffect(() => {
     setOpenGroup(activeGroup);
@@ -343,6 +356,47 @@ export function DashboardSidebar({
               <Icon name="building" className="size-5 shrink-0" />
               {t('nav.system')}
             </NavLink>
+          )}
+          {canGeographic && (
+            <SidebarSection
+              title={t('nav.geographic')}
+              icon="globe"
+              expanded={openGroup === SIDEBAR_GROUP.geographic}
+              onToggle={() => toggleSection(SIDEBAR_GROUP.geographic)}
+            >
+              {can(PERMISSIONS.countries.read) && (
+                <SidebarLink
+                  route={ROUTES.countries}
+                  icon="globe"
+                  label={t('countries.title')}
+                  onClick={onClose}
+                />
+              )}
+              {can(PERMISSIONS.governorates.read) && (
+                <SidebarLink
+                  route={ROUTES.governorates}
+                  icon="mapPin"
+                  label={t('governorates.title')}
+                  onClick={onClose}
+                />
+              )}
+              {can(PERMISSIONS.cities.read) && (
+                <SidebarLink
+                  route={ROUTES.cities}
+                  icon="building"
+                  label={t('cities.title')}
+                  onClick={onClose}
+                />
+              )}
+              {can(PERMISSIONS.villages.read) && (
+                <SidebarLink
+                  route={ROUTES.villages}
+                  icon="home"
+                  label={t('villages.title')}
+                  onClick={onClose}
+                />
+              )}
+            </SidebarSection>
           )}
         </nav>
       </aside>

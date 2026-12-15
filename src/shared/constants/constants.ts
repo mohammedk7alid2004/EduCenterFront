@@ -5,6 +5,7 @@ export const SIDEBAR_GROUP = {
   expensesManagement: 'expensesManagement',
   teamManagement: 'teamManagement',
   system: 'system',
+  geographic: 'geographic',
 } as const;
 export const APP_NAME = import.meta.env.VITE_APP_NAME ?? 'EduCenter';
 export const LIST_PARAMS = {
@@ -60,6 +61,10 @@ export const ROUTES = {
   paymentHistory: '/payment-history',
   expenses: '/expenses',
   invoices: '/invoices',
+  countries: '/geographic-data/countries',
+  governorates: '/geographic-data/governorates',
+  cities: '/geographic-data/cities',
+  villages: '/geographic-data/villages',
 } as const;
 export const API_ENDPOINTS = {
   invoices: {
@@ -281,6 +286,7 @@ export const API_ENDPOINTS = {
   },
 } as const;
 export const QUERY_KEYS = {
+  geography: ['geography'],
   students: ['students'],
   groups: ['groups'],
   attendance: ['attendance'],
