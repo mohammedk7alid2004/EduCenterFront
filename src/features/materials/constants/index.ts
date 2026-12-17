@@ -2,4 +2,5 @@ export {
   MATERIAL_FILE_TYPE,
   MATERIAL_FILTER_PARAMS,
   MATERIAL_VALIDATION,
+  MATERIAL_UPLOAD_TIMEOUT_MS,
 } from './materials.constants';
