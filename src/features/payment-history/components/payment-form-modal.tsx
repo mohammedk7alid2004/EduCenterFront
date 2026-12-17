@@ -157,6 +157,17 @@ export function PaymentFormModal({
     if (Number(currentPaidAmount) >= basic) setValue('paidAmount', 0);
   }, [selectedFeeType, currentBasicPrice, currentPaidAmount, setValue]);
 
+  // Full payment means he paid the whole base price, so the paid amount follows it, including
+  // when a different group changes the base price. Partial payment is the exemption case, where
+  // the paid amount stays the user's to type.
+  useEffect(() => {
+    if (isPayMode) return;
+    if (Number(selectedFeeType) !== PAYMENT_FEE_TYPE.fullPayment) return;
+    const basic = Number(currentBasicPrice) || 0;
+    if (Number(currentPaidAmount) === basic) return;
+    setValue('paidAmount', basic, { shouldValidate: true });
+  }, [isPayMode, selectedFeeType, currentBasicPrice, currentPaidAmount, setValue]);
+
   const feeTypeOptions = Object.values(PAYMENT_FEE_TYPE).map((val) => ({
     id: String(val),
     name: t(`paymentHistory.feeTypes.${val}`),
@@ -168,6 +179,9 @@ export function PaymentFormModal({
   }));
 
   const isExempt = Number(selectedFeeType) === PAYMENT_FEE_TYPE.exempt;
+  const isFullPayment = Number(selectedFeeType) === PAYMENT_FEE_TYPE.fullPayment;
+  // A full payment's paid amount is derived from the base price, so it is not typed by hand.
+  const paidLocked = !isPayMode && isFullPayment;
   const basicPrice = Number(currentBasicPrice) || 0;
   const paidAmount = Number(currentPaidAmount) || 0;
   const exemptionAmount = isExempt ? Math.max(0, basicPrice - Math.min(paidAmount, basicPrice)) : 0;
@@ -178,6 +192,12 @@ export function PaymentFormModal({
 
   async function submit(values: FormValues) {
     try {
+      // A full payment is the whole base price; the disabled field may not be part of the form
+      // values, so send the base price explicitly.
+      const paidAmountToSend =
+        !isPayMode && isFullPayment
+          ? Number(values.basicPrice)
+          : Number(values.paidAmount);
       if (isPayMode) {
         await payMutation.mutateAsync({
           id: record?.id,
@@ -186,7 +206,7 @@ export function PaymentFormModal({
           levelId: values.levelId,
           gradeId: values.gradeId,
           basicPrice: Number(values.basicPrice),
-          paidAmount: Number(values.paidAmount),
+          paidAmount: paidAmountToSend,
           feeType: Number(values.feeType) as FeeTypeValue,
           exemptionBearer: isExempt
             ? (Number(values.exemptionBearer) as ExemptionBearerValue)
@@ -204,9 +224,8 @@ export function PaymentFormModal({
             ? (Number(values.exemptionBearer) as ExemptionBearerValue)
             : undefined,
           basicPrice: Number(values.basicPrice),
-          paidAmount: Number(values.paidAmount),
-          isLate:
-            !isExempt && Number(values.paidAmount) === 0 ? Boolean(values.isLate) : false,
+          paidAmount: paidAmountToSend,
+          isLate: !isExempt && paidAmountToSend === 0 ? Boolean(values.isLate) : false,
         });
       }
       setFeedback(true);
@@ -387,6 +406,12 @@ export function PaymentFormModal({
               step="any"
               placeholder={t('paymentHistory.form.paidPlaceholder')}
               {...register('paidAmount', { valueAsNumber: true })}
+              disabled={paidLocked}
+              className={
+                paidLocked
+                  ? 'cursor-not-allowed opacity-50 focus:border-muted/60 focus:ring-0 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none'
+                  : undefined
+              }
               error={errors.paidAmount?.message}
             />
           </div>

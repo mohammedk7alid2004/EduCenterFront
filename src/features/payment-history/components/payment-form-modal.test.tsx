@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import '@/app/config';
 import { fetchPaymentGroups } from '../queries/payment-history.queries.api';
+import { changePaymentStatus } from '../commands/payment-history.commands.api';
 import { PaymentFormModal } from './payment-form-modal';
 
 vi.mock('../queries/payment-history.queries.api', () => ({
@@ -100,5 +101,81 @@ describe('pay fees form groups and education', () => {
     );
     expect(groupField().disabled).toBe(true);
     expect(submit().disabled).toBe(true);
+  });
+});
+
+function renderStatusModal(record: Parameters<typeof PaymentFormModal>[0]['record']) {
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  return render(
+    <QueryClientProvider client={client}>
+      <PaymentFormModal mode="changeStatus" record={record} onClose={() => undefined} />
+    </QueryClientProvider>,
+  );
+}
+
+const fullPaymentRecord = {
+  id: 'p1',
+  code: 'PAY-1',
+  studentId: 's1',
+  studentName: 'Student One',
+  teacherId: 't1',
+  teacherName: 'Teacher One',
+  groupId: 'gr1',
+  groupName: 'Group A',
+  startTime: '2026-12-01T10:00:00',
+  endTime: '2026-12-01T12:00:00',
+  levelId: 'l1',
+  gradeId: 'g1',
+  subjectId: 'sub1',
+  basicPrice: 200,
+  paidAmount: 120,
+  feeType: 1 as const,
+  status: 1 as const,
+  isActive: true,
+  createdBy: 'admin',
+  createdAt: '2026-12-01T09:00:00',
+};
+
+const numberInputs = () =>
+  Array.from(document.querySelectorAll('input[type="number"]')) as HTMLInputElement[];
+const paidField = () => numberInputs()[1];
+
+describe('change payment status paid amount', () => {
+  beforeEach(() => {
+    HTMLDialogElement.prototype.showModal = vi.fn();
+    HTMLDialogElement.prototype.close = vi.fn();
+    vi.mocked(changePaymentStatus).mockClear();
+  });
+
+  it('fills the paid amount from the base price and disables it for a full payment', async () => {
+    const user = userEvent.setup();
+    renderStatusModal(fullPaymentRecord);
+
+    await waitFor(() => expect(paidField().value).toBe('200'));
+    expect(paidField().disabled).toBe(true);
+
+    await user.click(submit());
+
+    await waitFor(() => expect(changePaymentStatus).toHaveBeenCalled());
+    expect(vi.mocked(changePaymentStatus).mock.calls[0]![0]).toMatchObject({
+      id: 'p1',
+      basicPrice: 200,
+      paidAmount: 200,
+      feeType: 1,
+    });
+  });
+});
+
+describe('change payment status partial payment', () => {
+  beforeEach(() => {
+    HTMLDialogElement.prototype.showModal = vi.fn();
+    HTMLDialogElement.prototype.close = vi.fn();
+  });
+
+  it('keeps the paid amount editable and untouched for an exemption with a partial payment', async () => {
+    renderStatusModal({ ...fullPaymentRecord, feeType: 2, paidAmount: 120, exemptionBearer: 1 });
+
+    await waitFor(() => expect(paidField().value).toBe('120'));
+    expect(paidField().disabled).toBe(false);
   });
 });
